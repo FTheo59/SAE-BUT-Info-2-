@@ -2,7 +2,7 @@
 
 # Membre du groupe: 
 
-LAGNEAU     Theo     (FTheo59)
+LAGNEAU     Theo     (FTheo59/FortTheo)
 
 LUSTREMANT  Matthis  (MatthisLu)
 
