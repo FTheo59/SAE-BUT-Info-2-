@@ -2,8 +2,8 @@
 CREATE TABLE Account(
                         idUser int primary key,
                         email text not null,
-                        name text not null,
-                        surname text not null,
+                        fname text not null,
+                        lname text not null,
                         role int not null
 );
 CREATE TABLE Proof(
@@ -30,3 +30,11 @@ CREATE TABLE ListAbs(
                         datereturn date
 );
 --rollback DROP TABLE Account,Proof,ProofExamine,ListAbs;
+
+--changeset TheoLagneau:2
+insert into Account (idUser,email, fname, lname, role)
+values (-4,'mirouan.olivier@uphf.fr','Miroaun','Olivier',3),
+       (-1,'delphine.milice@uphf.fr','Delphine','Milice',0),
+       (-3,'lea.rutali@uphf.fr','Lea','Rutali',2),
+       (-2,'christelle.roze@uphf.fr','Christelle','Roze',1);
+--rollback delete from Account where idUser<0;
