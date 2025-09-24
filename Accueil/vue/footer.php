@@ -1,6 +1,6 @@
 <?php
 function footer() {
-return 'zzzzzzz
+return '
 <div class="footer">
 </div>
 <footer>
