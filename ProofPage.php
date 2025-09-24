@@ -7,6 +7,7 @@
     </title>
 </head>
 
+
 <form action="ProofPage.php" method="GET">
     Nom : <input type="text" name="nom" required/> <br>
     Prenom : <input type="text" name="preNom" required/> <br>
