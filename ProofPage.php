@@ -1,3 +1,10 @@
+<?php
+require_once 'conn.php'
+
+
+?>
+
+
 <!doctype html>
 <html lang="fr">
 <head>
