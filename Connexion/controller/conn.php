@@ -1,44 +1,43 @@
 <?php
-require("../../Connexion/view/conn.php");
+session_destroy();
+
 include "../../InfosBDD.php";
 
-$hostDBB = new InfosBDD(); // BDD connection area
-$host=$hostDBB->getHost(); // Host request
-$dbname=$hostDBB->getDBname(); // DBname request
-$user=$hostDBB->getUser(); // User request
-$password=$hostDBB->getPassword(); // Password request
+$hostDBB = new InfosBDD();
+$host = $hostDBB->getHost();
+$dbname = $hostDBB->getDBname();
+$username = $hostDBB->getUser();
+$password = $hostDBB->getPassword();
 
-if (isset($_POST["password"])){
-    $conn = new PDO("pgsql:host=$host;dbname=$dbname",$user, $password); // BDD connection in a try
-    $query="SELECT * FROM account WHERE email like :email";
-    $stmt = $conn->prepare($query);
-    $stmt->bindParam(':email', $_POST["email"]);
-    $stmt->execute();
-    $user = $stmt->fetch();
-    if($stmt->rowCount()==0){
-        setcookie("popupmsg", "Mauvaise adresse mail ", time() + 3, "/");
-        setcookie("popuptype", "error", time() + 3, "/");
-        header('Location: ../../Connexion/controller/conn.php');
-    } else {
-        $password2=$user["password"];
-        if (password_verify($_POST['password'], $password2)) {
+try {
+    $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        $email = $_POST["email"] ?? "";
+        $passwordInput = $_POST["password"] ?? "";
+
+        $sql = "SELECT * FROM Account WHERE email = :email";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([":email" => $email]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+
+        if ($user && password_verify($passwordInput, $user["password"])) {
             session_start();
-            $_SESSION['user'] = [
-                'email' => $user['email'],
-                'iduser' => $user['iduser'],
-                'lnameuser' => $user['lname'],
-                'fnameuser' => $user['fname'],
-                'role' => $user['role']
-            ];
-
-            setcookie("popupmsg", "Vous êtes connecté", time() + 3, "/");
-            setcookie("popuptype", "succes", time() + 3, "/");
-
-            header('Location: ../../Accueil/controleur/Accueil.php');
+            $_SESSION["idUser"] = $user["iduser"];
+            $_SESSION["email"] = $user["email"];
+            $_SESSION["fname"] = $user["fname"];
+            $_SESSION["lname"] = $user["lname"];
+            $_SESSION["role"] = $user["role"];
+            header("Location: ../../Accueil/controleur/Accueil.php");
+            exit();
         } else {
-            setcookie("popupmsg", "Mauvais mot de passe", time() + 3, "/");
-            setcookie("popuptype", "error", time() + 3, "/");
-            header('Location: ../../Connexion/controller/conn.php');
+            echo "Email ou mot de passe incorrect.";
         }
     }
+} catch (PDOException $e) {
+    die("Erreur de connexion : " . $e->getMessage());
 }
+require "../view/conn.php";
