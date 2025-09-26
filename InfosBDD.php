@@ -4,7 +4,7 @@ class InfosBDD{
     private $host="iutinfo-sgbd.uphf.fr";
     private $dbname="iutinfo";
     private $user="iutinfo";
-    private $password="fuckyoumirouan";
+    private $password="password";
 
     public function getHost()
     {
