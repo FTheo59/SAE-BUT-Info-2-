@@ -19,7 +19,7 @@ if (isset($_POST["password"])){
     if($stmt->rowCount()==0){
         setcookie("popupmsg", "Mauvaise adresse mail ", time() + 3, "/");
         setcookie("popuptype", "error", time() + 3, "/");
-        header('Location: ../../ConnexionComptes/controleur/login.php');
+        header('Location: ../../Connexion/controller/conn.php');
     } else {
         $password2=$user["password"];
         if (password_verify($_POST['password'], $password2)) {
@@ -39,7 +39,7 @@ if (isset($_POST["password"])){
         } else {
             setcookie("popupmsg", "Mauvais mot de passe", time() + 3, "/");
             setcookie("popuptype", "error", time() + 3, "/");
-            header('Location: ../../ConnexionComptes/controleur/login.php');
+            header('Location: ../../Connexion/controller/conn.php');
         }
     }
 }
