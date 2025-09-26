@@ -1,13 +1,13 @@
 --changeset TheoLagneau:1 
 CREATE TABLE Account(
-                        idUser int primary key,
+                        idUser serial primary key,
                         email text not null,
                         fname text not null,
                         lname text not null,
                         role int not null
 );
 CREATE TABLE Proof(
-                      idProof int primary key,
+                      idProof serial primary key,
                       idUser int references Account(idUser) not null,
                       dateStart timestamp not null,
                       dateEnd timestamp not null,
