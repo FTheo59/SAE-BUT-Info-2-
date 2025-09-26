@@ -27,9 +27,9 @@ if (isset($_POST["password"])){
             $_SESSION['user'] = [
                 'email' => $user['email'],
                 'iduser' => $user['iduser'],
-                'lnameuser' => $user['lnameuser'],
-                'fnameuser' => $user['fnameuser'],
-                'role' => $user['typeuser']
+                'lnameuser' => $user['lname'],
+                'fnameuser' => $user['fname'],
+                'role' => $user['role']
             ];
 
             setcookie("popupmsg", "Vous êtes connecté", time() + 3, "/");
