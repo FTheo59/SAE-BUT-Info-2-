@@ -63,11 +63,18 @@ $session = $_SESSION['user'] = [
             $dateFin = $_POST['dateFin'];
             $motif = $_POST['motif'];
             $description = $_POST['description'];
+            $justificatif = $_POST['justificatif'];
+
 
             $req = $conn1->prepare('
-            INSERT INTO Proof (idUser, dateDebut, dateFin, class, motif, Justificatif, description)
-            VALUES (:idUser, :dateDebut, :dateFin, :)
-        ');
+            INSERT INTO Proof (idUser, dateStart, dateEnd, motif, fileproof, comment)
+            VALUES (:idUser, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
+            $req->bindParam(":idUser", $idUser);
+            $req->bindParam(":dateDebut", $dateDebut);
+            $req->bindParam(":dateFin", $dateFin);
+            $req->bindParam(":motif", $motif);
+            $req->bindParam(":justificatif", $justificatif);
+            $req->bindParam(":comment", $description);
 
 
             if ($req->execute()){
@@ -85,4 +92,3 @@ $session = $_SESSION['user'] = [
     include_once "../../Accueil/vue/footer.php";
     echo footer();
     ?>
-
