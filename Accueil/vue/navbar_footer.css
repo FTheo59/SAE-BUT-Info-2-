@@ -19,6 +19,7 @@ button, a {
     align-items: center;
     background-color: #0081a1;
     z-index: 15;
+    box-shadow: 0 0 10px 0 black;
 }
 
 #uphflink {
@@ -40,12 +41,13 @@ button, a {
     font-size: 14px;
     cursor: pointer;
     text-decoration: none;
-    color:#c8a14e;
     margin : 8px;
-    border: #c8a14e solid 1px;
     padding: 8px;
     border-radius: 9px;
     transition: 0.3s;
+    background-color: #c8a14e;
+    color: #efefef;
+    border: #efefef solid 1px;
 }
 
 .visited {
@@ -54,8 +56,8 @@ button, a {
 }
 
 .button:hover {
-    background-color: #c8a14e;
-    color: #efefef;
+    background-color: #ddb256;
+    color: #000000;
     border: #efefef solid 1px;
 }
 
