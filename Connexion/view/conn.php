@@ -6,13 +6,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAS - Authentification</title>
-    <link rel="stylesheet" href="../view/styles.css">
+    <link rel="stylesheet" href="../../Connexion/view/styles.css">
+    <link rel="stylesheet" href="../../Accueil/vue/styles.css">
+    <?php
+    include_once "../../Accueil/vue/navbar.php";
+    echo navbar();
+    ?>
 </head>
 <body>
 <main class="container">
     <section class="login-box">
         <h2>Service Central d'Authentification (CAS)</h2>
-        <form>
+        <form action="../../Connexion/controller/conn.php">
             <label for="username">Identifiant : <span class="required">*</span></label>
             <input type="text" id="username" name="username" required>
             <p class="error-msg">Vous devez entrer votre identifiant.</p>
@@ -42,11 +47,10 @@
         </ul>
     </aside>
 </main>
-
-<footer>
-    <p>Copyright © 2005-2021 Apereo, Inc.</p>
-    <p>Powered by <a href="#">Apereo CAS</a></p>
-</footer>
+<?php
+include_once "../../Accueil/vue/footer.php";
+echo footer();
+?>
 </body>
 </html>
 
