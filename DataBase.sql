@@ -1,13 +1,13 @@
---changeset TheoLagneau:1 
+--changeset Theo.Lagneau:1
 CREATE TABLE Account(
-                        idUser int primary key,
+                        idUser serial primary key,
                         email text not null,
                         fname text not null,
                         lname text not null,
                         role int not null
 );
 CREATE TABLE Proof(
-                      idProof int primary key,
+                      idProof serial primary key,
                       idUser int references Account(idUser) not null,
                       dateStart timestamp not null,
                       dateEnd timestamp not null,
@@ -31,7 +31,7 @@ CREATE TABLE ListAbs(
 );
 --rollback DROP TABLE Account,Proof,ProofExamine,ListAbs;
 
---changeset TheoLagneau:2
+--changeset Theo.Lagneau:2
 insert into Account (idUser,email, fname, lname, role)
 values (-4,'mirouan.olivier@uphf.fr','Miroaun','Olivier',3),
        (-1,'delphine.milice@uphf.fr','Delphine','Milice',0),
@@ -39,7 +39,8 @@ values (-4,'mirouan.olivier@uphf.fr','Miroaun','Olivier',3),
        (-2,'christelle.roze@uphf.fr','Christelle','Roze',1);
 --rollback delete from Account where idUser<0;
 
---changeset TheoLagneau:3
-ALTER TABLE Account add column password text not null;
-UPDATE Account set password = '$2y$10$n8ym02/4/NOYYX7jKsnl8.DlxjEF2bHNbA2GNQdwZs9ZjdWf2Ya/G';
+--changeset Theo.Lagneau:3
+ALTER TABLE Account add column password text;
+UPDATE Account set password = '$2y$10$n8ym02/4/NOYYX7jKsnl8.DlxjEF2bHNbA2GNQdwZs9ZjdWf2Ya/G' where idUser<0;
+ALTER TABLE Account ALTER COLUMN password SET NOT NULL;
 --rollback ALTER TABLE Account drop column password;
