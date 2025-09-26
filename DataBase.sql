@@ -41,6 +41,6 @@ values (-4,'mirouan.olivier@uphf.fr','Miroaun','Olivier',3),
 
 --changeset Theo.Lagneau:3
 ALTER TABLE Account add column password text;
-UPDATE Account set password = '$2y$10$n8ym02/4/NOYYX7jKsnl8.DlxjEF2bHNbA2GNQdwZs9ZjdWf2Ya/G' where idUser<0;
+UPDATE Account set password = '$2y$10$3TXh.ZwstRFlvcYWPx199.tCkmpoh8OrCCv/IbPuvdNJPgoOW7QvO' where idUser<0;
 ALTER TABLE Account ALTER COLUMN password SET NOT NULL;
 --rollback ALTER TABLE Account drop column password;
