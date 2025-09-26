@@ -1,6 +1,5 @@
 <?php
-require_once "../../init.php";
-require("../view/conn.php");
+require("../../Connexion/view/conn.php");
 include "../../InfosBDD.php";
 
 $hostDBB = new InfosBDD(); // BDD connection area
