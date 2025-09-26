@@ -2,9 +2,9 @@
 
 class InfosBDD{
     private $host="iutinfo-sgbd.uphf.fr";
-    private $dbname="iutinfo";
-    private $user="iutinfo";
-    private $password="password";
+    private $dbname="iutinfo369";
+    private $user="iutinfo369";
+    private $password="TAbyIrCd";
 
     public function getHost()
     {
