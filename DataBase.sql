@@ -12,7 +12,6 @@ CREATE TABLE Proof
     idProof   serial primary key,
     dateStart timestamp not null,
     dateEnd   timestamp not null,
-    class     text,
     motif     text      not null,
     fileProof text      not null,
     comment   text      not null
@@ -23,20 +22,23 @@ CREATE TABLE ProofExamine
     idProof        int references Proof (idProof),
     approved       boolean,
     blocked        boolean default false,
-    date           date
+    date           timestamp
 );
 CREATE TABLE Absence
 (
+    dateStart timestamp not null,
+    dateEnd   timestamp not null,
     idAbs      serial primary key,
     idUser     int references Account (idUser) not null,
     idProof    int references Proof (idProof),
-    dateReturn date
+    dateReturn timestamp,
+    class text
 );
 --rollback DROP TABLE Account,Proof,ProofExamine,ListAbs CASCADE;
 
 --changeset Theo.Lagneau:2
 insert into Account (idUser, email, fname, lname, role)
-values (-4, 'mirouan.olivier@uphf.fr', 'Miroaun', 'Olivier', 3),
+values (-4, 'mirouan.olivier@uphf.fr', 'Mirouan', 'Olivier', 3),
        (-1, 'delphine.milice@uphf.fr', 'Delphine', 'Milice', 0),
        (-3, 'fabrice.messagen@uphf.fr', 'Fabrice', 'Messager', 2),
        (-2, 'christelle.roze@uphf.fr', 'Christelle', 'Roze', 1);
