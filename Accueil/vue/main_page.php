@@ -7,9 +7,8 @@
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
 
 <meta property="og:type" content="website">
-<meta property="og:author" content="Stage UPHF">
-<meta property="og:title" content="Stage UPHF">
-<meta property="og:description" content="Stage UPHF est la plateforme pour gérer et trouver le stage qu'il vous faut. En tant qu'étudiant nous vous accompagnons à chaque étape de votre parcours.">
+<meta property="og:author" content="GAE">
+<meta property="og:title" content="GAE">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
