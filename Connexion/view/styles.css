@@ -109,20 +109,6 @@ button:hover {
     text-decoration: underline;
 }
 
-footer {
-    margin-top: 50px;
-    background-color: #007395;
-    color: white;
-    text-align: center;
-    padding: 15px 0;
-    font-size: 0.9em;
-}
-
-footer a {
-    color: #a2e6ff;
-    text-decoration: underline;
-}
-
 .required {
     color: red;
 }
