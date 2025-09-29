@@ -20,6 +20,16 @@ function navbar()
                 Connexion <i class="bi bi-person-circle"></i>
             </a>
         </div>';
+    } else {
+        require $head . '<div class="container">
+<a href="../../Accueil/controleur/Accueil.php">
+    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+</a>
+    <a onclick="myFunction()" class="button dropbtn">' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' <i class="bi bi-person-circle"></i></a>
+</div>
+
+';
     }
 }
+
 ?>

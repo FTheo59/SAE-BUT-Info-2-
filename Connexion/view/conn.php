@@ -19,24 +19,28 @@
     include_once "../../Accueil/vue/navbar.php";
     echo navbar();
     ?>
+
 </head>
 
 <body>
 <main class="containerLogin">
     <section class="login-box">
         <h2>Service Central d'Authentification (CAS)</h2>
-        <form action="../../Connexion/controller/conn.php">
-            <label for="username">Identifiant : <span class="required">*</span></label>
-            <input type="text" id="username" name="username" required>
-            <p class="error-msg">Vous devez entrer votre identifiant.</p>
-
-            <label for="password">Mot de passe : <span class="required">*</span></label>
-            <div class="password-container">
-                <input type="password" id="password" name="password" required>
-                <span class="eye-icon">👁️</span>
+        <form action="../controller/conn.php" method="post">
+            <div class="form-group">
+                <label for="username">Adresse mail :</label>
+                <input type="email" name="email" placeholder="Email">
             </div>
-
-            <button type="submit">Se connecter</button>
+            <div class="form-group">
+                <label class="psw">Mot de passe :
+                    <input type="password" name="password" placeholder="Mot de passe">
+                    <div class="password-icon">
+                        <i data-feather="eye"></i>
+                        <i data-feather="eye-off"></i>
+                    </div>
+                </label>
+            </div>
+            <button id="btnConnect" type="submit" class="login-button">Se connecter</button>
         </form>
 
         <p class="security-msg">
@@ -54,11 +58,8 @@
             <li><a href="#">Besoin d'aide ?</a></li>
         </ul>
     </aside>
+
 </main>
-<?php
-include_once "../../Accueil/vue/footer.php";
-echo footer();
-?>
 </body>
 </html>
 
