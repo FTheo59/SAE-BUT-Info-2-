@@ -16,7 +16,7 @@ function navbar()
             <a href="../../Accueil/controleur/Accueil.php">
                 <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
             </a>
-            <a class="button" href="../../Connexion/controller/conn.phpy">
+            <a class="button" href="../../Connexion/controller/conn.php">
                 Connexion <i class="bi bi-person-circle"></i>
             </a>
         </div>';
