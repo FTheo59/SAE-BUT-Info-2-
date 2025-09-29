@@ -12,6 +12,7 @@ $session = $_SESSION['user'] = [
     'fname' => 'Milice',
     'role' => 0
 ];
+
 ?>
 
 
