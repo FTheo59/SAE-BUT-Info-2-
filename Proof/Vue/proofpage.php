@@ -15,7 +15,7 @@
 
 </head>
 
-<form method="POST" action="../controller/ProofPage.php">
+<form method="post" action="../controller/ProofPage.php">
     Date début : <input type="Date" name="dateDebut"> <br>
     Date fin : <input type="Date" name="dateFin"/> <br>
     Motif : <select name="motif">

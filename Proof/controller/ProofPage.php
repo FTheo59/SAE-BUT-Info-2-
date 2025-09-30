@@ -1,17 +1,8 @@
 <?php
 global $conn1;
 include "../../InfosBDD.php";
-session_start();
-$infoBDD= new InfosBDD();
-$user = $infoBDD->getUser();
+require_once "../Vue/proofpage.php";
 
-$session = $_SESSION['user'] = [
-    'email' => 'dephine.milice@uphf.fr',
-    'iduser' => -1,
-    'lname' => 'Delphine',
-    'fname' => 'Milice',
-    'role' => 0
-];
 
 ?>
 
@@ -20,7 +11,8 @@ $session = $_SESSION['user'] = [
 
 
 <?php
-       if (isset($_SESSION["user"])) {
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        if (isset($_SESSION["user"])) {
             $email = $_SESSION['user']["email"];
             $idUser = $_SESSION['user']["iduser"];
             $fname = $_SESSION['user']["fname"];
@@ -44,14 +36,14 @@ $session = $_SESSION['user'] = [
             $req->bindParam(":comment", $description);
 
 
-            if ($req->execute()){
+            if ($req->execute()) {
                 echo("insertion réussie");
-            }
-            else{
+            } else {
                 echo("pas réussie");
             }
         } else {
             echo("ok");
+        }
     }
 
 
