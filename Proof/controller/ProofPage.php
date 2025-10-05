@@ -42,7 +42,6 @@ $session = $_SESSION['user'] =
 
 
 
-
             $req = $pdo->prepare('
             INSERT INTO Proof(idProof, dateStart, dateEnd, motif, fileproof, comment)
             VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
