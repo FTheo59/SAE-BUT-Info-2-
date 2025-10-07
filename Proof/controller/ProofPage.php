@@ -1,12 +1,29 @@
 <?php
-global $conn1;
+require_once "../../init.php";
 include "../../InfosBDD.php";
 require_once "../Vue/proofpage.php";
 
+$hostDBB = new InfosBDD();
+$host = $hostDBB->getHost();
+$dbname = $hostDBB->getDBname();
+$username = $hostDBB->getUser();
+$password = $hostDBB->getPassword();
 
+$pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+]);
+
+$session = $_SESSION['user'] =
+    [   'email' => 'dephine.milice@uphf.fr',
+        'iduser' => -1,
+        'lname' => 'Delphine',
+        'fname' => 'Milice',
+        'role' => 0
+    ];
 ?>
 
 <?php
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_SESSION["user"])) {
         $email = $_SESSION['user']["email"];
