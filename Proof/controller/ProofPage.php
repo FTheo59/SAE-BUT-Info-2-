@@ -1,4 +1,5 @@
 <?php
+require_once "../../init.php";
 include "../../InfosBDD.php";
 require_once "../Vue/proofpage.php";
 
