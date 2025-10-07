@@ -1,37 +1,39 @@
 <?php
 require_once "../../init.php";
-require("../../Absence/View/tableauAbs.php");
-
+include_once "../../modele/Absence.php";
 include "../../InfosBDD.php";
 
-$hostDBB = new InfosBDD(); // BDD connection area
-$host=$hostDBB->getHost(); // Host request
-$dbname=$hostDBB->getDBname(); // DBname request
-$user=$hostDBB->getUser(); // User request
-$password=$hostDBB->getPassword(); // Password request
+$hostDBB = new InfosBDD();
+$host = $hostDBB->getHost();
+$dbname = $hostDBB->getDBname();
+$user = $hostDBB->getUser();
+$password = $hostDBB->getPassword();
 
 try {
-    $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password); // BDD connection
+    $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
 
-
-// Requête SQL avec jointure sur account
-    $stmt = $conn->prepare("SELECT lname, fname, datestart, dateend, datereturn FROM absence JOIN account USING (idUser);");
-
+    // Requête SQL
+    $stmt = $conn->prepare("SELECT lname, fname, datestart, dateend, datereturn FROM absence LEFT JOIN account USING (idUser);");
     $stmt->execute();
-    $abss = $stmt->fetchAll();
-    $absences = array();
-    foreach ($abss as $abs) {
-        $absenceA = new Absence($abs);
+    $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $absences = [];
+    foreach ($abss as $row) {
+        $absenceA = new Absence(
+            $row['fname'],
+            $row['lname'],
+            $row['datestart'],
+            $row['dateend'],
+            $row['datereturn']
+        );
         $absences[] = $absenceA;
     }
-
-    if (!$stmt) {
-        echo "REQUETE NON FAITE";
-    }
+    $noffers = count($absences);
 } catch (PDOException $e) {
     echo $e->getMessage();
 }
-
 ?>
+
+
 
 

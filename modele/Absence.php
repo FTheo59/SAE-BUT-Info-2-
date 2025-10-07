@@ -1,84 +1,69 @@
 <?php
 
-class Absence
-{
-    private $dateStart;
-    private $dateEnd;
-    private $idAbs;
-    private $dateReturn;
-
-    public function __construct($a)
-    {
-        $this->dateStart = $a;
-        $this->dateEnd = $a;
-        $this->idAbs = $a;
-        $this->dateReturn = $a;
-    }
+class Absence {
+    public $lname;
+    public $fname;
+    public $datestart;
+    public $dateend;
+    public $datereturn;
 
     /**
-     * @return mixed
+     * @param $lname
+     * @param $fname
+     * @param $datestart
+     * @param $dateend
+     * @param $datereturn
      */
+    public function __construct($lname, $fname, $datestart, $dateend, $datereturn)
+    {
+        $this->lname = $lname;
+        $this->fname = $fname;
+        $this->datestart = $datestart;
+        $this->dateend = $dateend;
+        $this->datereturn = $datereturn;
+    }
+
+
     public function getDateStart()
     {
         return $this->dateStart;
     }
 
-    /**
-     * @param mixed $dateStart
-     */
-    public function setDateStart($dateStart)
-    {
-        $this->dateStart = $dateStart;
-    }
 
-    /**
-     * @return mixed
-     */
     public function getDateEnd()
     {
         return $this->dateEnd;
     }
 
-    /**
-     * @param mixed $dateEnd
-     */
-    public function setDateEnd($dateEnd)
-    {
-        $this->dateEnd = $dateEnd;
-    }
 
-    /**
-     * @return mixed
-     */
     public function getIdAbs()
     {
         return $this->idAbs;
     }
 
-    /**
-     * @param mixed $idAbs
-     */
-    public function setIdAbs($idAbs)
-    {
-        $this->idAbs = $idAbs;
-    }
-
-    /**
-     * @return mixed
-     */
     public function getDateReturn()
     {
         return $this->dateReturn;
     }
 
-    /**
-     * @param mixed $dateReturn
-     */
-    public function setDateReturn($dateReturn)
+
+
+    public function getFname()
     {
-        $this->dateReturn = $dateReturn;
+        return $this->fname;
+    }
+
+    public function getLname()
+    {
+        return $this->lname;
     }
 
 
+
+    public function __toString() {
+        return $this->fname . " " . $this->lname . " - du "
+            . $this->datestart . " au " . $this->dateend
+            . " (retour prévu : " . $this->datereturn . ")";
+    }
 
 }

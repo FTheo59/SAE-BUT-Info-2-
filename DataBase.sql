@@ -53,3 +53,12 @@ where idUser < 0;
 ALTER TABLE Account
     ALTER COLUMN password SET NOT NULL;
 --rollback ALTER TABLE Account drop column password;
+
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
+
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (5, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
+values ('05/05/2025', '05/06/2025',-1,  5, '05/07/2025','2nd class');
