@@ -39,12 +39,13 @@
 
     <label>Justificatif :</label>
     <input type="file" name="justificatif" required><br>
+    <input type="hidden" name="justificatif_path" value="">
 
     <label>Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
 
     <input type="submit" value="Annuler" name="Annuler">
-    <input type="submit" value="Soumettre" name="Soumettre">
+    <input type="submit" value="Soumettre" id="sumbitBtn" name="Soumettre">
 </form>
 
 
