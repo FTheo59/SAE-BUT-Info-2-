@@ -59,7 +59,7 @@ try {
 <body>
 <div class="app" aria-label="Application de Gestion des Absences">
     <aside class="sidebar" aria-label="Barre Latérale de Navigation">
-        <div><strong>Menu des Élèves Absents</strong></div>
+        <div><strong>Menu des Absences</strong></div>
         <ul>
             <li><a href="?filter=all">Liste des Absents</a></li>
             <li><a href="?filter=justified">Absences Justifiées</a></li>
