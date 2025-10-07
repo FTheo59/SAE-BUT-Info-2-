@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8"/>
-    <link rel="stylesheet" href="proof.css">
+    <link rel="stylesheet" href="../Vue/proof.css">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
     <title>
@@ -34,6 +34,7 @@
         <option value="">-- Choisir un motif --</option>
         <option value="Transport">Transport</option>
         <option value="Maladie">Maladie</option>
+        <option value="Convocation">Convocation</option>
         <option value="Autre">Autre</option>
     </select><br>
 
