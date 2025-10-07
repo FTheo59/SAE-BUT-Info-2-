@@ -2,6 +2,11 @@
 require_once "../../init.php";
 include_once "../../modele/Absence.php";
 include "../../InfosBDD.php";
+include "../../gestionDroits.php";
+if (!isset($_SESSION['user']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['user']['role'])) {
+    header('Location: ../../Accueil/controleur/Accueil.php');
+    exit;
+}
 
 $hostDBB = new InfosBDD();
 $host = $hostDBB->getHost();
@@ -20,8 +25,8 @@ try {
     $absences = [];
     foreach ($abss as $row) {
         $absenceA = new Absence(
-            $row['fname'],
             $row['lname'],
+            $row['fname'],
             $row['datestart'],
             $row['dateend'],
             $row['datereturn']
@@ -32,6 +37,8 @@ try {
 } catch (PDOException $e) {
     echo $e->getMessage();
 }
+
+require_once "../View/tableauAbs.php";
 ?>
 
 

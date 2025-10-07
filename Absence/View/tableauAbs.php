@@ -12,12 +12,14 @@
     ?>
 </head>
 <body>
+
+
 <div class="displayAbsences">
     <p class="noffers">Nombre d'absences trouvées : <?php echo $noffers ?></p>
 
     <p>Voici la liste de vos absences :</p>
 
-    <?php if (empty($absences)) { ?>
+    <?php if (empty($absences)) {?>
         <h2>Vous n'avez aucune absence</h2>
     <?php } else { ?>
 
@@ -25,8 +27,8 @@
         <table border="1" cellpadding="8" cellspacing="0">
             <thead>
             <tr>
-                <th>Prénom</th>
                 <th>Nom</th>
+                <th>Prénom</th>
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
@@ -35,21 +37,21 @@
             <tbody>
             <?php foreach ($absences as $abs) { ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($abs->fname); ?></td>
-                    <td><?php echo htmlspecialchars($abs->lname); ?></td>
-                    <td><?php echo htmlspecialchars($abs->datestart); ?></td>
-                    <td><?php echo htmlspecialchars($abs->dateend); ?></td>
-                    <td><?php echo htmlspecialchars($abs->datereturn); ?></td>
+                    <td><?php echo $abs->getLname(); ?></td>
+                    <td><?php echo $abs->getFname(); ?></td>
+                    <td><?php echo $abs->getDateStart(); ?></td>
+                    <td><?php echo $abs->getDateEnd(); ?></td>
+                    <td><?php echo $abs->getDateReturn(); ?></td>
                 </tr>
             <?php } ?>
             </tbody>
         </table>
     <?php } ?>
 
+</div>
     <?php
     include_once "../../Accueil/vue/footer.php";
     echo footer();
     ?>
-</div>
 </body>
 </html>
