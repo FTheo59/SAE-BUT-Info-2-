@@ -2,83 +2,107 @@
 
 class Absence
 {
-    private $dateStart;
-    private $dateEnd;
-    private $idAbs;
-    private $dateReturn;
+    public $lname;
+    public $fname;
+    public $datestart;
+    public $dateend;
+    public $datereturn;
 
-    public function __construct($a)
+    public function __construct($lname, $fname, $datestart, $dateend, $datereturn)
     {
-        $this->dateStart = $a;
-        $this->dateEnd = $a;
-        $this->idAbs = $a;
-        $this->dateReturn = $a;
+        $this->lname = $lname;
+        $this->fname = $fname;
+        $this->datestart = $datestart;
+        $this->dateend = $dateend;
+        $this->datereturn = $datereturn;
     }
 
     /**
      * @return mixed
      */
-    public function getDateStart()
+    public function getLname()
     {
-        return $this->dateStart;
+        return $this->lname;
     }
 
     /**
-     * @param mixed $dateStart
+     * @param mixed $lname
      */
-    public function setDateStart($dateStart)
+    public function setLname($lname)
     {
-        $this->dateStart = $dateStart;
-    }
-
-    /**
-     * @return mixed
-     */
-    public function getDateEnd()
-    {
-        return $this->dateEnd;
-    }
-
-    /**
-     * @param mixed $dateEnd
-     */
-    public function setDateEnd($dateEnd)
-    {
-        $this->dateEnd = $dateEnd;
+        $this->lname = $lname;
     }
 
     /**
      * @return mixed
      */
-    public function getIdAbs()
+    public function getFname()
     {
-        return $this->idAbs;
+        return $this->fname;
     }
 
     /**
-     * @param mixed $idAbs
+     * @param mixed $fname
      */
-    public function setIdAbs($idAbs)
+    public function setFname($fname)
     {
-        $this->idAbs = $idAbs;
+        $this->fname = $fname;
     }
 
     /**
      * @return mixed
      */
-    public function getDateReturn()
+    public function getDatestart()
     {
-        return $this->dateReturn;
+        return $this->datestart;
     }
 
     /**
-     * @param mixed $dateReturn
+     * @param mixed $datestart
      */
-    public function setDateReturn($dateReturn)
+    public function setDatestart($datestart)
     {
-        $this->dateReturn = $dateReturn;
+        $this->datestart = $datestart;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDateend()
+    {
+        return $this->dateend;
+    }
+
+    /**
+     * @param mixed $dateend
+     */
+    public function setDateend($dateend)
+    {
+        $this->dateend = $dateend;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getDatereturn()
+    {
+        return $this->datereturn;
+    }
+
+    /**
+     * @param mixed $datereturn
+     */
+    public function setDatereturn($datereturn)
+    {
+        $this->datereturn = $datereturn;
     }
 
 
+    public function __toString()
+    {
+        return $this->fname . " " . $this->lname . " - du "
+            . $this->datestart . " au " . $this->dateend
+            . " (retour prévu : " . $this->datereturn . ")";
+    }
 
 }

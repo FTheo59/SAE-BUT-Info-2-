@@ -22,49 +22,45 @@ $session = $_SESSION['user'] =
     ];
 ?>
 
-
-
-
-
 <?php
-    if (isset($_POST['Soumettre'])) {
-        print_r($_SESSION);
-        if (isset($_SESSION["user"])) {
-            $email = $_SESSION['user']["email"];
-            $idUser = $_SESSION['user']["iduser"];
-            $fname = $_SESSION['user']["fname"];
-            $lname = $_SESSION['user']["lname"];
 
-            $motif = $_POST['motif'];
-            $description = $_POST['description'];
-            $justificatif = $_POST['justificatif'];
-            $dateDebut = str_replace("T", " ", $_POST['dateDebut']) . ":00";
-            $dateFin   = str_replace("T", " ", $_POST['dateFin']) . ":00";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    if (isset($_SESSION["user"])) {
+        $email = $_SESSION['user']["email"];
+        $idUser = $_SESSION['user']["iduser"];
+        $fname = $_SESSION['user']["fname"];
+        $lname = $_SESSION['user']["lname"];
 
-
-
-            $req = $pdo->prepare('
-            INSERT INTO Proof(idProof, dateStart, dateEnd, motif, fileproof, comment)
-            VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
-            $req->bindParam(":dateDebut", $dateDebut);
-            $req->bindParam(":dateFin", $dateFin);
-            $req->bindParam(":motif", $motif);
-            $req->bindParam(":justificatif", $justificatif);
-            $req->bindParam(":comment", $description);
+        $dateDebut = $_POST['dateDebut'];
+        $dateFin = $_POST['dateFin'];
+        $motif = $_POST['motif'];
+        $description = $_POST['description'];
+        $justificatif = $_POST['justificatif'];
 
 
-            if ($req->execute()) {
-                echo("insertion réussie");
-                header("Location: " . $_SERVER['PHP_SELF'] . "?success=1");
-                exit();
-            } else {
-                echo("pas réussie");
-            }
+        $req = $conn1->prepare('
+            INSERT INTO Proof
+            VALUES (DEFAULT, :idUser, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
+        $req->bindParam(":idUser", $idUser);
+        $req->bindParam(":dateDebut", $dateDebut);
+        $req->bindParam(":dateFin", $dateFin);
+        $req->bindParam(":motif", $motif);
+        $req->bindParam(":justificatif", $justificatif);
+        $req->bindParam(":comment", $description);
+
+
+        if ($req->execute()) {
+            echo("insertion réussie");
+        } else {
+            echo("pas réussie");
         }
+    } else {
+        echo("ok");
     }
+}
 
 
 require_once "../Vue/proofpage.php";
-    ?>
+?>
 
 
