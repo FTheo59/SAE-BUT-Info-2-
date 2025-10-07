@@ -17,23 +17,21 @@ $pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $passwor
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
 ]);
 
-$session = $_SESSION['idUser'] =
-    [   'email' => 'dephine.milice@uphf.fr',
-        'iduser' => -1,
-        'lname' => 'Delphine',
-        'fname' => 'Milice',
-        'role' => 0
-    ];
-?>
+
+$sesIdUser = $_SESSION["idUser"];
+$sesEmail =$_SESSION["email"];
+$sesFname =$_SESSION["fname"];
+$sesLname =$_SESSION["lname"];
+$sesRole =$_SESSION["role"];?>
 
 <?php
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_SESSION["user"])) {
-        $email = $_SESSION['user']["email"];
-        $idUser = $_SESSION['user']["iduser"];
-        $fname = $_SESSION['user']["fname"];
-        $lname = $_SESSION['user']["lname"];
+    if (isset($_SESSION["idUser"])) {
+        $email = $_SESSION['user']["sesEmail"];
+        $idUser = $_SESSION['user']["sesIdUser"];
+        $fname = $_SESSION['user']["sesFname"];
+        $lname = $_SESSION['user']["sesLname"];
 
         $dateDebut = $_POST['dateDebut'];
         $dateFin = $_POST['dateFin'];
