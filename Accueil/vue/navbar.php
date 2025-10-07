@@ -10,7 +10,7 @@ function navbar()
 
 
 
-    if (!isset($_SESSION['user'])) {
+    if (!isset($_SESSION['idUser'])) {
         return $head . '
         <div class="container">
             <a href="../../Accueil/controleur/Accueil.php">
@@ -21,11 +21,11 @@ function navbar()
             </a>
         </div>';
     } else {
-        require $head . '<div class="container">
+        return $head . '<div class="container">
 <a href="../../Accueil/controleur/Accueil.php">
     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
 </a>
-    <a onclick="myFunction()" class="button dropbtn">' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' <i class="bi bi-person-circle"></i></a>
+    <a onclick="" class="button dropbtn">' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' <i class="bi bi-person-circle"></i></a>
 </div>
 
 ';
