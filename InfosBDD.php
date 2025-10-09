@@ -1,12 +1,11 @@
 <?php
 
 class InfosBDD{
-    private $host="localhost";
-    private $dbname="sae";
-    private $user="lunagllt";
-    private $password="yannlepigeon";
-    private $port="1234";
-
+    private $host="aws-1-eu-west-3.pooler.supabase.com";
+    private $dbname="postgres";
+    private $user="postgres.meqgvgevblssxfgmlern";
+    private $password="mW2iIAfjVXiKjk9v";
+    private $port = "6543";
 
     public function getHost()
     {
@@ -28,7 +27,10 @@ class InfosBDD{
         return $this->password;
     }
 
-    public function getPort()
+    /**
+     * @return string
+     */
+    public function getPort(): string
     {
         return $this->port;
     }

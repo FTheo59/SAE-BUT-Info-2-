@@ -11,45 +11,44 @@ $host = $hostDBB->getHost();
 $dbname = $hostDBB->getDBname();
 $username = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
+$port = $hostDBB->getPort();
 
-$pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+$pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
 ]);
 
-
-$sesIdUser = $_SESSION["idUser"];
 ?>
 
+
+
+
+
 <?php
+if (isset($_POST['Soumettre'])) {
+    if (isset($_SESSION["user"])) {
+        $idUser = $_SESSION["iduser"];
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_SESSION["idUser"])) {
-
-        $dateDebut = $_POST['dateDebut'];
-        $dateFin = $_POST['dateFin'];
         $motif = $_POST['motif'];
         $description = $_POST['description'];
-        $justificatif = $_POST['justificatif'];
+        $justificatif = $_POST['proof'];
+        $dateDebut = str_replace("T", " ", $_POST['dateDebut']) . ":00";
+        $dateFin   = str_replace("T", " ", $_POST['dateFin']) . ":00";
+
 
 
         $req = $pdo->prepare('
-            INSERT INTO Proof
-            VALUES (DEFAULT, :idUser, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
-        $req->bindParam(":idUser", $sesIdUser);
+        INSERT INTO proof(idProof, dateStart, dateEnd, motif, fileproof, comment)
+        VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :proof, :comment)
+    ');
+
         $req->bindParam(":dateDebut", $dateDebut);
         $req->bindParam(":dateFin", $dateFin);
         $req->bindParam(":motif", $motif);
-        $req->bindParam(":justificatif", $justificatif);
+        $req->bindParam(":proof", $justificatif);
         $req->bindParam(":comment", $description);
 
 
-        if ($req->execute()) {
-            echo("insertion réussie");
-        } else {
-            echo("pas réussie");
-        }
-    } else {
-        echo("ok");
+        $req->execute();
     }
 }
 
@@ -57,6 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 require_once "../Vue/proofpage.php";
 ?>
 
+<!--
 <script>
     // Variables PHP → JS (uniquement pour l'envoi du fichier)
     const SUPABASE_URL = <?= json_encode($SUPABASE_URL) ?>;
@@ -130,3 +130,4 @@ require_once "../Vue/proofpage.php";
         });
     }
 </script>
+!-->
