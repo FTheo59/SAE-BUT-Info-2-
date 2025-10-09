@@ -16,6 +16,7 @@
 
 </head>
 
+<div id="justificatif_path"></div>
 
 <form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data">
     <label>Date début :</label>

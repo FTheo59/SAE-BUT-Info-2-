@@ -3,8 +3,12 @@ require "../../init.php";
 include "../../InfosBDD.php";
 require_once "../Vue/proofpage.php";
 
-$SUPABASE_URL      = 'https://meqgvgevblssxfgmlern.supabase.co/';
-$SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1lcWd2Z2V2Ymxzc3hmZ21sZXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MTcwNTAsImV4cCI6MjA3NDI5MzA1MH0.3WVzYc7VYWDS5182uNLiz3sR4OIvCHDKqUAII7HiIDM';
+// Configuration Cloudflare R2
+$CLOUDFLARE_ACCOUNT_ID = '9e389e0ebab62cde9684c1098863ba7b';
+$CLOUDFLARE_ACCESS_KEY_ID = '7a324722577342da038e679c81c918f1';
+$CLOUDFLARE_SECRET_ACCESS_KEY = 'ee50cd7f516f8735272774293b6c9fc91286479d4f1f8a31eb4e86aabd4662b4';
+$CLOUDFLARE_BUCKET_NAME = 'justificatifs-sae';
+$CLOUDFLARE_ENDPOINT = "https://9e389e0ebab62cde9684c1098863ba7b.eu.r2.cloudflarestorage.com/justificatifs-sae";
 
 $hostDBB = new InfosBDD();
 $host = $hostDBB->getHost();
@@ -28,11 +32,18 @@ if (isset($_POST['Soumettre'])) {
     if (isset($_SESSION["idUser"])) {
         $motif = $_POST['motif'];
         $description = $_POST['description'];
-        $justificatif = $_FILES['proof']["name"];
+
+        // Génération du nom du justificatif au format demandé
+        $prenom = $_SESSION["fname"] ?? '';
+        $nom = $_SESSION["lname"] ?? '';
+        $timestamp = time();
+        $nomFichier = $_FILES['proof']["name"];
+
+        // Format: prenom.nom/timestamp-nomdufichier.pdf
+        $justificatif = strtolower($prenom) . '.' . strtolower($nom) . '/' . $timestamp . '-' . $nomFichier;
+
         $dateDebut = str_replace("T", " ", $_POST['dateDebut']) . ":00";
         $dateFin   = str_replace("T", " ", $_POST['dateFin']) . ":00";
-
-        
 
         $req = $pdo->prepare('
         INSERT INTO proof
@@ -45,85 +56,69 @@ if (isset($_POST['Soumettre'])) {
         $req->bindParam(":proof", $justificatif);
         $req->bindParam(":comment", $description);
 
-
         $req->execute();
+
+        echo "<script>alert('Justificatif enregistré avec succès !');</script>";
     }
 }
 
 ?>
 
-<!--
-<script>
-    // Variables PHP → JS (uniquement pour l'envoi du fichier)
-    const SUPABASE_URL = <?= json_encode($SUPABASE_URL) ?>;
-    const SUPABASE_ANON_KEY = <?= json_encode($SUPABASE_ANON_KEY) ?>;
-    const USER_EMAIL = <?= json_encode($_SESSION['user']['email'] ?? '') ?>;
+<?php
+// === Configuration Cloudflare R2 ===
+$accountId = '9e389e0ebab62cde9684c1098863ba7b';
+$accessKey = '7a324722577342da038e679c81c918f1';
+$secretKey = 'ee50cd7f516f8735272774293b6c9fc91286479d4f1f8a31eb4e86aabd4662b4';
+$bucket = 'justificatifs-sae';
+$endpoint = "https://9e389e0ebab62cde9684c1098863ba7b.eu.r2.cloudflarestorage.com/justificatifs-sae";
 
-    // Création du client Supabase (sans logique de session/BDD)
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// === Fichier envoyé depuis ton formulaire ===
+if (isset($_FILES['proof']) && $_FILES['proof']['error'] === UPLOAD_ERR_OK) {
+    $fileName = basename($_FILES['proof']['name']);
+    $fileTmp = $_FILES['proof']['tmp_name'];
+    $fileData = file_get_contents($fileTmp);
 
-    // Cible le champ fichier et le formulaire existants
-    const form = document.querySelector('form[action="../controller/ProofPage.php"]');
-    const fileInput = form ? form.querySelector('input[name="justificatif"]') : null;
+    // === Informations nécessaires à la signature ===
+    $method = "PUT";
+    $date = gmdate("D, d M Y H:i:s T"); // Date au format HTTP
+    $resource = "/$bucket/$fileName";
+    $contentType = "application/octet-stream"; // ou le vrai type MIME
 
-    // Crée/maintient un champ caché pour transmettre le chemin du fichier uploadé au backend PHP
-    function ensureHiddenPathInput() {
-        if (!form) return null;
-        let hidden = form.querySelector('input[name="justificatif_path"]');
-        if (!hidden) {
-            hidden = document.createElement('input');
-            hidden.type = 'hidden';
-            hidden.name = 'justificatif_path';
-            form.appendChild(hidden);
-        }
-        return hidden;
+    // === Construction de la signature AWS v2 (compatible R2) ===
+    $stringToSign = "$method\n\n$contentType\n$date\n$resource";
+    $signature = base64_encode(hash_hmac("sha1", $stringToSign, $secretKey, true));
+
+    $authorization = "AWS $accessKey:$signature";
+
+    // === Préparation de la requête cURL ===
+    $ch = curl_init("$endpoint$resource");
+    curl_setopt_array($ch, [
+            CURLOPT_PUT => true,
+            CURLOPT_INFILE => fopen($fileTmp, "r"),
+            CURLOPT_INFILESIZE => strlen($fileData),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => [
+                    "Date: $date",
+                    "Authorization: $authorization",
+                    "Content-Type: $contentType",
+            ],
+    ]);
+
+    // === Exécution ===
+    $response = curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($status >= 200 && $status < 300) {
+        echo "✅ Upload réussi !<br>";
+        echo "Nom du fichier : $fileName<br>";
+        echo "URL publique (si bucket public) :<br>";
+        echo "$endpoint/$bucket/$fileName";
+    } else {
+        echo "❌ Erreur lors de l'upload (HTTP $status):<br>";
+        echo "<pre>$response</pre>";
     }
-
-    async function uploadFile(file) {
-        if (!file) return { ok: false, error: 'Aucun fichier sélectionné.' };
-        if (file.type !== 'application/pdf') {
-            return { ok: false, error: 'Le fichier doit être un PDF.' };
-        }
-
-        // Nom du fichier : horodatage + nom
-        const filename = Date.now() + '_' + encodeURIComponent(file.name);
-
-        // Dossier : partie avant le @ dans l’email (fallback si vide)
-        const username = (USER_EMAIL && USER_EMAIL.includes('@')) ? USER_EMAIL.split('@')[0] : 'anonymous';
-        const bucket = 'justificatifs'; // Adapter si besoin
-        const object_path = username + '/' + filename;
-
-        // Upload vers Supabase Storage
-        const { error } = await supabaseClient
-            .storage
-            .from(bucket)
-            .upload(object_path, file, {
-                cacheControl: '3600',
-                upsert: false
-            });
-
-        if (error) {
-            console.error('Erreur upload Supabase:', error);
-            return { ok: false, error: error.message };
-        }
-
-        return { ok: true, path: object_path };
-    }
-
-    if (fileInput && form) {
-        // Upload dès que l'utilisateur choisit un fichier
-        fileInput.addEventListener('change', async () => {
-            const file = fileInput.files && fileInput.files[0];
-            const result = await uploadFile(file);
-            if (!result.ok) {
-                alert(result.error);
-                return;
-            }
-            const hidden = ensureHiddenPathInput();
-            if (hidden) hidden.value = result.path;
-            // Optionnel: informer l'utilisateur
-            alert('Fichier envoyé avec succès.');
-        });
-    }
-</script>
-!-->
+} else {
+    echo "Aucun fichier envoyé.";
+}
+?>

@@ -1,4 +1,3 @@
-
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -438,7 +437,77 @@ input[type="distance"].distaceS:hover {
     border-right: 6px solid transparent;
     border-top: 6px solid #4285F4;
 }
-s
 
 
+.displayAbsences {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
+.displayAbsences h2 {
+    color: #33506e;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.displayAbsences h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(135deg, #33506e 0%, #4b6d80 100%);
+    border-radius: 2px;
+}
+
+/* Message quand aucune donnée */
+.displayAbsences p {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+    padding: 40px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border-left: 4px solid #33506e;
+}
+
+@media only screen and (max-width: 768px) {
+    .proof-table {
+        font-size: 12px;
+        margin: 20px 0;
+    }
+
+    .proof-table th,
+    .proof-table td {
+        padding: 12px 15px;
+    }
+
+    .displayAbsences {
+        padding: 15px;
+    }
+
+    .displayAbsences h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    .proof-table th,
+    .proof-table td {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .proof-table th {
+        font-size: 12px;
+    }
+}
