@@ -8,11 +8,13 @@ $host = $hostDBB->getHost();
 $dbname = $hostDBB->getDBname();
 $username = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
+$port = $hostDBB->getPort();
 
 try {
-    $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
+    $pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
+    echo "<script>console.log('Connexion à la BDD réussie');</script>";
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $email = $_POST["email"] ?? "";
@@ -38,6 +40,8 @@ try {
         }
     }
 } catch (PDOException $e) {
+    // Log erreur connexion BDD
+    echo "<script>console.error('Erreur de connexion à la BDD : " . addslashes($e->getMessage()) . "');</script>";
     die("Erreur de connexion : " . $e->getMessage());
 }
 require "../view/conn.php";

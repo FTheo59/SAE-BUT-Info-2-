@@ -1,10 +1,12 @@
 <?php
 
 class InfosBDD{
-    private $host="iutinfo-sgbd.uphf.fr";
-    private $dbname="iutinfo369";
-    private $user="iutinfo369";
-    private $password="TAbyIrCd";
+    private $host="localhost";
+    private $dbname="sae";
+    private $user="lunagllt";
+    private $password="yannlepigeon";
+    private $port="1234";
+
 
     public function getHost()
     {
@@ -24,6 +26,11 @@ class InfosBDD{
     public function getPassword()
     {
         return $this->password;
+    }
+
+    public function getPort()
+    {
+        return $this->port;
     }
 
 }
