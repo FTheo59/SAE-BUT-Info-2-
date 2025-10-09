@@ -19,7 +19,7 @@
 
 <form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data">
     <label>Date début :</label>
-    <input type="datetime-local" name="dateDebut" id="dateDebut" >
+    <input type="datetime-local" name="dateDebut" id="dateDebut" required>
 
     <label>Date fin :</label>
     <input type="datetime-local" name="dateFin" id="dateFin"
@@ -27,7 +27,8 @@
            oninput="this.setCustomValidity('');
                     if(this.value && dateDebut. && this.value <= dateDebut.value){
                         this.setCustomValidity('La date de fin doit être supérieure à la date de début.');
-                    }"><br>
+                    }"
+           required><br>
 
     <label>Motif :</label>
     <select name="motif" id="motif" required>
@@ -39,7 +40,7 @@
     </select><br>
 
     <label>Justificatif :</label>
-    <input type="file" name="proof" id="proof"><br>
+    <input type="file" name="proof" id="proof" required><br>
 
     <label>Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>

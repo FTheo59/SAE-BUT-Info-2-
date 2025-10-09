@@ -1,3 +1,6 @@
+
+DROP TABLE IF EXISTS Account, listabs, proof, ProofExamine cascade ;
+
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
 (

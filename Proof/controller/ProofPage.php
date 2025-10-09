@@ -25,19 +25,17 @@ $pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $passwor
 
 <?php
 if (isset($_POST['Soumettre'])) {
-    if (isset($_SESSION["user"])) {
-        $idUser = $_SESSION["iduser"];
-
+    if (isset($_SESSION["idUser"])) {
         $motif = $_POST['motif'];
         $description = $_POST['description'];
-        $justificatif = $_POST['proof'];
+        $justificatif = $_FILES['proof']["name"];
         $dateDebut = str_replace("T", " ", $_POST['dateDebut']) . ":00";
         $dateFin   = str_replace("T", " ", $_POST['dateFin']) . ":00";
 
-
+        
 
         $req = $pdo->prepare('
-        INSERT INTO proof(idProof, dateStart, dateEnd, motif, fileproof, comment)
+        INSERT INTO proof
         VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :proof, :comment)
     ');
 
@@ -52,8 +50,6 @@ if (isset($_POST['Soumettre'])) {
     }
 }
 
-
-require_once "../Vue/proofpage.php";
 ?>
 
 <!--
