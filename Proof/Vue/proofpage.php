@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8"/>
-    <link rel="stylesheet" href="proof.css">
+    <link rel="stylesheet" href="../Vue/proof.css">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
     <title>
@@ -34,17 +34,19 @@
         <option value="">-- Choisir un motif --</option>
         <option value="Transport">Transport</option>
         <option value="Maladie">Maladie</option>
+        <option value="Convocation">Convocation</option>
         <option value="Autre">Autre</option>
     </select><br>
 
     <label>Justificatif :</label>
     <input type="file" name="justificatif" required><br>
+    <input type="hidden" name="justificatif_path" value="">
 
     <label>Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
 
     <input type="submit" value="Annuler" name="Annuler">
-    <input type="submit" value="Soumettre" name="Soumettre">
+    <input type="submit" value="Soumettre" id="sumbitBtn" name="Soumettre">
 </form>
 
 

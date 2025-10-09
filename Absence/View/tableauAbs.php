@@ -5,44 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
-    <meta property="og:type" content="website">
-    <meta property="og:author" content="Stage UPHF">
-    <meta property="og:title" content="Stage UPHF">
-    <meta property="og:description"
-          content="Stage UPHF est la plateforme pour gérer et trouver le stage qu'il vous faut. En tant qu'étudiant nous vous accompagnons à chaque étape de votre parcours.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-          rel="stylesheet">
-
     <title>GAE - Liste des absences</title>
+    <?php
+    include_once "../../Accueil/vue/navbar.php";
+    echo navbar();
+    ?>
 </head>
 <body>
-<div class="displayAbsences">
-<p class="noffers">Nombre d'absences trouvés : <?php echo $noffers ?></p>
-<!-- Allows you to display the number of internships found -->
-<p>
-    Voici la liste de vos absences :
-</p>
-<ul class="absences">
-    <?php
-    if (count($absences) == 0) { //if there is no stage
-        echo "<h1>Vous n'avez aucune absence</h1>"; //display a message
-    }
-    foreach ($absences
 
-    as $abs) { //we get all the stages
-    ?>
-    <div>
-        <div>
-            <h1><?php echo $abs ?></h1>
-        </div>
-        <?php } ?>
-</ul>
-<?php
-include_once "../../Accueil/vue/footer.php"; //we display the footer
-echo footer();
-?>
+
+<div class="displayAbsences">
+    <p class="noffers">Nombre d'absences trouvées : <?php echo $noffers ?></p>
+
+    <p>Voici la liste de vos absences :</p>
+
+    <?php if (empty($absences)) {?>
+        <h2>Vous n'avez aucune absence</h2>
+    <?php } else { ?>
+
+
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Date retour</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($absences as $abs) { ?>
+                <tr>
+                    <td><?php echo $abs->getLname(); ?></td>
+                    <td><?php echo $abs->getFname(); ?></td>
+                    <td><?php echo $abs->getDateStart(); ?></td>
+                    <td><?php echo $abs->getDateEnd(); ?></td>
+                    <td><?php echo $abs->getDateReturn(); ?></td>
+                </tr>
+            <?php } ?>
+            </tbody>
+        </table>
+    <?php } ?>
+
 </div>
+    <?php
+    include_once "../../Accueil/vue/footer.php";
+    echo footer();
+    ?>
 </body>
 </html>
