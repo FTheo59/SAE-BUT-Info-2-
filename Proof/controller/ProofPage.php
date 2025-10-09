@@ -11,27 +11,19 @@ $host = $hostDBB->getHost();
 $dbname = $hostDBB->getDBname();
 $username = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
-$port = $hostDBB->getPort();
 
-$pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
+$pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
 ]);
 
 
 $sesIdUser = $_SESSION["idUser"];
-$sesEmail =$_SESSION["email"];
-$sesFname =$_SESSION["fname"];
-$sesLname =$_SESSION["lname"];
-$sesRole =$_SESSION["role"];?>
+?>
 
 <?php
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_SESSION["idUser"])) {
-        $email = $_SESSION['user']["sesEmail"];
-        $idUser = $_SESSION['user']["sesIdUser"];
-        $fname = $_SESSION['user']["sesFname"];
-        $lname = $_SESSION['user']["sesLname"];
 
         $dateDebut = $_POST['dateDebut'];
         $dateFin = $_POST['dateFin'];
@@ -40,10 +32,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $justificatif = $_POST['justificatif'];
 
 
-        $req = $conn1->prepare('
+        $req = $pdo->prepare('
             INSERT INTO Proof
             VALUES (DEFAULT, :idUser, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
-        $req->bindParam(":idUser", $idUser);
+        $req->bindParam(":idUser", $sesIdUser);
         $req->bindParam(":dateDebut", $dateDebut);
         $req->bindParam(":dateFin", $dateFin);
         $req->bindParam(":motif", $motif);
