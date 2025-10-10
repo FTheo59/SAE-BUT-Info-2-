@@ -15,8 +15,6 @@
 
 
 <div class="displayAbsences">
-    <p class="noffers">Nombre d'absences trouvées : <?php echo $noffers ?></p>
-
     <p>Voici la liste de vos absences :</p>
 
     <?php if (empty($absences)) {?>

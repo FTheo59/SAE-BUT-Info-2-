@@ -39,6 +39,8 @@ CREATE TABLE Absence
 --changeset Theo.Lagneau:2
 insert into Account (idUser, email, fname, lname, role)
 values (-4, 'mirouan.olivier@uphf.fr', 'Mirouan', 'Olivier', 3),
+       (-5, 'theo.lagneau@uphf.fr', 'Theo', 'Lagneau', 3),
+       (-6, 'matthis.lustremant@uphf.fr', 'Matthis', 'Lustremant', 3),
        (-1, 'delphine.milice@uphf.fr', 'Delphine', 'Milice', 0),
        (-3, 'fabrice.messagen@uphf.fr', 'Fabrice', 'Messager', 2),
        (-2, 'christelle.roze@uphf.fr', 'Christelle', 'Roze', 1);
@@ -58,7 +60,27 @@ insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
 
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (5, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
+values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
+
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
 
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-1,  5, '05/07/2025','2nd class');
+values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025','2nd class');
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
+values ('05/05/2025', '05/06/2025',-5,  1, '05/07/2025','2nd class');
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
+values ('05/05/2025', '05/06/2025',-6,  5, '05/07/2025','2nd class');
+
+insert into ProofExamine(idProof, approved, blocked, date)
+values (1,true,default,'05/07/2025 10:00');
+
+
+insert into ProofExamine(idProof, approved, blocked, date)
+values (4,false,default,'05/07/2025 10:00');
+
+
+insert into ProofExamine(idProof, approved, blocked, date)
+values (5,false,true,'05/07/2025 10:00');
