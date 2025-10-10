@@ -14,16 +14,27 @@ $password = $hostDBB->getPassword();
 try {
     $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
 
-    if (!isset($_POST["recherche"])) {
+    if (isset($_POST["recherche"])) {
         $nom = $_POST["nom"];
         $prenom = $_POST["prenom"];
 
-        // Requête SQL
-        $stmt = $conn->prepare("SELECT :nom, :prenom, absence.datestart, absence.dateend, datereturn, proofexamine.approved FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proof USING (idProof) LEFT JOIN proofexamine USING (idProof)");
-        $stmt->bindParam(":nom", $nom);
-        $stmt->bindParam(":prenom", $prenom);
-        $stmt->execute();
-        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if ($nom == null and $prenom == null){
+            $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                                      FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)");
+            $stmt->execute();
+            $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } else {
+
+            // Requête SQL
+            $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                                      FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                                      WHERE fname = :prenom and lname = :nom");
+            $stmt->bindParam(":nom", $nom);
+            $stmt->bindParam(":prenom", $prenom);
+            $stmt->execute();
+            $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        }
 
         $absences = [];
         foreach ($abss as $row) {

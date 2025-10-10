@@ -18,7 +18,7 @@
     <form method="Post">
         nom : <input type="text" name="nom">
         prenom : <input type="text" name="prenom">
-        prenom : <input type="button" name="recherche">
+        prenom : <input type="submit" name="recherche">
     </form>
     <p>Voici la liste de vos absences :</p>
 
