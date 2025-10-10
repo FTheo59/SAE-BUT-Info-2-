@@ -32,7 +32,7 @@ label {
     font-weight: bold;
 }
 
-input[type="text"],
+input[type="email"],
 input[type="password"] {
     width: 100%;
     padding: 10px;
@@ -41,7 +41,7 @@ input[type="password"] {
     border-radius: 4px;
 }
 
-input[type="text"]:invalid {
+input[type="email"]:invalid {
     border-color: red;
 }
 

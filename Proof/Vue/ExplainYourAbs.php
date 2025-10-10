@@ -18,28 +18,28 @@
     <p>Voici la procédure à suivre pour justifier correctement une absence conformément au règlement intérieur de l’IUT.</p>
 
     <h2>1. Quand fournir le justificatif ?</h2>
-    <p>Le justificatif doit être apporté <strong>dans les 48 heures ouvrées</strong> après votre retour. En cas d’absence prolongée (plus de deux jours ouvrés), informez Mme Roze.</p>
+    <p>Le justificatif doit être apporté <strong>dans les 48 heures ouvrées</strong> après votre retour. En cas d’absence prolongée (plus de deux jours ouvrés), informez votre responsable pédagogique.</p>
 
     <h2>2. Quels documents sont acceptés ?</h2>
     <ul>
         <li><strong>Maladie :</strong> certificat médical ou arrêt maladie.</li>
         <li><strong>Problème de transport :</strong> photo ou capture d’écran montrant la perturbation (horaires de train, message SNCF…).</li>
         <li><strong>Convocation :</strong> document officiel (permis, rendez‑vous administratif, convocation judiciaire…).</li>
-        <li><strong>Autres motifs :</strong> toute preuve jugée valable par Mme Roze.</li>
+        <li><strong>Autres motifs :</strong> toute preuve jugée valable par votre responsable pédagogique.</li>
     </ul>
-
-    <div class="note">
-        ⚠️ Un simple bulletin d’absence rempli au secrétariat ne suffit pas : il faut toujours un justificatif officiel.
-    </div>
     <h2>3. Comment transmettre votre justificatif ?</h2>
     <ol>
-        <li>Préparez le fichier justificatif (PDF, JPG ou PNG).</li>
+        <li>Préparez le fichier justificatif (PDF, JPG ou PNG). <em>Vous n'êtes pas obliger d'en mettre un.</em></li>
         <li>Donnez‑le au secrétariat ou déposez‑le en ligne via la plateforme dédiée.</li>
-        <li>Indiquez dans le message : votre <strong>nom</strong>, votre <strong>numéro étudiant</strong>, la ou les <strong>dates d’absence</strong> et le <strong>motif</strong>.</li>
+        <li>Rentrez dans le justificatif : votre <strong>motif</strong>, la <strong>date de debut et de fin</strong> de votre absence, et la <strong>Description</strong> est obligatoire si vous avez mis votre motif comme Autre.</li>
+
     </ol>
     <div class="containermain">
         <img src="../Image/Example.png" alt="Illustration IUT" class="full-image">
     </div>
 </div>
-
+<?php
+include_once "../../Accueil/vue/footer.php";
+echo footer();
+?>
 </body>
