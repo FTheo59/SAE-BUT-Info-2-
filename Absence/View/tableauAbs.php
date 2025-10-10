@@ -15,6 +15,11 @@
 
 
 <div class="displayAbsences">
+    <form method="Post">
+        nom : <input type="text" name="nom">
+        prenom : <input type="text" name="prenom">
+        prenom : <input type="button" name="recherche">
+    </form>
     <p>Voici la liste de vos absences :</p>
 
     <?php if (empty($absences)) {?>

@@ -14,25 +14,33 @@ $password = $hostDBB->getPassword();
 try {
     $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
 
-    // Requête SQL
-    $stmt = $conn->prepare("SELECT lname, fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proof USING (idProof) LEFT JOIN proofexamine USING (idProof)") ;
-    $stmt->execute();
-    $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if (!isset($_POST["recherche"])) {
+        $nom = $_POST["nom"];
+        $prenom = $_POST["prenom"];
 
-    $absences = [];
-    foreach ($abss as $row) {
-        $absenceA = new Absence(
-            $row['lname'],
-            $row['fname'],
-            $row['datestart'],
-            $row['dateend'],
-            $row['datereturn']
-        );
-        $absences[] = $absenceA;
+        // Requête SQL
+        $stmt = $conn->prepare("SELECT :nom, :prenom, absence.datestart, absence.dateend, datereturn, proofexamine.approved FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proof USING (idProof) LEFT JOIN proofexamine USING (idProof)");
+        $stmt->bindParam(":nom", $nom);
+        $stmt->bindParam(":prenom", $prenom);
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $absences = [];
+        foreach ($abss as $row) {
+            $absenceA = new Absence(
+                $row['lname'],
+                $row['fname'],
+                $row['datestart'],
+                $row['dateend'],
+                $row['datereturn']
+            );
+            $absences[] = $absenceA;
+        }
+        $noffers = count($absences);
     }
-    $noffers = count($absences);
 } catch (PDOException $e) {
     echo $e->getMessage();
+
 }
 
 require_once "../View/tableauAbs.php";
