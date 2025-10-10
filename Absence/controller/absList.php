@@ -15,7 +15,7 @@ try {
     $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
 
     // Requête SQL
-    $stmt = $conn->prepare("SELECT lname, fname, datestart, dateend, datereturn FROM absence LEFT JOIN account USING (idUser);");
+    $stmt = $conn->prepare("SELECT lname, fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proof USING (idProof) LEFT JOIN proofexamine USING (idProof)") ;
     $stmt->execute();
     $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 

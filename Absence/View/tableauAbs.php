@@ -30,6 +30,7 @@
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
+                <th>Justifier</th>
             </tr>
             </thead>
             <tbody>
@@ -40,6 +41,14 @@
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
+                    <td>
+                        <a href="../../Proof/controller/ProofPage.php">
+                            <button
+                                    id="justification"
+                                    <?php if ($abs->getApproved()) echo "disabled"; ?>>
+                                Ajouter un justificatif
+                            </button></a>
+                    </td>
                 </tr>
             <?php } ?>
             </tbody>

@@ -7,6 +7,7 @@ class Absence
     public $datestart;
     public $dateend;
     public $datereturn;
+    public $approved;
 
     public function __construct($lname, $fname, $datestart, $dateend, $datereturn)
     {
@@ -15,7 +16,20 @@ class Absence
         $this->datestart = $datestart;
         $this->dateend = $dateend;
         $this->datereturn = $datereturn;
+        $this->approved  = false;
     }
+
+    public function getApproved(): bool
+    {
+        return $this->approved;
+    }
+
+    public function setApproved(bool $approved)
+    {
+        $this->approved = $approved;
+    }
+
+
 
     /**
      * @return mixed
