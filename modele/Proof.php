@@ -96,11 +96,13 @@ class Proof
     function verif($pdo)
     {
         $sql = "
-        UPDATE Proof
-        SET blocked = true,
-            approved = false
-        WHERE creationDate <= (NOW() - INTERVAL '48 hours')
-          AND blocked = false
+        UPDATE ProofExamine
+SET blocked = true,
+    approved = false
+FROM Proof
+WHERE Proof.idProof = ProofExamine.idProof
+  AND Proof.creationDate <= (NOW() - INTERVAL '48 hours')
+  AND ProofExamine.blocked = false;
     ";
         $stmt = $pdo->prepare($sql);
         $stmt->execute();

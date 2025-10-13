@@ -1,11 +1,10 @@
 <?php
 
-class InfosBDD
-{
-    private $host = "iutinfo-sgbd.uphf.fr";
-    private $dbname = "iutinfo349";
-    private $user = "iutinfo349";
-    private $password = "1PSMdK2i";
+class InfosBDD{
+    private $host="iutinfo-sgbd.uphf.fr";
+    private $dbname="iutinfo369";
+    private $user="iutinfo369";
+    private $password="TAbyIrCd";
 
     public function getHost()
     {
