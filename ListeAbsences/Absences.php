@@ -1,8 +1,8 @@
 <?php
-$host="iutinfo-sgbd.uphf.fr";
-$dbname="iutinfo";
-$user="iutinfo";
-$password="password";
+$host="aws-1-eu-west-3.pooler.supabase.com";
+$dbname="postgres";
+$user="postgres.meqgvgevblssxfgmlern";
+$password="mW2iIAfjVXiKjk9v";
 
 try {
     $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
