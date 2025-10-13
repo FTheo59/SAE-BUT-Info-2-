@@ -21,18 +21,60 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     ]);
 
-    // Récupération des justificatifs examinés
+    // Récupération de tous les justificatifs
     $requ = $conn->prepare('SELECT * FROM public.proof');
     $requ->execute();
-    $proofs = $requ->fetchAll(PDO::FETCH_ASSOC);
+    $allProofs = $requ->fetchAll(PDO::FETCH_ASSOC);
 
-    echo "<pre>Nombre de lignes: " . count($proofs) . "</pre>";
+    // Récupération des décisions pour chaque justificatif
+    $requ = $conn->prepare('SELECT idproof, approved, blocked FROM public.proofexamine ORDER BY date DESC');
+    $requ->execute();
+    $decisions = $requ->fetchAll(PDO::FETCH_ASSOC);
 
+    // Indexation des décisions par idproof
+    $decisionMap = [];
+    foreach ($decisions as $d) {
+        if (!isset($decisionMap[$d['idproof']])) {
+            $decisionMap[$d['idproof']] = $d;
+        }
+    }
+
+    // Tri des justificatifs
+    $proofs_no_decision = [];
+    $proofs_accepted = [];
+    $proofs_refused = [];
+
+    foreach ($allProofs as $proof) {
+        $idproof = $proof['idproof'] ?? $proof['id'] ?? $proof['proof_id'];
+        if (!isset($decisionMap[$idproof])) {
+            $proofs_no_decision[] = $proof;
+        } else {
+            $dec = $decisionMap[$idproof];
+            if ($dec['approved'] === 't' || $dec['approved'] === true) {
+                $proofs_accepted[] = $proof;
+            } elseif ($dec['blocked'] === 't' || $dec['blocked'] === true) {
+                $proofs_refused[] = $proof;
+            } else {
+                $proofs_refused[] = $proof;
+            }
+        }
+    }
+
+    // Passage des tableaux triés à la vue
+    $proofs = [
+        'no_decision' => $proofs_no_decision,
+        'accepted' => $proofs_accepted,
+        'refused' => $proofs_refused
+    ];
 
 } catch (PDOException $e) {
     echo $e->getMessage();
     $proofs_json = json_encode(["error" => $e->getMessage()]);
-    $proofs = [];
+    $proofs = [
+        'no_decision' => [],
+        'accepted' => [],
+        'refused' => []
+    ];
 }
 
 // Passage des justificatifs à la vue

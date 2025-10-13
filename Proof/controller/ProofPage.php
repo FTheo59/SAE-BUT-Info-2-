@@ -58,67 +58,66 @@ if (isset($_POST['Soumettre'])) {
 
         $req->execute();
 
-        echo "<script>alert('Justificatif enregistré avec succès !');</script>";
+//        echo "<script>alert('Justificatif enregistré avec succès !');</script>";
     }
 }
-
 ?>
 
 <?php
-// === Configuration Cloudflare R2 ===
-$accountId = '9e389e0ebab62cde9684c1098863ba7b';
-$accessKey = '7a324722577342da038e679c81c918f1';
-$secretKey = 'ee50cd7f516f8735272774293b6c9fc91286479d4f1f8a31eb4e86aabd4662b4';
-$bucket = 'justificatifs-sae';
-$endpoint = "https://9e389e0ebab62cde9684c1098863ba7b.eu.r2.cloudflarestorage.com/justificatifs-sae";
-
-// === Fichier envoyé depuis ton formulaire ===
-if (isset($_FILES['proof']) && $_FILES['proof']['error'] === UPLOAD_ERR_OK) {
-    $fileName = basename($_FILES['proof']['name']);
-    $fileTmp = $_FILES['proof']['tmp_name'];
-    $fileData = file_get_contents($fileTmp);
-
-    // === Informations nécessaires à la signature ===
-    $method = "PUT";
-    $date = gmdate("D, d M Y H:i:s T"); // Date au format HTTP
-    $resource = "/$bucket/$fileName";
-    $contentType = "application/octet-stream"; // ou le vrai type MIME
-
-    // === Construction de la signature AWS v2 (compatible R2) ===
-    $stringToSign = "$method\n\n$contentType\n$date\n$resource";
-    $signature = base64_encode(hash_hmac("sha1", $stringToSign, $secretKey, true));
-
-    $authorization = "AWS $accessKey:$signature";
-
-    // === Préparation de la requête cURL ===
-    $ch = curl_init("$endpoint$resource");
-    curl_setopt_array($ch, [
-            CURLOPT_PUT => true,
-            CURLOPT_INFILE => fopen($fileTmp, "r"),
-            CURLOPT_INFILESIZE => strlen($fileData),
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_HTTPHEADER => [
-                    "Date: $date",
-                    "Authorization: $authorization",
-                    "Content-Type: $contentType",
-            ],
-    ]);
-
-    // === Exécution ===
-    $response = curl_exec($ch);
-    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-
-    if ($status >= 200 && $status < 300) {
-        echo "✅ Upload réussi !<br>";
-        echo "Nom du fichier : $fileName<br>";
-        echo "URL publique (si bucket public) :<br>";
-        echo "$endpoint/$bucket/$fileName";
-    } else {
-        echo "❌ Erreur lors de l'upload (HTTP $status):<br>";
-        echo "<pre>$response</pre>";
-    }
-} else {
-    echo "Aucun fichier envoyé.";
-}
+//// === Configuration Cloudflare R2 ===
+//$accountId = '9e389e0ebab62cde9684c1098863ba7b';
+//$accessKey = '7a324722577342da038e679c81c918f1';
+//$secretKey = 'ee50cd7f516f8735272774293b6c9fc91286479d4f1f8a31eb4e86aabd4662b4';
+//$bucket = 'justificatifs-sae';
+//$endpoint = "https://9e389e0ebab62cde9684c1098863ba7b.eu.r2.cloudflarestorage.com/justificatifs-sae";
+//
+//// === Fichier envoyé depuis ton formulaire ===
+//if (isset($_FILES['proof']) && $_FILES['proof']['error'] === UPLOAD_ERR_OK) {
+//    $fileName = basename($_FILES['proof']['name']);
+//    $fileTmp = $_FILES['proof']['tmp_name'];
+//    $fileData = file_get_contents($fileTmp);
+//
+//    // === Informations nécessaires à la signature ===
+//    $method = "PUT";
+//    $date = gmdate("D, d M Y H:i:s T"); // Date au format HTTP
+//    $resource = "/$bucket/$fileName";
+//    $contentType = "application/octet-stream"; // ou le vrai type MIME
+//
+//    // === Construction de la signature AWS v2 (compatible R2) ===
+//    $stringToSign = "$method\n\n$contentType\n$date\n$resource";
+//    $signature = base64_encode(hash_hmac("sha1", $stringToSign, $secretKey, true));
+//
+//    $authorization = "AWS $accessKey:$signature";
+//
+//    // === Préparation de la requête cURL ===
+//    $ch = curl_init("$endpoint$resource");
+//    curl_setopt_array($ch, [
+//            CURLOPT_PUT => true,
+//            CURLOPT_INFILE => fopen($fileTmp, "r"),
+//            CURLOPT_INFILESIZE => strlen($fileData),
+//            CURLOPT_RETURNTRANSFER => true,
+//            CURLOPT_HTTPHEADER => [
+//                    "Date: $date",
+//                    "Authorization: $authorization",
+//                    "Content-Type: $contentType",
+//            ],
+//    ]);
+//
+//    // === Exécution ===
+//    $response = curl_exec($ch);
+//    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+//    curl_close($ch);
+//
+//    if ($status >= 200 && $status < 300) {
+//        echo "✅ Upload réussi !<br>";
+//        echo "Nom du fichier : $fileName<br>";
+//        echo "URL publique (si bucket public) :<br>";
+//        echo "$endpoint/$bucket/$fileName";
+//    } else {
+//        echo "❌ Erreur lors de l'upload (HTTP $status):<br>";
+//        echo "<pre>$response</pre>";
+//    }
+//} else {
+//    echo "Aucun fichier envoyé.";
+//}
 ?>

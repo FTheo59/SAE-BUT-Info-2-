@@ -396,11 +396,6 @@ input[type="distance"].distaceS:hover {
     border-radius: 5px;
 }
 
-
-
-
-
-
 @media only screen and (max-width: 1000px) {
     .page{
         display:grid;
@@ -479,6 +474,20 @@ input[type="distance"].distaceS:hover {
     border-left: 4px solid #33506e;
 }
 
+.table-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.proof-table {
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 @media only screen and (max-width: 768px) {
     .proof-table {
         font-size: 12px;
@@ -510,4 +519,50 @@ input[type="distance"].distaceS:hover {
     .proof-table th {
         font-size: 12px;
     }
+}
+
+/* Modal décision */
+#decisionModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.3);
+    z-index: 999;
+}
+#decisionModal > div {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 10vh auto;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+#decisionModal button {
+    margin-right: 10px;
+    margin-bottom: 5px;
+    font-size: 15px;
+    min-width: 120px;
+}
+#closeModal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 22px;
+}
+#modalContent ul {
+    list-style: none;
+    padding-left: 0;
+}
+#modalContent li {
+    margin-bottom: 8px;
+}
+
+.center-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
