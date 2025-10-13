@@ -23,7 +23,7 @@ function navbar()
         </div>';
     }
     else {
-        if ($_SESSION['role'] == 4) {
+        if ($_SESSION['role'] == -1) {
             return $head .
 
                 '<div class="container">
@@ -90,6 +90,7 @@ function navbar()
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
+                <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn"> historique </a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn"> Absences </a>
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
                 <a onclick="" class="button dropbtn">
