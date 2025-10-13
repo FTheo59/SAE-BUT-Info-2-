@@ -18,5 +18,5 @@ $proofverif = new Proof();
 
 while (true) {
     $proofverif->verif($pdo);
-    sleep(1800);
+    sleep(2);
 }
