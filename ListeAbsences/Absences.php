@@ -1,9 +1,12 @@
 <?php
+
+/// informations de connexion a la base de données
 $host="aws-1-eu-west-3.pooler.supabase.com";
 $dbname="postgres";
 $user="postgres.meqgvgevblssxfgmlern";
 $password="mW2iIAfjVXiKjk9v";
 
+/// requète pour recevoir toutes les absences de tout les élèves
 try {
     $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -15,6 +18,7 @@ try {
         LEFT JOIN Proof ON Absence.idProof = Proof.idProof
         LEFT JOIN ProofExamine ON Proof.idProof = ProofExamine.idProof
         ORDER BY Absence.dateStart DESC
+        WHERE Account.role = 3;
     ";
 
     $stmt = $pdo->query($query);
@@ -39,7 +43,7 @@ try {
             'dateEnd' => $absence['dateend']
         ];
     }
-
+/// en cas d'échec de la connexion avec la bdd, tewter l'affichage avec des utilisateur de test
 } catch(PDOException $e) {
     $students = [
         ['name' => "Alice Dupont", 'reason' => "Maladie", 'class' => "L3 Info", 'dateStart' => date('Y-m-d'), 'dateEnd' => date('Y-m-d')],
