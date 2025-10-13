@@ -45,8 +45,8 @@ function navbar()
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Proof/controller/proofpage.php" class="button dropbtn"> Absences </a>
-                <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
+                <a href="../../Absence/controller/absList.php class="button dropbtn""> liste absences </a>
+                <a href="../../Connexion/controller/deconn.php class="button dropbtn""> Deconnexion</a>
                 <a onclick="" class="button dropbtn">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
@@ -60,7 +60,6 @@ function navbar()
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Proof/controller/proofpage.php"> Absences </a>
                 <a href="../../Connexion/controller/deconn.php"> Deconnexion</a>
                 <a onclick="" class="button dropbtn">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
@@ -91,8 +90,8 @@ function navbar()
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Proof/controller/proofpage.php" class="button dropbtn"> Absences </a>
-                <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
+                <a href="../../Absence/controller/absList.php class="button dropbtn""> Absences </a>
+                <a href="../../Connexion/controller/deconn.php class="button dropbtn""> Deconnexion</a>
                 <a onclick="" class="button dropbtn">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>

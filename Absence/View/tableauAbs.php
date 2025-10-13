@@ -13,14 +13,18 @@
 </head>
 <body>
 
-
+<?php
+ if ($_SESSION["role"] != 3) {
+?>
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">
         prenom : <input type="text" name="prenom">
         prenom : <input type="submit" name="recherche">
     </form>
+    <?php }?>
     <p>Voici la liste de vos absences :</p>
+
 
     <?php if (empty($absences)) {?>
         <h2>Vous n'avez aucune absence</h2>

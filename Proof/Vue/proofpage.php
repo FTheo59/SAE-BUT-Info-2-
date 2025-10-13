@@ -47,7 +47,11 @@
 
 
     <input type="submit" value="Soumettre" id="sumbitBtn" name="Soumettre">
-</form><a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
+
+</form>
+<?php if ($_SESSION["role"] != 3) {?>
+<a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
+<?php }?>
 <?php include_once "../../Accueil/vue/footer.php";
     echo footer();
 ?>
