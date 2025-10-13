@@ -2,10 +2,12 @@
 require "../../init.php";
 include "../../InfosBDD.php";
 require_once "../Vue/proofpage.php";
+require_once "../../modele/Proof.php";
 
-$SUPABASE_URL      = 'https://meqgvgevblssxfgmlern.supabase.co/';
+$SUPABASE_URL = 'https://meqgvgevblssxfgmlern.supabase.co/';
 $SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1lcWd2Z2V2Ymxzc3hmZ21sZXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MTcwNTAsImV4cCI6MjA3NDI5MzA1MH0.3WVzYc7VYWDS5182uNLiz3sR4OIvCHDKqUAII7HiIDM';
 
+$proofverif = new Proof();
 $hostDBB = new InfosBDD();
 $host = $hostDBB->getHost();
 $dbname = $hostDBB->getDBname();
@@ -14,16 +16,16 @@ $password = $hostDBB->getPassword();
 $port = $hostDBB->getPort();
 
 $pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
 ]);
 
 $session = $_SESSION['idUser'] =
-    [   'email' => 'dephine.milice@uphf.fr',
-        'iduser' => -1,
-        'lname' => 'Delphine',
-        'fname' => 'Milice',
-        'role' => 0
-    ];
+        ['email' => 'dephine.milice@uphf.fr',
+                'iduser' => -1,
+                'lname' => 'Delphine',
+                'fname' => 'Milice',
+                'role' => 0
+        ];
 ?>
 
 <?php
@@ -61,6 +63,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
         echo("ok");
     }
+
+    if ($req->execute()) {
+        echo "insertion réussie";
+        $cmd = 'php ' . escapeshellarg(__DIR__ . '/verif_thread.php') . ' > /dev/null 2>&1 &';
+        exec($cmd);
+    } else {
+        echo "pas réussie";
+    }
 }
 
 
@@ -94,9 +104,9 @@ require_once "../Vue/proofpage.php";
     }
 
     async function uploadFile(file) {
-        if (!file) return { ok: false, error: 'Aucun fichier sélectionné.' };
+        if (!file) return {ok: false, error: 'Aucun fichier sélectionné.'};
         if (file.type !== 'application/pdf') {
-            return { ok: false, error: 'Le fichier doit être un PDF.' };
+            return {ok: false, error: 'Le fichier doit être un PDF.'};
         }
 
         // Nom du fichier : horodatage + nom
@@ -108,7 +118,7 @@ require_once "../Vue/proofpage.php";
         const object_path = username + '/' + filename;
 
         // Upload vers Supabase Storage
-        const { error } = await supabaseClient
+        const {error} = await supabaseClient
             .storage
             .from(bucket)
             .upload(object_path, file, {
@@ -118,10 +128,10 @@ require_once "../Vue/proofpage.php";
 
         if (error) {
             console.error('Erreur upload Supabase:', error);
-            return { ok: false, error: error.message };
+            return {ok: false, error: error.message};
         }
 
-        return { ok: true, path: object_path };
+        return {ok: true, path: object_path};
     }
 
     if (fileInput && form) {
