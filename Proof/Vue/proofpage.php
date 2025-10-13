@@ -41,7 +41,7 @@
     </select><br>
 
     <label>Justificatif :</label>
-    <input type="file" name="proof" id="proof" required><br>
+    <input type="file" name="proof" id="proof"><br>
 
     <label>Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
