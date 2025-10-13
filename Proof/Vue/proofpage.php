@@ -38,18 +38,20 @@
         <option value="Autre">Autre</option>
     </select><br>
 
-    <label>Justificatif :</label>
+    <label>Justificatif :</label><p style="color: red; font-size: 11px">*pdf seulement compris, convertis ton image en pdf :<a href="https://www.freepdfconvert.com/fr">ici</a></p>
     <input type="file" name="justificatif" required><br>
     <input type="hidden" name="justificatif_path" value="">
 
-    <label>Description :</label><br>
+    <label for="description">Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
 
-    <input type="submit" value="Annuler" name="Annuler">
+
     <input type="submit" value="Soumettre" id="sumbitBtn" name="Soumettre">
+
 </form>
-
-
+<?php if ($_SESSION["role"] != 3) {?>
+<a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
+<?php }?>
 <?php include_once "../../Accueil/vue/footer.php";
     echo footer();
 ?>
