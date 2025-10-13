@@ -8,6 +8,7 @@ class Absence
     public $dateend;
     public $datereturn;
     public $approved;
+    public $blocked;
 
     public function __construct($lname, $fname, $datestart, $dateend, $datereturn)
     {
@@ -17,6 +18,7 @@ class Absence
         $this->dateend = $dateend;
         $this->datereturn = $datereturn;
         $this->approved  = false;
+        $this->blocked = false;
     }
 
     public function getApproved(): bool
@@ -28,12 +30,15 @@ class Absence
     {
         $this->approved = $approved;
     }
+    public function getBlocked(): bool
+    {
+        return $this->blocked;
+    }
+    public function setBlocked(bool $blocked){
+        $this->blocked = $blocked;
+    }
 
 
-
-    /**
-     * @return mixed
-     */
     public function getLname()
     {
         return $this->lname;
@@ -47,9 +52,7 @@ class Absence
         $this->lname = $lname;
     }
 
-    /**
-     * @return mixed
-     */
+
     public function getFname()
     {
         return $this->fname;
@@ -63,9 +66,7 @@ class Absence
         $this->fname = $fname;
     }
 
-    /**
-     * @return mixed
-     */
+
     public function getDatestart()
     {
         return $this->datestart;
@@ -79,9 +80,7 @@ class Absence
         $this->datestart = $datestart;
     }
 
-    /**
-     * @return mixed
-     */
+
     public function getDateend()
     {
         return $this->dateend;
@@ -95,9 +94,7 @@ class Absence
         $this->dateend = $dateend;
     }
 
-    /**
-     * @return mixed
-     */
+
     public function getDatereturn()
     {
         return $this->datereturn;
