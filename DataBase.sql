@@ -72,7 +72,7 @@ insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-5,  1, '05/07/2025','2nd class');
 
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-6,  5, '05/07/2025','2nd class');
+values ('05/05/2025', '05/06/2025',-6,  4, '05/07/2025','2nd class');
 
 insert into ProofExamine(idProof, approved, blocked, date)
 values (1,true,default,'05/07/2025 10:00');

@@ -1,0 +1,73 @@
+<?php
+require_once "../../init.php";
+include_once "../../modele/Absence.php";
+include "../../InfosBDD.php";
+include "../../gestionDroits.php";
+
+
+$hostDBB = new InfosBDD();
+$host = $hostDBB->getHost();
+$dbname = $hostDBB->getDBname();
+$user = $hostDBB->getUser();
+$password = $hostDBB->getPassword();
+
+try {
+    $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
+
+    $nom = $_POST["nom"];
+    $prenom = $_POST["prenom"];
+
+    // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
+    if ($nom == '' and $prenom == '') {
+        // Requête SQL : récupère toutes les absences avec jointures sur les tables account et proofexamine
+        $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked
+                                  FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)");
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } else {
+
+        // Si des valeurs ont été saisies dans le formulaire
+        if (isset($_POST["recherche"])) {
+
+
+            // Préparation d’une requête SQL filtrée selon le nom et le prénom
+            $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked
+                                            FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                                            WHERE LOWER(fname) = LOWER(:prenom) and LOWER(lname) = LOWER(:nom)");
+            $stmt->bindParam(":nom", $nom);
+            $stmt->bindParam(":prenom", $prenom);
+            $stmt->execute();
+            $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        }
+    }
+    $absences = [];
+    // Création d’un tableau d’objets Absence à partir des résultats de la requête
+    foreach ($abss as $row) {
+        // Instanciation d’un objet Absence avec les données de la BDD
+        $absenceA = new Absence(
+            $row['lname'],
+            $row['fname'],
+            $row['datestart'],
+            $row['dateend'],
+            $row['datereturn']
+        );
+        // Définition des états d’approbation et de blocage
+        $absenceA->setApproved($row['approved']);
+        $absenceA->setBlocked($row['blocked']);
+        $absences[] = $absenceA;
+    }
+    // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)
+    $noffers = count($absences);
+
+} catch (PDOException $e) {
+    echo $e->getMessage();
+
+}
+
+require_once "../View/tableauAbs.php";
+?>
+
+
+
+
