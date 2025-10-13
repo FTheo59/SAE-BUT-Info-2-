@@ -19,7 +19,7 @@ try {
         $email = $_POST["email"] ?? "";
         $passwordInput = $_POST["password"] ?? "";
 
-        $sql = "SELECT * FROM Account WHERE email = :email";
+        $sql = "SELECT * FROM Account WHERE LOWER(email) = LOWER(:email)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([":email" => $email]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);

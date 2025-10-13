@@ -24,9 +24,10 @@
 
     <?php if (empty($absences)) {?>
         <h2>Vous n'avez aucune absence</h2>
+        <!-- Si aucune absence n’est trouvée -->
     <?php } else { ?>
 
-
+        <!-- Sinon, affichage du tableau des absences -->
         <table border="1" cellpadding="8" cellspacing="0">
             <thead>
             <tr>
@@ -43,13 +44,16 @@
             <tbody>
             <?php foreach ($absences as $abs) { ?>
                 <tr>
+                    <!-- Affichage des différentes propriétés de l’objet Absence -->
                     <td><?php echo $abs->getLname(); ?></td>
                     <td><?php echo $abs->getFname(); ?></td>
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
+                    <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
                     <td><?php if($abs->getApproved()) {echo "Oui";}else{echo "Non";}?></td>
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
+                    <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>
                         A finir
                     </td>
