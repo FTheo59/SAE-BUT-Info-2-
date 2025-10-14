@@ -69,6 +69,9 @@ values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve', NO
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
 values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
 
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (6, '05/05/2025', '05/07/2025', 'Autre', 'texte', 'TestSansExamination');
+
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025','2nd class');
 
@@ -77,6 +80,12 @@ values ('05/05/2025', '05/06/2025',-5,  1, '05/07/2025','2nd class');
 
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-6,  4, '05/07/2025','2nd class');
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
+values ('05/05/2025', '05/06/2025',-6,  null, '05/07/2025','2nd class');
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
+values ('05/05/2025', '05/06/2025',-6,  6, '05/07/2025','2nd class');
 
 insert into ProofExamine(idProof, approved, blocked, date)
 values (1,true,default,'05/07/2025 10:00');
