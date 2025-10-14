@@ -19,7 +19,6 @@ try {
 
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
     if ($nom == '' and $prenom == '') {
-        echo "Recherche : +";
         // Requête SQL : récupère toutes les absences avec jointures sur les tables account et proofexamine
         $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart,absence.idProof, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked
                                   FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)");
@@ -44,6 +43,7 @@ try {
     $absences = [];
     // Création d’un tableau d’objets Absence à partir des résultats de la requête
     foreach ($abss as $row) {
+
         // Instanciation d’un objet Absence avec les données de la BDD
         $absenceA = new Absence(
             $row['lname'],
