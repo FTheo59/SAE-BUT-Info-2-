@@ -95,6 +95,7 @@ try {
             $row['dateend'],
             $row['datereturn']
         );
+
         $absences[] = $absenceA;
     }
 

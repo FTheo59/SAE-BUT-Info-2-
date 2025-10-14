@@ -1,4 +1,5 @@
-
+<?php require_once "../../init.php";
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -44,7 +45,7 @@ if ($_SESSION["role"] != 3) {
             </tr>
             </thead>
             <tbody>
-            <?php foreach ($absences as $abs) { ?>
+            <?php foreach ($absences as $abs) {?>
                 <tr>
                     <td><?php echo $abs->getLname(); ?></td>
                     <td><?php echo $abs->getFname(); ?></td>
@@ -52,15 +53,15 @@ if ($_SESSION["role"] != 3) {
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
                     <td>
-                        <?php if (!$abs->getApproved() ) {?>
-                            <a href="affichageProof.php"></a>
-
-                                <button id="justification" >
-                                    Approuver
-                                </button>
-                        <?php } else { ?>
-                            en attente
-                        <?php } ?>
+                        <form method="post" action="../view/affichageProof.php">
+                            <input type="hidden" name="id" value="<?php echo $abs->getIdProof(); ?>">
+                            <input type="hidden" name="lname" value="<?php echo $abs->getLname(); ?>">
+                            <input type="hidden" name="fname" value="<?php echo $abs->getFname(); ?>">
+                            <input type="hidden" name="date_start" value="<?php echo $abs->getDateStart(); ?>">
+                            <input type="hidden" name="date_end" value="<?php echo $abs->getDateEnd(); ?>">
+                            <input type="hidden" name="date_return" value="<?php echo $abs->getDateReturn(); ?>">
+                            <button type="submit" name="justification">Approuver</button>
+                        </form>
                     </td>
                 </tr>
             <?php } ?>
