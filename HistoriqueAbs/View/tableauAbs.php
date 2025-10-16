@@ -81,9 +81,9 @@
     <?php } ?>
 
 </div>
-    <?php
-    include_once "../../Accueil/vue/footer.php";
-    echo footer();
-    ?>
+<?php
+include_once "../../Accueil/vue/footer.php"; //we display the footer
+echo footer();
+?>
 </body>
 </html>
