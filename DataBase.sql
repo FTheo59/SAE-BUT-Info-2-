@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS Account, Proof, ProofExamine, Absence;
+
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
 (

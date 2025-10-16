@@ -32,7 +32,7 @@ function navbar()
                 </a>
                 <a href="../../Proof/controller/proofpage.php" class="button dropbtn"> Absences </a>
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
-                <a onclick="" class="button dropbtn">
+                <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
@@ -47,7 +47,7 @@ function navbar()
                 </a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn"> liste absences </a>
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
-                <a onclick="" class="button dropbtn">
+                <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
@@ -61,7 +61,7 @@ function navbar()
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 <a href="../../Connexion/controller/deconn.php"> Deconnexion</a>
-                <a onclick="" class="button dropbtn">
+                <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
@@ -77,7 +77,7 @@ function navbar()
                 </a>
                 <a href="../../GestionAbsence/controller/getProofList.php" class="button dropbtn"> À justifier</a>
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
-                <a onclick="" class="button dropbtn">
+                <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
@@ -93,7 +93,7 @@ function navbar()
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn"> historique </a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn"> Absences </a>
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
-                <a onclick="" class="button dropbtn">
+                <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
