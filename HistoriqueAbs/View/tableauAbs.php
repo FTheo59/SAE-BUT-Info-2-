@@ -13,7 +13,6 @@
 </head>
 <body>
 
-
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">
@@ -51,7 +50,19 @@
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
-                    <td><?php if($abs->getApproved()) {echo "Oui";}else{echo "Non";}?></td>
+                    <td>
+                        <?php
+
+                        if (empty($abs->getIdProof())) {
+                            echo "Pas de justificatif";
+                        } elseif ($abs->getApproved() === true) {
+                            echo "Oui";
+                        } elseif ($abs->getApproved() === false) {
+                            echo "Non";
+                        } else {
+                            echo "En attente";
+                        }
+                        ?>
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>

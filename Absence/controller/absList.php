@@ -98,7 +98,9 @@ try {
     }
 
     $noffers = count($absences);
-
+    $conn=null;
+    $stmt=null;
+    $abss=null;
 } catch (PDOException $e) {
     echo "Erreur PDO : " . htmlspecialchars($e->getMessage());
 }

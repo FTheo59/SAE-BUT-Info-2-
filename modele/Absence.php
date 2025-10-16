@@ -10,6 +10,10 @@ class Absence
     public $approved;
     public $blocked;
 
+    public $idProof = null;
+
+
+
     public function __construct($lname, $fname, $datestart, $dateend, $datereturn)
     {
         $this->lname = $lname;
@@ -21,12 +25,19 @@ class Absence
         $this->blocked = false;
     }
 
-    public function getApproved(): bool
+    public function setIdProof($idProof) {
+        $this->idProof = $idProof;
+    }
+    public function getIdProof() {
+        return $this->idProof;
+    }
+
+    public function getApproved()
     {
         return $this->approved;
     }
 
-    public function setApproved(bool $approved)
+    public function setApproved($approved)
     {
         $this->approved = $approved;
     }
