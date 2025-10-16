@@ -1,5 +1,9 @@
+
 <?php
-require "../../init.php";
+require_once "../../init.php";
+require "../../InfosBDD.php";
+
+
 
 $hostDBB = new InfosBDD();
 $host = $hostDBB->getHost();
@@ -7,33 +11,36 @@ $dbname = $hostDBB->getDBname();
 $user = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
 
-$conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+try {
+    $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-if (isset($_POST['id'])) {
 
-    if (isset($_POST["valide"])) {
-        $stmt = $conn->prepare("
-            UPDATE proofExamine
-            set approved = true, blocked = true
-            where idproof = :id
+    if (isset($_POST['id2'])) {
+        if (isset($_POST['validation'])) {
+            $stmt = $conn->prepare("
+            UPDATE proofexamine SET approved = true, blocked = true WHERE idproof = :id
         ");
-        $stmt->bindParam(":id", $_POST["id"]);
-        $stmt->execute();
+            $stmt->bindParam(":id", $_POST['id2']);
+            $stmt->execute();
 
-        header('Location: http://localhost:63342/SAE-BUT-Info-2/ProofExamine/controller/proofexamine.php');
+            header('Location: ../controller/proofexamine.php' );
+            exit();
 
-    }
+        }
 
-    if (isset($_POST["invalide"])) {
-        $stmt = $conn->prepare("
-                UPDATE proofExamine
-                set approved = false, blocked = true
-                where idproof = :id
+        if (isset($_POST["invalidation"])) {
+            $stmt = $conn->prepare("
+                UPDATE proofexamine SET approved = false, blocked = true WHERE idproof = :id
             ");
-        $stmt->bindParam(":id", $_POST["id"]);
-        $stmt->execute();
+            $stmt->bindParam(":id", $_POST["id2"]);
+            $stmt->execute();
 
-        header('Location: ../controller/proofexamine.php');
+            header('Location: ../controller/proofexamine.php' );
+            exit();
+
+        }
     }
+} catch (PDOException $e) {
+    echo $e;
 }

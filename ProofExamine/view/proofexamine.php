@@ -53,13 +53,8 @@ if ($_SESSION["role"] != 3) {
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
                     <td>
-                        <form method="post" action="../view/affichageProof.php">
-                            <input type="hidden" name="id" value="<?php echo $abs->getIdProof(); ?>">
-                            <input type="hidden" name="lname" value="<?php echo $abs->getLname(); ?>">
-                            <input type="hidden" name="fname" value="<?php echo $abs->getFname(); ?>">
-                            <input type="hidden" name="date_start" value="<?php echo $abs->getDateStart(); ?>">
-                            <input type="hidden" name="date_end" value="<?php echo $abs->getDateEnd(); ?>">
-                            <input type="hidden" name="date_return" value="<?php echo $abs->getDateReturn(); ?>">
+                        <form method="post" action="../controller/affichageProof.php">
+                            <input type="hidden" name="id" value="<?= $abs->getIdProof(); ?>">
                             <button type="submit" name="justification">Approuver</button>
                         </form>
                     </td>

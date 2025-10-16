@@ -36,13 +36,13 @@ try {
     } else {
         if (isset($_POST["recherche"])) {
             if ($nom == '' && $prenom == '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)";
                 $stmt = $conn->prepare($sql);
             } elseif ($nom == '' && $prenom != '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
@@ -50,7 +50,7 @@ try {
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":prenom", $prenom);
             } elseif ($nom != '' && $prenom == '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
@@ -58,7 +58,7 @@ try {
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
             } else {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
@@ -73,10 +73,12 @@ try {
 
         } else {
             $stmt = $conn->prepare("
-                SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
-                FROM absence 
-                LEFT JOIN account USING (idUser) 
-                LEFT JOIN proofexamine USING (idProof)
+                SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idProof
+                FROM account join absence using(iduser)
+                Join proof using (idproof)
+                JOIN proofexamine using(idproof)
+                where not blocked
+                
             ");
             $stmt->execute();
             $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -93,10 +95,12 @@ try {
             $row['fname'],
             $row['datestart'],
             $row['dateend'],
-            $row['datereturn']
+            $row['datereturn'],
+            $row['idproof']
         );
 
         $absences[] = $absenceA;
+
     }
 
     $noffers = count($absences);
