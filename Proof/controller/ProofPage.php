@@ -3,7 +3,7 @@ require "../../init.php";
 include "../../InfosBDD.php";
 require_once "../Vue/proofpage.php";
 
-$SUPABASE_URL      = 'https://meqgvgevblssxfgmlern.supabase.co/';
+$SUPABASE_URL = 'https://meqgvgevblssxfgmlern.supabase.co/';
 $SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1lcWd2Z2V2Ymxzc3hmZ21sZXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MTcwNTAsImV4cCI6MjA3NDI5MzA1MH0.3WVzYc7VYWDS5182uNLiz3sR4OIvCHDKqUAII7HiIDM';
 
 $hostDBB = new InfosBDD();
@@ -13,57 +13,63 @@ $username = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
 $port = $hostDBB->getPort();
 
-$pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-]);
+try {
+    $conn = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
 
-$session = $_SESSION['idUser'] =
-    [   'email' => 'dephine.milice@uphf.fr',
-        'iduser' => -1,
-        'lname' => 'Delphine',
-        'fname' => 'Milice',
-        'role' => 0
-    ];
-?>
+    $session = $_SESSION['idUser'] =
+            ['email' => 'dephine.milice@uphf.fr',
+                    'iduser' => -1,
+                    'lname' => 'Delphine',
+                    'fname' => 'Milice',
+                    'role' => 0
+            ];
+    ?>
 
-<?php
+    <?php
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_SESSION["user"])) {
-        $email = $_SESSION['user']["email"];
-        $idUser = $_SESSION['user']["iduser"];
-        $fname = $_SESSION['user']["fname"];
-        $lname = $_SESSION['user']["lname"];
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        if (isset($_SESSION["user"])) {
+            $email = $_SESSION['user']["email"];
+            $idUser = $_SESSION['user']["iduser"];
+            $fname = $_SESSION['user']["fname"];
+            $lname = $_SESSION['user']["lname"];
 
-        $dateDebut = $_POST['dateDebut'];
-        $dateFin = $_POST['dateFin'];
-        $motif = $_POST['motif'];
-        $description = $_POST['description'];
-        $justificatif = $_POST['justificatif'];
+            $dateDebut = $_POST['dateDebut'];
+            $dateFin = $_POST['dateFin'];
+            $motif = $_POST['motif'];
+            $description = $_POST['description'];
+            $justificatif = $_POST['justificatif'];
 
 
-        $req = $conn1->prepare('
+            $req = $conn->prepare('
             INSERT INTO Proof
             VALUES (DEFAULT, :idUser, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
-        $req->bindParam(":idUser", $idUser);
-        $req->bindParam(":dateDebut", $dateDebut);
-        $req->bindParam(":dateFin", $dateFin);
-        $req->bindParam(":motif", $motif);
-        $req->bindParam(":justificatif", $justificatif);
-        $req->bindParam(":comment", $description);
+            $req->bindParam(":idUser", $idUser);
+            $req->bindParam(":dateDebut", $dateDebut);
+            $req->bindParam(":dateFin", $dateFin);
+            $req->bindParam(":motif", $motif);
+            $req->bindParam(":justificatif", $justificatif);
+            $req->bindParam(":comment", $description);
 
 
-        if ($req->execute()) {
-            echo("insertion réussie");
+            if ($req->execute()) {
+                echo("insertion réussie");
+            } else {
+                echo("pas réussie");
+            }
+            $req = null;
         } else {
-            echo("pas réussie");
+            echo("ok");
         }
-    } else {
-        echo("ok");
+
+
     }
+    $conn = null;
+} catch (PDOException $e) {
+    echo $e->getMessage();
 }
-
-
 require_once "../Vue/proofpage.php";
 ?>
 
@@ -94,9 +100,9 @@ require_once "../Vue/proofpage.php";
     }
 
     async function uploadFile(file) {
-        if (!file) return { ok: false, error: 'Aucun fichier sélectionné.' };
+        if (!file) return {ok: false, error: 'Aucun fichier sélectionné.'};
         if (file.type !== 'application/pdf') {
-            return { ok: false, error: 'Le fichier doit être un PDF.' };
+            return {ok: false, error: 'Le fichier doit être un PDF.'};
         }
 
         // Nom du fichier : horodatage + nom
@@ -108,7 +114,7 @@ require_once "../Vue/proofpage.php";
         const object_path = username + '/' + filename;
 
         // Upload vers Supabase Storage
-        const { error } = await supabaseClient
+        const {error} = await supabaseClient
             .storage
             .from(bucket)
             .upload(object_path, file, {
@@ -118,10 +124,10 @@ require_once "../Vue/proofpage.php";
 
         if (error) {
             console.error('Erreur upload Supabase:', error);
-            return { ok: false, error: error.message };
+            return {ok: false, error: error.message};
         }
 
-        return { ok: true, path: object_path };
+        return {ok: true, path: object_path};
     }
 
     if (fileInput && form) {

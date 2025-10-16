@@ -64,6 +64,10 @@ try {
     // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)
     $noffers = count($absences);
 
+    $conn=null;
+    $stmt=null;
+    $abss=null;
+
 } catch (PDOException $e) {
     echo $e->getMessage();
 
