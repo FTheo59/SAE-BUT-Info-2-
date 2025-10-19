@@ -45,6 +45,15 @@ if (isset($_POST['Soumettre'])) {
 
         $req->execute();
         $idProof = $req->fetchColumn();
+
+        $req3 = $pdo->prepare('
+            INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date)
+            VALUES (DEFAULT, :idProof, false, false, null)
+            ');
+        $req3->bindParam(":idProof", $idProof);
+
+        $req3->execute();
+
         if (isset($idProof)) {
 
             $req2 = $pdo->prepare('

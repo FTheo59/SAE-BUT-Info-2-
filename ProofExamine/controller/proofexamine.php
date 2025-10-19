@@ -14,77 +14,72 @@ try {
     $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $nom = $_POST["nom"] ?? '';
-    $prenom = $_POST["prenom"] ?? '';
+    if (isset($_POST["nom"])){
+        $nom = $_POST["nom"];
+    }
+    else{
+        $nom = "";
+    }
 
-    if ($_SESSION['role'] == 3) {
-        $nom = $_SESSION["lname"];
-        $prenom = $_SESSION["fname"];
+    if (isset($_POST["prenom"])) {
+        $prenom = $_POST["prenom"];
+    }
+    else{
+        $prenom = "";
+    }
 
-        $stmt = $conn->prepare("
-            SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
-            FROM absence 
-            LEFT JOIN account USING (idUser) 
-            LEFT JOIN proofexamine USING (idProof)
-            WHERE fname = :prenom AND lname = :nom
-        ");
-        $stmt->bindParam(":nom", $nom);
-        $stmt->bindParam(":prenom", $prenom);
+
+    if (isset($_POST["recherche"])) {
+        if ($nom == '' && $prenom == '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
+                    FROM absence 
+                    LEFT JOIN account USING (idUser) 
+                    LEFT JOIN proofexamine USING (idProof)
+                    where blocked is false";
+            $stmt = $conn->prepare($sql);
+        } elseif ($nom == '' && $prenom != '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
+                    FROM absence 
+                    LEFT JOIN account USING (idUser) 
+                    LEFT JOIN proofexamine USING (idProof)
+                    WHERE LOWER(fname) = LOWER(:prenom) and blocked is false";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(":prenom", $prenom);
+        } elseif ($nom != '' && $prenom == '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
+                    FROM absence 
+                    LEFT JOIN account USING (idUser) 
+                    LEFT JOIN proofexamine USING (idProof)
+                    WHERE LOWER(lname) = LOWER(:nom) and blocked is false";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(":nom", $nom);
+        } else {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
+                    FROM absence 
+                    LEFT JOIN account USING (idUser) 
+                    LEFT JOIN proofexamine USING (idProof)
+                    WHERE LOWER(fname) = LOWER(:prenom) AND LOWER(lname) = LOWER(:nom) and blocked is false";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(":nom", $nom);
+            $stmt->bindParam(":prenom", $prenom);
+        }
+
         $stmt->execute();
         $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     } else {
-        if (isset($_POST["recherche"])) {
-            if ($nom == '' && $prenom == '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
-                        FROM absence 
-                        LEFT JOIN account USING (idUser) 
-                        LEFT JOIN proofexamine USING (idProof)";
-                $stmt = $conn->prepare($sql);
-            } elseif ($nom == '' && $prenom != '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
-                        FROM absence 
-                        LEFT JOIN account USING (idUser) 
-                        LEFT JOIN proofexamine USING (idProof)
-                        WHERE LOWER(fname) = LOWER(:prenom)";
-                $stmt = $conn->prepare($sql);
-                $stmt->bindParam(":prenom", $prenom);
-            } elseif ($nom != '' && $prenom == '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
-                        FROM absence 
-                        LEFT JOIN account USING (idUser) 
-                        LEFT JOIN proofexamine USING (idProof)
-                        WHERE LOWER(lname) = LOWER(:nom)";
-                $stmt = $conn->prepare($sql);
-                $stmt->bindParam(":nom", $nom);
-            } else {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
-                        FROM absence 
-                        LEFT JOIN account USING (idUser) 
-                        LEFT JOIN proofexamine USING (idProof)
-                        WHERE LOWER(fname) = LOWER(:prenom) AND LOWER(lname) = LOWER(:nom)";
-                $stmt = $conn->prepare($sql);
-                $stmt->bindParam(":nom", $nom);
-                $stmt->bindParam(":prenom", $prenom);
-            }
-
-            $stmt->execute();
-            $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        } else {
-            $stmt = $conn->prepare("
-                SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idProof
-                FROM account join absence using(iduser)
-                Join proof using (idproof)
-                JOIN proofexamine using(idproof)
-                where not blocked
-                
-            ");
-            $stmt->execute();
-            $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
-            json_encode($abss);
-        }
+        $stmt = $conn->prepare("
+            SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idProof
+            FROM account join absence USING (idUser)
+            Join proof using (idproof)
+            JOIN proofexamine using(idproof)
+            where blocked is false
+            
+        ");
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
 
     $abss = $abss ?? [];
 
