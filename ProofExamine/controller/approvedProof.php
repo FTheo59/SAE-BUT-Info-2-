@@ -31,7 +31,7 @@ try {
 
         if (isset($_POST["invalidation"])) {
             $stmt = $conn->prepare("
-                UPDATE proofexamine SET approved = false, blocked = true WHERE idproof = :id
+                UPDATE proofexamine SET approved = false, blocked = true, date = now() WHERE idproof = :id
             ");
             $stmt->bindParam(":id", $_POST["id2"]);
             $stmt->execute();
