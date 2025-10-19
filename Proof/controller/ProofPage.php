@@ -33,8 +33,8 @@ if (isset($_POST['Soumettre'])) {
 
 
         $req = $pdo->prepare('
-            INSERT INTO Proof (idproof, datestart, dateend, motif, fileproof, comment)
-            VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, :comment)
+            INSERT INTO Proof (idproof, datestart, dateend, motif, fileproof, comment, creationdate)
+            VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, :comment, now())
             RETURNING idproof
             ');
         $req->bindParam(":dateDebut", $dateDebut);
@@ -43,11 +43,12 @@ if (isset($_POST['Soumettre'])) {
         $req->bindParam(":justificatif", $justificatif);
         $req->bindParam(":comment", $description);
 
+        $req->execute();
         $idProof = $req->fetchColumn();
-        if ($req->execute()) {
+        if (isset($idProof)) {
 
             $req2 = $pdo->prepare('
-                UPDATE absence SET idproof = :id where
+                UPDATE absence SET idproof = :id where absence.datestart >= :dateDebut AND absence.datestart <= :dateFin and absence.idproof is null
             ');
             $req2->bindParam(":id", $idProof);
             $req2->bindParam(":dateDebut", $dateDebut);
