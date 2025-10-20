@@ -21,10 +21,20 @@
     </form>
     <p>Voici l'historique des décisions d'absences :</p>
 
-    <?php if (empty($absences)) {?>
-        <h2>Vous n'avez aucune absence</h2>
-        <!-- Si aucune absence n’est trouvée -->
-    <?php } else { ?>
+<body>
+<div class="user-profile">
+    <div class="profile-header">
+        <img src="../../image/profile_sample.png" alt="Photo de profil" class="profile-picture">
+        <h1>  <?php echo $lname." ".$fname ?></h1>
+    </div>
+    <div class="profile-info">
+        <ul>
+            <li>
+                <span>Adresse e-mail : <?php echo $email ?></span>
+            </li>
+            <li>
+                <span>Role : <?php echo getRoleIdByName($role) ?></span>
+            </li>
 
         <!-- Sinon, affichage du tableau des absences -->
         <table border="1" cellpadding="8" cellspacing="0">
@@ -74,10 +84,15 @@
         </table>
     <?php } ?>
 
+    <?php if(getRoleIdByName($role) == "etudiant") {
+        echo "
+        <div class='action-account'>
+            <a href='../../Convention/Controller/PreConvention.php?Ide=".$_SESSION['user']['iduser']."'> <button>Preconvention</button></a>
+</div>"; }?>
 </div>
-    <?php
-    include_once "../../Accueil/vue/footer.php";
-    echo footer();
-    ?>
+<?php
+include_once "../../Accueil/vue/footer.php"; //we display the footer
+echo footer();
+?>
 </body>
 </html>

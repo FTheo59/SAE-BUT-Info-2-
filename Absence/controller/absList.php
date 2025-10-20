@@ -41,7 +41,7 @@ try {
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)";
                 $stmt = $conn->prepare($sql);
-            } elseif ($nom == '' && $prenom != '') {
+            } else if ($nom == '' && $prenom != '') {
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
                         FROM absence 
                         LEFT JOIN account USING (idUser) 

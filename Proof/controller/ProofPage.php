@@ -2,10 +2,12 @@
 require "../../init.php";
 include "../../InfosBDD.php";
 require_once "../Vue/proofpage.php";
+require_once "../../modele/Proof.php";
 
 $SUPABASE_URL = 'https://meqgvgevblssxfgmlern.supabase.co/';
 $SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1lcWd2Z2V2Ymxzc3hmZ21sZXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MTcwNTAsImV4cCI6MjA3NDI5MzA1MH0.3WVzYc7VYWDS5182uNLiz3sR4OIvCHDKqUAII7HiIDM';
 
+$proofverif = new Proof();
 $hostDBB = new InfosBDD();
 $host = $hostDBB->getHost();
 $dbname = $hostDBB->getDBname();

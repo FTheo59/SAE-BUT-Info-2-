@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS Account, Proof, ProofExamine, Absence;
+
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
 (
@@ -14,8 +16,10 @@ CREATE TABLE Proof
     dateEnd   timestamp not null,
     motif     text      not null,
     fileProof text      not null,
-    comment   text      not null
+    comment   text      not null,
+    creationDate timestamp not null
 );
+
 CREATE TABLE ProofExamine
 (
     idProofExamine serial primary key,
@@ -56,7 +60,16 @@ ALTER TABLE Account
     ALTER COLUMN password SET NOT NULL;
 --rollback ALTER TABLE Account drop column password;
 
---changeset Theo.Lagneau4
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
+values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
+
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
+values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
+
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
+values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
+
+
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
@@ -65,6 +78,7 @@ insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (6, '05/05/2025', '05/07/2025', 'Autre', 'texte', 'TestSansExamination');
+
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025','2nd class');
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
@@ -76,9 +90,19 @@ values ('05/05/2025', '05/06/2025',-6,  null, '05/07/2025','2nd class');
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-6,  6, '05/07/2025','2nd class');
 insert into ProofExamine(idProof, approved, blocked, date)
+
+values (1,true,default,'05/07/2025 10:00');
+
+insert into ProofExamine(idProof, approved, blocked, date)
+values (4,false,default,'05/07/2025 10:00');
+
+insert into ProofExamine(idProof, approved, blocked, date)
+values (5,false,true,'05/07/2025 10:00');
+
 values (1,true,default,'05/07/2025 11:00');
 insert into ProofExamine(idProof, approved, blocked, date)
 values (4,false,default,'05/07/2025 11:00');
 insert into ProofExamine(idProof, approved, blocked, date)
 values (5,false,true,'05/07/2025 11:00');
 --rollback delete from ProofExamine where idProof>0; delete from absence where idAbs>0; delete from Proof where idProof>0;
+
