@@ -20,7 +20,7 @@ try {
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
     if ($nom == '' and $prenom == '') {
         // Requête SQL : récupère toutes les absences avec jointures sur les tables account et proofexamine
-        $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked
+        $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
                                   FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)");
         $stmt->execute();
         $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -31,7 +31,7 @@ try {
 
 
             // Préparation d’une requête SQL filtrée selon le nom et le prénom
-            $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked
+            $stmt = $conn->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
                                             FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
                                             WHERE LOWER(fname) = LOWER(:prenom) and LOWER(lname) = LOWER(:nom)");
             $stmt->bindParam(":nom", $nom);
@@ -50,7 +50,8 @@ try {
             $row['fname'],
             $row['datestart'],
             $row['dateend'],
-            $row['datereturn']
+            $row['datereturn'],
+            $row['idproof']
         );
         // Définition des états d’approbation et de blocage
         $absenceA->setApproved($row['approved']);
