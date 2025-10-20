@@ -15,65 +15,63 @@ $username = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
 $port = $hostDBB->getPort();
 
-$pdo = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-]);
+try {
+    $conn = new PDO("pgsql:host=$host;port=$port;dbname=$dbname", $username, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
 
-$session = $_SESSION['idUser'] =
-        ['email' => 'dephine.milice@uphf.fr',
-                'iduser' => -1,
-                'lname' => 'Delphine',
-                'fname' => 'Milice',
-                'role' => 0
-        ];
-?>
+    $session = $_SESSION['idUser'] =
+            ['email' => 'dephine.milice@uphf.fr',
+                    'iduser' => -1,
+                    'lname' => 'Delphine',
+                    'fname' => 'Milice',
+                    'role' => 0
+            ];
+    ?>
 
-<?php
+    <?php
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    if (isset($_SESSION["user"])) {
-        $email = $_SESSION['user']["email"];
-        $idUser = $_SESSION['user']["iduser"];
-        $fname = $_SESSION['user']["fname"];
-        $lname = $_SESSION['user']["lname"];
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        if (isset($_SESSION["user"])) {
+            $email = $_SESSION['user']["email"];
+            $idUser = $_SESSION['user']["iduser"];
+            $fname = $_SESSION['user']["fname"];
+            $lname = $_SESSION['user']["lname"];
 
-        $dateDebut = $_POST['dateDebut'];
-        $dateFin = $_POST['dateFin'];
-        $motif = $_POST['motif'];
-        $description = $_POST['description'];
-        $justificatif = $_POST['justificatif'];
+            $dateDebut = $_POST['dateDebut'];
+            $dateFin = $_POST['dateFin'];
+            $motif = $_POST['motif'];
+            $description = $_POST['description'];
+            $justificatif = $_POST['justificatif'];
 
 
-        $req = $conn1->prepare('
+            $req = $conn->prepare('
             INSERT INTO Proof
             VALUES (DEFAULT, :idUser, :dateDebut, :dateFin, :motif, :justificatif, :comment)');
-        $req->bindParam(":idUser", $idUser);
-        $req->bindParam(":dateDebut", $dateDebut);
-        $req->bindParam(":dateFin", $dateFin);
-        $req->bindParam(":motif", $motif);
-        $req->bindParam(":justificatif", $justificatif);
-        $req->bindParam(":comment", $description);
+            $req->bindParam(":idUser", $idUser);
+            $req->bindParam(":dateDebut", $dateDebut);
+            $req->bindParam(":dateFin", $dateFin);
+            $req->bindParam(":motif", $motif);
+            $req->bindParam(":justificatif", $justificatif);
+            $req->bindParam(":comment", $description);
 
 
-        if ($req->execute()) {
-            echo("insertion réussie");
+            if ($req->execute()) {
+                echo("insertion réussie");
+            } else {
+                echo("pas réussie");
+            }
+            $req = null;
         } else {
-            echo("pas réussie");
+            echo("ok");
         }
-    } else {
-        echo("ok");
-    }
 
-    if ($req->execute()) {
-        echo "insertion réussie";
-        $cmd = 'php ' . escapeshellarg(__DIR__ . '/verif_thread.php') . ' > /dev/null 2>&1 &';
-        exec($cmd);
-    } else {
-        echo "pas réussie";
+
     }
+    $conn = null;
+} catch (PDOException $e) {
+    echo $e->getMessage();
 }
-
-
 require_once "../Vue/proofpage.php";
 ?>
 
