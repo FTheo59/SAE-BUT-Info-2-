@@ -13,10 +13,6 @@
 </head>
 <body>
 
-<?php foreach ($absences as $abs) {
-    echo $abs->getLname();
-    echo $abs->getIdProof();
-}?>
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">

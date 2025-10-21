@@ -32,4 +32,15 @@ class InfosBDD{
         return $this->password;
     }
 
+    public function connexion() : PDO
+    {
+        $host = $this->host;
+        $dbname = $this->dbname;
+        $user = $this->user;
+        $password = $this->password;
+        $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $conn->setAttribute(PDO::ATTR_PERSISTENT, true);
+        return $conn;
+    }
 }
