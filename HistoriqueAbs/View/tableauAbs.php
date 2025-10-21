@@ -13,6 +13,10 @@
 </head>
 <body>
 
+<?php foreach ($absences as $abs) {
+    echo $abs->getLname();
+    echo $abs->getIdProof();
+}?>
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">
@@ -21,20 +25,10 @@
     </form>
     <p>Voici l'historique des décisions d'absences :</p>
 
-<body>
-<div class="user-profile">
-    <div class="profile-header">
-        <img src="../../image/profile_sample.png" alt="Photo de profil" class="profile-picture">
-        <h1>  <?php echo $lname." ".$fname ?></h1>
-    </div>
-    <div class="profile-info">
-        <ul>
-            <li>
-                <span>Adresse e-mail : <?php echo $email ?></span>
-            </li>
-            <li>
-                <span>Role : <?php echo getRoleIdByName($role) ?></span>
-            </li>
+    <?php if (empty($absences)) {?>
+        <h2>Vous n'avez aucune absence</h2>
+        <!-- Si aucune absence n’est trouvée -->
+    <?php } else { ?>
 
         <!-- Sinon, affichage du tableau des absences -->
         <table border="1" cellpadding="8" cellspacing="0">
@@ -76,7 +70,7 @@
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>
-                        <a href="../controller/DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>">
+                        <a href="DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>">
                             abs
                         </a>
                     </td>
@@ -86,14 +80,9 @@
         </table>
     <?php } ?>
 
-    <?php if(getRoleIdByName($role) == "etudiant") {
-        echo "
-        <div class='action-account'>
-            <a href='../../Convention/Controller/PreConvention.php?Ide=".$_SESSION['user']['iduser']."'> <button>Preconvention</button></a>
-</div>"; }?>
 </div>
 <?php
-include_once "../../Accueil/vue/footer.php"; //we display the footer
+include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
 </body>
