@@ -2,9 +2,9 @@
 
 class InfosBDD{
     private $host="iutinfo-sgbd.uphf.fr";
-    private $dbname="iutinfo369";
-    private $user="iutinfo369";
-    private $password="TAbyIrCd";
+    private $dbname="iutinfo349";
+    private $user="iutinfo349";
+    private $password="1PSMdK2i";
     private $port = 5432;
 
     public function getPort(): int
@@ -39,7 +39,7 @@ class InfosBDD{
         $user = $this->user;
         $password = $this->password;
         $port = $this->port;
-        $conn = new PDO("pgsql:host=$host;dbname=$dbname, port=$port", $user, $password);
+        $conn = new PDO("pgsql:host=$host;dbname=$dbname;port=$port", $user, $password);
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $conn->setAttribute(PDO::ATTR_PERSISTENT, true);
         return $conn;
