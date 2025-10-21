@@ -31,6 +31,7 @@
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();
+
 ?>
 </body>
 </html>
