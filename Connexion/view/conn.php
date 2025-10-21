@@ -25,7 +25,6 @@
 <body>
 <main class="containerLogin">
     <section class="login-box">
-        <h2>Service Central d'Authentification (CAS)</h2>
         <form action="../controller/conn.php" method="post">
             <div class="form-group">
                 <label for="username">Adresse mail :</label>
