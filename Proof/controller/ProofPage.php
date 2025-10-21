@@ -63,7 +63,5 @@ try {
 } catch (Exception $e) {
     echo $e->getMessage();
 }
-
-
 require_once "../Vue/proofpage.php";
 ?>

@@ -5,6 +5,12 @@ class InfosBDD{
     private $dbname="iutinfo369";
     private $user="iutinfo369";
     private $password="TAbyIrCd";
+    private $port = 5432;
+
+    public function getPort(): int
+    {
+        return $this->port;
+    }
 
     public function getHost()
     {

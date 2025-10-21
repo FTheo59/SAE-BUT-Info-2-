@@ -4,6 +4,11 @@ session_destroy();
 
 include "../../InfosBDD.php";
 
+$hostDBB = new InfosBDD();
+$host = $hostDBB->getHost();
+$dbname = $hostDBB->getDBname();
+$username = $hostDBB->getUser();
+$password = $hostDBB->getPassword();
 
 try {
 
