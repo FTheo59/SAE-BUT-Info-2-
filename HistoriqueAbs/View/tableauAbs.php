@@ -13,6 +13,10 @@
 </head>
 <body>
 
+<?php foreach ($absences as $abs) {
+    echo $abs->getLname();
+    echo $abs->getIdProof();
+}?>
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">
@@ -76,7 +80,9 @@
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>
-                        A finir
+                        <a href="DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>">
+                            abs
+                        </a>
                     </td>
                 </tr>
             <?php } ?>

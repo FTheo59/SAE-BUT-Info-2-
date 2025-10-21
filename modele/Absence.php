@@ -10,17 +10,18 @@ class Absence
     public $approved;
     public $blocked;
 
-    public $idProof = null;
+    public $idProof;
 
 
 
-    public function __construct($lname, $fname, $datestart, $dateend, $datereturn)
+    public function __construct($lname, $fname, $datestart, $dateend, $datereturn, $idProof)
     {
         $this->lname = $lname;
         $this->fname = $fname;
         $this->datestart = $datestart;
         $this->dateend = $dateend;
         $this->datereturn = $datereturn;
+        $this->idProof = $idProof;
         $this->approved  = false;
         $this->blocked = false;
     }

@@ -19,10 +19,10 @@
 
 <form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data">
     <label>Date début :</label>
-    <input type="datetime-local" name="dateDebut" id="dateDebut" required>
+    <input type="datetime-local" name="dateDebut" required>
 
     <label>Date fin :</label>
-    <input type="datetime-local" name="dateFin" id="dateFin" required
+    <input type="datetime-local" name="dateFin" required
            min=""
            oninput="this.setCustomValidity('');
                     if(this.value && dateDebut.value && this.value <= dateDebut.value){
@@ -39,14 +39,13 @@
     </select><br>
 
     <label>Justificatif :</label><p style="color: red; font-size: 11px">*pdf seulement compris, convertis ton image en pdf :<a href="https://www.freepdfconvert.com/fr">ici</a></p>
-    <input type="file" name="justificatif" required><br>
-    <input type="hidden" name="justificatif_path" value="">
+    <input type="file" name="proof" id="proof"><br>
 
     <label for="description">Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
 
 
-    <input type="submit" value="Soumettre" id="sumbitBtn" name="Soumettre">
+    <input type="submit" value="Soumettre" name="Soumettre">
 
 </form>
 <?php if ($_SESSION["role"] != 3) {?>

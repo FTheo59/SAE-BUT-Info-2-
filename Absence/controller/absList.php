@@ -22,11 +22,9 @@ try {
         $prenom = $_SESSION["fname"];
 
         $stmt = $conn->prepare("
-            SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
-            FROM absence 
-            LEFT JOIN account USING (idUser) 
-            LEFT JOIN proofexamine USING (idProof)
-            WHERE fname = :prenom AND lname = :nom
+            SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, absence.idproof
+            FROM account left join absence using (iduser)
+            WHERE fname = :prenom AND lname = :nom and absence.idproof is null
         ");
         $stmt->bindParam(":nom", $nom);
         $stmt->bindParam(":prenom", $prenom);
@@ -36,13 +34,13 @@ try {
     } else {
         if (isset($_POST["recherche"])) {
             if ($nom == '' && $prenom == '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)";
                 $stmt = $conn->prepare($sql);
-            } else if ($nom == '' && $prenom != '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+            } elseif ($nom == '' && $prenom != '') {
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
@@ -50,7 +48,7 @@ try {
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":prenom", $prenom);
             } elseif ($nom != '' && $prenom == '') {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
@@ -58,7 +56,7 @@ try {
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
             } else {
-                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
@@ -73,7 +71,7 @@ try {
 
         } else {
             $stmt = $conn->prepare("
-                SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved 
+                SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                 FROM absence 
                 LEFT JOIN account USING (idUser) 
                 LEFT JOIN proofexamine USING (idProof)
@@ -92,7 +90,8 @@ try {
             $row['fname'],
             $row['datestart'],
             $row['dateend'],
-            $row['datereturn']
+            $row['datereturn'],
+            $row['idproof']
         );
         $absences[] = $absenceA;
     }
