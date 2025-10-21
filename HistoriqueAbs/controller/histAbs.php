@@ -44,6 +44,7 @@ try {
     $absences = [];
     // Création d’un tableau d’objets Absence à partir des résultats de la requête
     foreach ($abss as $row) {
+
         // Instanciation d’un objet Absence avec les données de la BDD
         $absenceA = new Absence(
             $row['lname'],
@@ -64,6 +65,10 @@ try {
     }
     // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)
     $noffers = count($absences);
+
+    $conn=null;
+    $stmt=null;
+    $abss=null;
 
 } catch (PDOException $e) {
     echo $e->getMessage();

@@ -68,13 +68,11 @@ if (isset($_POST['Soumettre'])) {
                 exit();
             }
         } else {
-            echo("pas réussie");
+            echo("ok");
         }
     } else {
         echo("ok");
     }
 }
-
-
 require_once "../Vue/proofpage.php";
 ?>
