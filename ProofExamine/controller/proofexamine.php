@@ -5,8 +5,10 @@ include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
 try {
-    $pdo = new InfosBDD();
-    $pdo = $pdo->connexion();
+
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
+
 
     if (isset($_POST["nom"])){
         $nom = $_POST["nom"];

@@ -10,8 +10,9 @@ $user = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
 
 try {
-    $pdo = new InfosBDD();
-    $pdo = $pdo->connexion();
+
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
 
     $idProof = $_GET["idProof"];
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences

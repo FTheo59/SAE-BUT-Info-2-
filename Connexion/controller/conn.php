@@ -6,8 +6,9 @@ include "../../InfosBDD.php";
 
 
 try {
-    $pdo = new InfosBDD();
-    $pdo = $pdo->connexion();
+
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $email = $_POST["email"] ?? "";

@@ -4,8 +4,8 @@ include "../../InfosBDD.php";
 require_once "../../modele/Proof.php";
 
 try {
-    $pdo = new InfosBDD();
-    $pdo = $pdo->connexion();
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
 
     $proofverif = new Proof();
 

@@ -4,8 +4,8 @@ include "../../InfosBDD.php";
 
 try {
 
-    $pdo = new InfosBDD();
-    $pdo = $pdo->connexion();
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
 
     if (isset($_POST['Soumettre'])) {
         if (isset($_SESSION["idUser"])) {

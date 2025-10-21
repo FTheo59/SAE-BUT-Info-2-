@@ -6,8 +6,8 @@ require "../../InfosBDD.php";
 
 
 try {
-    $pdo = new InfosBDD();
-    $pdo = $pdo->connexion();
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
 
     if (isset($_POST['id2'])) {
         if (isset($_POST['validation'])) {
