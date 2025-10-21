@@ -4,16 +4,10 @@ session_destroy();
 
 include "../../InfosBDD.php";
 
-$hostDBB = new InfosBDD();
-$host = $hostDBB->getHost();
-$dbname = $hostDBB->getDBname();
-$username = $hostDBB->getUser();
-$password = $hostDBB->getPassword();
 
 try {
-    $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
+    $pdo = new InfosBDD();
+    $pdo = $pdo->connexion();
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $email = $_POST["email"] ?? "";
