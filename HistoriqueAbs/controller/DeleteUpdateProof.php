@@ -2,13 +2,6 @@
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
-
-$hostDBB = new InfosBDD();
-$host = $hostDBB->getHost();
-$dbname = $hostDBB->getDBname();
-$user = $hostDBB->getUser();
-$password = $hostDBB->getPassword();
-
 try {
 
     $pdoc = new InfosBDD();

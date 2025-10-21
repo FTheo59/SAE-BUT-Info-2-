@@ -76,7 +76,7 @@
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>
-                        <a href="DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>">
+                        <a href="../controller/DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>">
                             abs
                         </a>
                     </td>

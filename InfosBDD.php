@@ -38,7 +38,8 @@ class InfosBDD{
         $dbname = $this->dbname;
         $user = $this->user;
         $password = $this->password;
-        $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
+        $port = $this->port;
+        $conn = new PDO("pgsql:host=$host;dbname=$dbname, port=$port", $user, $password);
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $conn->setAttribute(PDO::ATTR_PERSISTENT, true);
         return $conn;
