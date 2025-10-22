@@ -14,12 +14,16 @@ function navbar()
     if (!isset($_SESSION['idUser'])) {
         return $head . '
         <div class="container">
+                <div class="inContainerL">
             <a href="../../Accueil/controleur/Accueil.php">
                 <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
             </a>
+                </div>
+                <div class="inContainerR">
             <a class="button" href="../../Connexion/controller/conn.php">
                 Connexion <i class="bi bi-person-circle"></i>
             </a>
+                  </div>
         </div>';
     }
     else {
@@ -27,44 +31,56 @@ function navbar()
             return $head .
 
                 '<div class="container">
+                <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Proof/controller/proofpage.php" class="button dropbtn"> Absences </a>
-                <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
+                <a href="../../Proof/controller/proofpage.php" class="button dropbtn">Absences</a>
+                </div>
+                <div class="inContainerR">
+                <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
                 <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
+                  </div>
             </div>';
         }
         if ($_SESSION['role'] == 3) {
             return $head .
 
                 '<div class="container">
+                <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Absence/controller/absList.php" class="button dropbtn"> liste absences </a>
-                <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
+                <a href="../../Absence/controller/absList.php" class="button dropbtn">Liste des absences</a>
+                </div>
+                <div class="inContainerR">
+                <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
                 <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
+                  </div>
             </div>';
         }
         if ($_SESSION['role'] == 2) {
             return $head .
 
                 '<div class="container">
+                <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Connexion/controller/deconn.php"> Deconnexion</a>
+                </div>
+                <div class="inContainerR">
+                <a href="../../Connexion/controller/deconn.php">Deconnexion</a>
                 <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
+                  </div>
             </div>';
 
         }
@@ -72,44 +88,56 @@ function navbar()
             return $head .
 
                 '<div class="container">
+                <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn"> À justifier</a>
-                <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
+                <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À justifier</a>
+                </div>
+                <div class="inContainerR">
+                <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
                 <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
+                  </div>
             </div>';
         }
         if ($_SESSION['role'] == 0) {
             return $head .
 
                 '<div class="container">
+                <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn"> historique </a>
-                <a href="../../Absence/controller/absList.php" class="button dropbtn"> Absences </a>
-                <a href="../../Connexion/controller/deconn.php" class="button dropbtn"> Deconnexion</a>
+                <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique</a>
+                <a href="../../Absence/controller/absList.php" class="button dropbtn">Absences</a>
+                </div>
+                <div class="inContainerR">
+                <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
                 <a onclick="" class="button dropbtn" href="../../Account/Controler/profile.php">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
+                  </div>
             </div>';
         }
         else {
             return $head .
 
                 '<div class="container">
+                <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
+                </div>
+                <div class="inContainerR">
                 <a onclick="" class="button dropbtn">
                     ' . $_SESSION['lname'] . ' ' . $_SESSION['fname'] . ' 
                     <i class="bi bi-person-circle"></i>
                   </a>
+                  </div>
             </div>';
 
         }

@@ -24,11 +24,11 @@ if ($_SESSION["role"] != 3) {
         prenom : <input type="text" name="prenom">
         <input type="submit" name="recherche">
     </form>
-    <?php }?>
+    <?php } ?>
     <p>Voici la liste de vos absences :</p>
 
 
-    <?php if (empty($absences)) {?>
+    <?php if (empty($absences)) { ?>
         <h2>Vous n'avez aucune absence</h2>
 
 

@@ -1,21 +1,30 @@
 /*Il s'agit de la modification du l'UI de la page d'accueil*/
 
 body {
-    margin: 0;
-    padding: 0;
     height: 100vh;
+    padding: 0;
+    margin: 0;
     background-color: #efefef;
     font-family: "Montserrat", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
+div {
+    padding: 20px;
+    margin: 20px;
+}
+
+
 .mainfond {
-    height: 50vh;
     width: 100%;
     align-content: center;
     display: flex;
     flex-direction: column;
+    height: 20vh;
 }
 
 
@@ -25,35 +34,40 @@ body {
     flex-direction: column;
     text-align: center;
     align-items: center;
-    margin-bottom: 40px;
-    width: 50%;
+    width: 75%;
     text-shadow: black 2px 2px;
-    margin-top: 12vh;
     align-self: center;
     background-color: rgba(76, 76, 76, 0.5);
-    padding: 30px;
-    border-radius: 15px;
-    transition: transform 0.5s ease-in-out;
-    transform : scale(1);
-}
+    border-radius: 10px;
+    transform: scale(1);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.08);
+    box-sizing: border-box;
+    transition: box-shadow .2s ease;
 
-.maininfo:hover{
-    transform : scale(1.05);
-    transition: transform 0.5s ease-in-out;
+    h1 {
+        margin: 0 0 .5rem 0;
+        font-size: clamp(18px, 2.6vw, 28px);
+    }
+
+    p {
+        margin: 0;
+        font-size: clamp(14px, 1.8vw, 18px);
+        line-height: 1.4;
+    }
 }
 
 .mainfond::before {
-     content: "";
-     position: absolute;
-     top: 0;
-     left: 0;
-     width: 100%;
-     height: 55%;
-     background-image: url("../../image/fond.jpg");
-     background-size: cover;
-     filter: brightness(0.85);
-     z-index: -1;
- }
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: url("../../image/fond.jpg") center/cover no-repeat;
+    filter: brightness(1.05);
+    mask-image: linear-gradient(to bottom, white 25%, transparent 100%);
+    z-index: -1;
+}
 
 h2 {
     color: #1a405f;
@@ -66,8 +80,7 @@ h2 {
 }
 
 .mainavg {
-    margin-top: 35px;
-    margin-bottom: 50px;
+    margin-top: 55px;
     margin-left: 20px;
     text-align: justify;
 }
@@ -104,7 +117,7 @@ h2 {
         margin-top: 5vh;
     }
 
-    .mainavg{
+    .mainavg {
         margin-right: 20px;
     }
 }
