@@ -64,11 +64,6 @@ if ($_SESSION["role"] != 3) {
         </table>
     <?php } ?>
 
-    <form method="post">
-        Veuillez insérer un fichier CSV/VT : <input type="file"/>
-        <br><input type="submit" name="updateTable" value="Mettre à jour la liste des absences">
-    </form>
-
 </div>
 <?php
 include_once "../../Accueil/vue/footer.php";
