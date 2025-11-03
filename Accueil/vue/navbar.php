@@ -54,7 +54,8 @@ function navbar()
                 <a href="../../Accueil/controleur/Accueil.php">
                     <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../Absence/controller/absList.php" class="button dropbtn">Liste des absences</a>
+                <a href="../../Absence/controller/absList.php" class="button dropbtn">Justifier mes absences</a>
+                <a href="../../HistoriqueEtudiant/controller/histAbs.php" class="button dropbtn">Absences justifiées</a>
                 </div>
                 <div class="inContainerR">
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
