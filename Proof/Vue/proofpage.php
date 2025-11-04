@@ -15,7 +15,8 @@
 ?>
 
 </head>
-
+<body>
+<main>
 
 <form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data">
     <label>Date début :</label>
@@ -49,10 +50,12 @@
 
 </form>
 <?php if ($_SESSION["role"] != 3) {?>
-<a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
+    <a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
 <?php }?>
+</main>
 <?php include_once "../../Accueil/vue/footer.php";
-    echo footer();
+echo footer();
 ?>
-
+</body>
+</html>
 

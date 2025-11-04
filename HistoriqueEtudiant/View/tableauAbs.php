@@ -12,7 +12,7 @@
     ?>
 </head>
 <body>
-<div class="displayAbsences">
+<main class="displayAbsences">
     <p>Voici l'historique des décisions d'absences avec justificatif/s donnée/s :</p>
 
     <?php if (empty($absences)) { ?>
@@ -64,7 +64,7 @@
         </table>
     <?php } ?>
 
-</div>
+</main>
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();

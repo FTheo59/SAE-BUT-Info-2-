@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<div class="containermain">
+<main class="containermain">
     <h1>Comment justifier une absence</h1>
     <p>Voici la procédure à suivre pour justifier correctement une absence conformément au règlement intérieur de l’IUT.</p>
 
@@ -40,6 +40,7 @@
     <div class="containermain">
         <img src="../Image/Example.png" alt="Illustration IUT" class="full-image">
     </div>
-</div>
+</main>
 
 </body>
+</html>

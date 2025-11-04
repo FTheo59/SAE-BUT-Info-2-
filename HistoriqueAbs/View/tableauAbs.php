@@ -12,6 +12,7 @@
     ?>
 </head>
 <body>
+<main>
 
 <?php foreach ($absences as $abs) {
     echo $abs->getLname();
@@ -81,6 +82,7 @@
     <?php } ?>
 
 </div>
+</main>
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();
