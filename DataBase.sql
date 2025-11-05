@@ -20,6 +20,9 @@ CREATE TABLE Proof
     creationDate timestamp not null
 );
 
+ALTER TABLE Proof
+    ALTER COLUMN fileProof DROP NOT NULL;
+
 CREATE TABLE ProofExamine
 (
     idProofExamine serial primary key,
@@ -111,3 +114,9 @@ insert into ProofExamine(idProof, approved, blocked, date)
 values (5,false,true,'05/07/2025 11:00');
 --rollback delete from ProofExamine where idProof>0; delete from absence where idAbs>0; delete from Proof where idProof>0;
 
+
+ALTER TABLE absence
+ADD CONSTRAINT unique_absence UNIQUE (iduser, datestart, dateend);
+
+ALTER TABLE Proof
+ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment)
