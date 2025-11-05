@@ -47,6 +47,22 @@ if (isset($_POST["submition"])) {
 
         if (trim($ligne[17]) === "Non justifié") {
 
+            $sql = $pdo->prepare("
+                SELECT COUNT(*) 
+                FROM absence
+                WHERE datestart = :dateS AND dateend = :dateE and iduser = :idUser
+            ");
+
+            $sql->bindParam(":dateS", $dateStartSQL);
+            $sql->bindParam(":dateE", $dateEndSQL);
+            $sql->bindParam(":idUser", $idUser);
+            $sql->execute();
+            $nb = $sql->fetchColumn();
+
+            if ($nb != 0){
+                continue;
+            }
+
             // Extraction date, heure début et durée
             $dateStr = trim($ligne[8]);
             $heureDebut = substr(trim($ligne[9]), 0, strpos($ligne[9], 'H'));
@@ -98,17 +114,19 @@ if (isset($_POST["submition"])) {
 
             $sql = $pdo->prepare("
                 SELECT COUNT(*) 
-                FROM proof 
-                WHERE datestart = :dateS 
-                  AND dateend = :dateE 
+                FROM absence join proof using(idproof) join proofexamine using(idproof)
+                WHERE proof.datestart = :dateS 
+                  AND proof.dateend = :dateE 
                   AND motif = :motif 
                   AND comment = :comment
+                  AND iduser = :idUser
             ");
 
             $sql->bindParam(":dateS", $dateStartSQL);
             $sql->bindParam(":dateE", $dateEndSQL);
             $sql->bindParam(":motif", $motif);
             $sql->bindParam(":comment", $comment);
+            $sql->bindParam(":idUser", $idUser);
             $sql->execute();
             $nb = $sql->fetchColumn();
 
@@ -143,6 +161,6 @@ if (isset($_POST["submition"])) {
             }
         }
     }
-    require_once "../../Accueil/vue/main_page.php";
-}
 
+}
+require_once "../view/affichageFichier.php";
