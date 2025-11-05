@@ -23,6 +23,7 @@ CREATE TABLE Proof
 ALTER TABLE Proof
     ALTER COLUMN fileProof DROP NOT NULL;
 
+
 CREATE TABLE ProofExamine
 (
     idProofExamine serial primary key,
