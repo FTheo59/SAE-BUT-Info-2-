@@ -1,3 +1,5 @@
+<?php
+require_once "../../init.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -14,21 +16,31 @@
 <body>
 
 <?php
- if ($_SESSION["role"] != 3) {
+if ($_SESSION["role"] != 3) {
 ?>
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">
         prenom : <input type="text" name="prenom">
-        prenom : <input type="submit" name="recherche">
+        <input type="submit" name="recherche">
     </form>
-    <?php }?>
+    <?php } ?>
     <p>Voici la liste de vos absences :</p>
 
 
-    <?php if (empty($absences)) {?>
+    <?php if (empty($absences)) { ?>
         <h2>Vous n'avez aucune absence</h2>
-    <?php } else { ?>
+
+
+    <?php } else {
+        if ($_SESSION["role"] == 3) {
+            echo '<a href="../../Proof/controller/ProofPage.php">
+                <button
+                        id="justification">
+                    Ajouter des justificatifs
+                </button></a>';
+        }
+        ?>
 
 
         <table border="1" cellpadding="8" cellspacing="0">
@@ -39,7 +51,6 @@
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
-                <th>Justifier</th>
             </tr>
             </thead>
             <tbody>
@@ -50,14 +61,7 @@
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
-                    <td>
-                        <a href="../../Proof/controller/ProofPage.php">
-                            <button
-                                    id="justification"
-                                    <?php if ($abs->getApproved()) echo "disabled"; ?>>
-                                Ajouter un justificatif
-                            </button></a>
-                    </td>
+
                 </tr>
             <?php } ?>
             </tbody>
@@ -65,9 +69,9 @@
     <?php } ?>
 
 </div>
-    <?php
-    include_once "../../Accueil/vue/footer.php";
-    echo footer();
-    ?>
+<?php
+include_once "../../Accueil/vue/footer.php";
+echo footer();
+?>
 </body>
 </html>

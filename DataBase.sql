@@ -20,6 +20,15 @@ CREATE TABLE Proof
     creationDate timestamp not null
 );
 
+Select *
+from absence
+group by iduser, dateEnd, dateEnd, idAbs, dateReturn, class
+having count(*) > 1;
+
+ALTER TABLE Proof
+    ALTER COLUMN fileProof DROP NOT NULL;
+
+
 CREATE TABLE ProofExamine
 (
     idProofExamine serial primary key,
@@ -60,14 +69,17 @@ ALTER TABLE Account
     ALTER COLUMN password SET NOT NULL;
 --rollback ALTER TABLE Account drop column password;
 
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
-values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
 
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
-values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
 
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment, creationDate)
-values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve', NOW());
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
+
+insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+values (6, '05/05/2025', '05/07/2025', 'Autre', 'texte', 'TestSansExamination');
 
 
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
@@ -93,8 +105,10 @@ insert into ProofExamine(idProof, approved, blocked, date)
 
 values (1,true,default,'05/07/2025 10:00');
 
+
 insert into ProofExamine(idProof, approved, blocked, date)
 values (4,false,default,'05/07/2025 10:00');
+
 
 insert into ProofExamine(idProof, approved, blocked, date)
 values (5,false,true,'05/07/2025 10:00');
@@ -106,3 +120,14 @@ insert into ProofExamine(idProof, approved, blocked, date)
 values (5,false,true,'05/07/2025 11:00');
 --rollback delete from ProofExamine where idProof>0; delete from absence where idAbs>0; delete from Proof where idProof>0;
 
+
+
+ALTER TABLE absence DROP CONSTRAINT unique_absence;
+
+ALTER TABLE absence
+ADD CONSTRAINT unique_absence UNIQUE (idabs, datestart, dateend, iduser, idproof);
+--roolback ALTER TABLE absence DROP CONSTRAINT unique_absence;
+
+ALTER TABLE Proof
+ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment)
+--roolback ALTER TABLE Proof DROP CONSTRAINT unique_proof;

@@ -11,9 +11,9 @@ $username = $hostDBB->getUser();
 $password = $hostDBB->getPassword();
 
 try {
-    $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $username, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-    ]);
+
+    $pdoc = new InfosBDD();
+    $pdo = $pdoc->connexion();
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $email = $_POST["email"] ?? "";
