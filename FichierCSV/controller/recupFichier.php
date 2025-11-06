@@ -25,7 +25,7 @@ if (isset($_POST["submition"])) {
         $handle = fopen($_FILES["fichier"]["tmp_name"], "r");
 
         $data = [];
-        while (($row = fgetcsv($handle, 1000, ",")) !== false) {
+        while (($row = fgetcsv($handle, 1000, ",",'"', "\\")) !== false) {
             $data[] = $row;
         }
         fclose($handle);
@@ -35,9 +35,7 @@ if (isset($_POST["submition"])) {
     }
 
 
-
-
-
+    // Pour toutes les lignes du fichier
     for ($i = 1; $i < count($data); $i++) {
 
         //Ligne regarder

@@ -14,10 +14,6 @@
 <body>
 <main>
 
-<?php foreach ($absences as $abs) {
-    echo $abs->getLname();
-    echo $abs->getIdProof();
-}?>
 <div class="displayAbsences">
     <form method="Post">
         nom : <input type="text" name="nom">
@@ -42,7 +38,7 @@
                 <th>Date retour</th>
                 <th>Approuvation</th>
                 <th>Aucune Modification Possible</th>
-                <th>Voir Plus</th>
+                <th>Autoriser le renvoie d'un justificatif</th>
             </tr>
             </thead>
             <tbody>
@@ -71,9 +67,11 @@
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>
-                        <a href="DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>">
+                        <?php if ($abs->getApproved() === false) {?>
+                        <a href="../controller/DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>" >
                             abs
                         </a>
+                        <?php }?>
                     </td>
                 </tr>
             <?php } ?>

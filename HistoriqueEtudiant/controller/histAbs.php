@@ -10,8 +10,8 @@ try {
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
-    $nom = $_POST["nom"];
-    $prenom = $_POST["prenom"];
+    $nom = $_SESSION["lname"];
+    $prenom = $_SESSION["fname"];
 
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
 

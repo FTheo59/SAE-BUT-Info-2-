@@ -15,7 +15,7 @@
 <main class="displayAbsences">
     <p>Voici l'historique des décisions d'absences avec justificatif/s donnée/s :</p>
 
-    <?php if (empty($absences)) { ?>
+    <?php if (count($absences) === 0) { ?>
         <h2>Vous n'avez aucune absence</h2>
         <!-- Si aucune absence n’est trouvée -->
     <?php } else { ?>

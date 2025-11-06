@@ -21,6 +21,7 @@ try {
     // If the logged-in user has the "student" role (role = 3)
     if ($_SESSION['role'] == 3) {
 
+
         // Use the student's own first and last name from the session
         $nom = $_SESSION["lname"];
         $prenom = $_SESSION["fname"];
@@ -34,6 +35,8 @@ try {
         $stmt->bindParam(":prenom", $prenom);
         $stmt->execute();
         $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
 
     } else {
 
@@ -102,28 +105,32 @@ try {
         }
     }
 
+    if (count($abss) != 0) {
 
-    // Ensure $abss is defined even if no results were found
-    $abss = $abss ?? [];
+        // Ensure $abss is defined even if no results were found
+        $abss = $abss ?? [];
 
-    // Convert the fetched associative arrays into Absence objects
-    $absences = [];
-    foreach ($abss as $row) {
-        $absenceA = new Absence(
-            $row['lname'],
-            $row['fname'],
-            $row['datestart'],
-            $row['dateend'],
-            $row['datereturn'],
-            $row['idproof']
-        );
-        $absences[] = $absenceA;
+        // Convert the fetched associative arrays into Absence objects
+        $absences = [];
+        foreach ($abss as $row) {
+            $absenceA = new Absence(
+                $row['lname'],
+                $row['fname'],
+                $row['datestart'],
+                $row['dateend'],
+                $row['datereturn'],
+                $row['idproof']
+            );
+            $absences[] = $absenceA;
+        }
+
+        $noffers = count($absences);
+        $conn = null;
+        $stmt = null;
+        $abss = null;
+    }else{
+        $absences = [];
     }
-
-    $noffers = count($absences);
-    $conn=null;
-    $stmt=null;
-    $abss=null;
 } catch (PDOException $e) {
     // Display a secure error message if a PDO exception occurs
     echo "Erreur PDO : " . htmlspecialchars($e->getMessage());

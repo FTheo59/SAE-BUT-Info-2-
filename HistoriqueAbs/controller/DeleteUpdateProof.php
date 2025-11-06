@@ -8,8 +8,13 @@ try {
     $pdo = $pdoc->connexion();
 
     $idProof = $_GET["idProof"];
-    // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
-    echo $idProof;
+
+    if (isset($_GET['idProof'])) {
+        $idProof = $_GET['idProof']; // Récupère la valeur
+        echo "L'ID reçu est : " . htmlspecialchars($idProof);
+    } else {
+        echo "Aucun idProof reçu.";
+    }
     // Requête SQL : récupère toutes les absences avec jointures sur les tables account et proofexamine
     $stmt = $pdo->prepare("SELECT idabs FROM absence join proof USING (idProof) WHERE idproof=:idproof");
     $stmt->bindParam(":idproof", $idProof);
@@ -17,7 +22,6 @@ try {
     $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     $idabs = $abss[0]["idabs"];
-    echo $idabs;
     $upt = $pdo->prepare("Update absence SET idProof=null WHERE idabs=:idabs");
     $upt->bindParam(":idabs", $idabs);
     $upt->execute();
@@ -34,3 +38,5 @@ try {
 } catch (PDOException $e) {
     echo $e->getMessage();
 }
+
+include_once "../View/tableauAbs.php";

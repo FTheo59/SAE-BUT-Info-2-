@@ -6,64 +6,85 @@ include "../../gestionDroits.php";
 
 
 try {
-
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
-    $nom = $_POST["nom"];
-    $prenom = $_POST["prenom"];
+    // Check if the 'nom' (last name) field was submitted via POST
+    $nom = $_POST["nom"] ?? "";
+    // Check if the 'prenom' (first name) field was submitted via POST
+    $prenom = $_POST["prenom"] ?? "";
 
-    // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
-    if ($nom == '' and $prenom == '') {
-        // Requête SQL : récupère toutes les absences avec jointures sur les tables account et proofexamine
-        $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
-                                  FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)");
-        $stmt->execute();
-        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } else {
-
-        // Si des valeurs ont été saisies dans le formulaire
-        if (isset($_POST["recherche"])) {
-
-            // Préparation d’une requête SQL filtrée selon le nom et le prénom
-            $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
-                                            FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
-                                            WHERE LOWER(fname) = LOWER(:prenom) and LOWER(lname) = LOWER(:nom)");
+    // If the search button was clicked
+    if (isset($_POST["recherche"])) {
+        // Case 1: No first name and no last name provided → select all non-blocked absences
+        if ($nom == '' && $prenom == '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
+                    FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof) 
+                    where proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+        } // Case 2: Only first name provided → filter by first name (case insensitive)
+        elseif ($nom == '' && $prenom != '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
+                    FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                    WHERE similarity(fname, :prenom) > 0.3 and proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(":prenom", $prenom);
+        } // Case 3: Only last name provided → filter by last name (case insensitive)
+        elseif ($nom != '' && $prenom == '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
+                    FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                    WHERE similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(":nom", $nom);
+        }  // Case 4: Both first name and last name provided → filter by both (case insensitive)
+        else {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
+                    FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                    WHERE similarity(fname, :prenom) > 0.3 and similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":nom", $nom);
             $stmt->bindParam(":prenom", $prenom);
-            $stmt->execute();
-            $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
         }
+
+        // Execute the prepared query and fetch all results
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    } else {
+        // Default case: if no search is made, retrieve all unblocked absences that have a proof examined
+        $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof
+                                     FROM absence LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                                     where proofexamine.blocked is true");
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    $absences = [];
-    // Création d’un tableau d’objets Absence à partir des résultats de la requête
-    foreach ($abss as $row) {
 
-        // Instanciation d’un objet Absence avec les données de la BDD
-        $absenceA = new Absence(
-            $row['lname'],
-            $row['fname'],
-            $row['datestart'],
-            $row['dateend'],
-            $row['datereturn'],
-            $row['idproof']
-        );
-        // Définition des états d’approbation et de blocage
-        $absenceA->setIdProof($row['idproof']);
-        if ($absenceA->getIdProof() != null) {
-        $absenceA->setApproved($row['approved']);
-        $absenceA->setBlocked($row['blocked']);
-        }
-        $absences[] = $absenceA;
+    if (count($abss) != 0) {
+
+        // Ensure $abss is defined even if no results were found
+        $abss = $abss ?? [];
+
+        // Convert the fetched associative arrays into Absence objects
+        $absences = [];
+        foreach ($abss as $row) {
+            $absenceA = new Absence(
+                $row['lname'],
+                $row['fname'],
+                $row['datestart'],
+                $row['dateend'],
+                $row['datereturn'],
+                $row['idproof']
+            );
+            $absences[] = $absenceA;
         }
 
-    // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)
-    $noffers = count($absences);
-
-    $conn=null;
-    $stmt=null;
-    $abss=null;
+        $noffers = count($absences);
+        $conn = null;
+        $stmt = null;
+        $abss = null;
+    }else{
+        $absences = [];
+    }
 
 } catch (PDOException $e) {
     echo $e->getMessage();
