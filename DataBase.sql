@@ -20,6 +20,11 @@ CREATE TABLE Proof
     creationDate timestamp not null default now()
 );
 
+Select *
+from absence
+group by iduser, dateEnd, dateEnd, idAbs, dateReturn, class
+having count(*) > 1;
+
 ALTER TABLE Proof
     ALTER COLUMN fileProof DROP NOT NULL;
 
@@ -101,9 +106,14 @@ values (5,false,true,'05/07/2025 11:00');
 --rollback delete from ProofExamine where idProof>0; delete from absence where idAbs>0; delete from Proof where idProof>0;
 
 
+--changeset Matthis.Lustremant:5
 ALTER TABLE absence
-ADD CONSTRAINT unique_absence UNIQUE (idAbs, datestart, dateend);
---changeset Theo.Lagneau:5
+ADD CONSTRAINT unique_absence UNIQUE (idabs, datestart, dateend, iduser, idproof);
+ALTER TABLE Proof
+ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment)
+--roolback ALTER TABLE absence DROP CONSTRAINT unique_absence; ALTER TABLE Proof DROP CONSTRAINT unique_proof;
+
+--changeset Theo.Lagneau:6
 -- Création des tables Student et Teacher héritant de Account + insertion des comptes correspondants
 
 CREATE TABLE Student(
@@ -127,3 +137,6 @@ FROM Account
 WHERE role = 2;
 
 --rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
+
+
+

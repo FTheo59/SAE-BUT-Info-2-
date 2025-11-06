@@ -15,7 +15,7 @@ try {
         if (isset($_POST['validation'])) {
             // SQL query: mark the proof as approved and blocked
             $stmt = $pdo->prepare("
-            UPDATE proofexamine SET approved = true, blocked = true WHERE idproof = :id
+            UPDATE proofexamine SET approved = true, blocked = true, date = now() WHERE idproof = :id
         ");
             // Bind the proof ID parameter to the query
             $stmt->bindParam(":id", $_POST['id2']);

@@ -49,7 +49,7 @@ try {
             if (isset($idProof)) {
                 //Ajoute la justifiaction pour l'absence justifiée
                 $req2 = $pdo->prepare('
-                UPDATE absence SET idproof = :id where absence.datestart >= :dateDebut AND absence.datestart <= :dateFin and absence.idproof is null
+                UPDATE absence SET idproof = :id where absence.datestart >= :dateDebut AND absence.dateend <= :dateFin and absence.idproof is null
             ');
                 $req2->bindParam(":id", $idProof);
                 $req2->bindParam(":dateDebut", $dateDebut);
