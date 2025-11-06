@@ -14,13 +14,17 @@ try {
     $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
+    // Retrieve form input values (if provided) for first and last name
     $nom = $_POST["nom"] ?? '';
     $prenom = $_POST["prenom"] ?? '';
 
+    // If the logged-in user has the "student" role (role = 3)
     if ($_SESSION['role'] == 3) {
+
+        // Use the student's own first and last name from the session
         $nom = $_SESSION["lname"];
         $prenom = $_SESSION["fname"];
-
+        // Prepare a query to get the student's absences without proof
         $stmt = $conn->prepare("
             SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, absence.idproof
             FROM account left join absence using (iduser)
@@ -32,14 +36,23 @@ try {
         $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     } else {
+
+        // If the user is not a student (e.g., admin or responsible)
         if (isset($_POST["recherche"])) {
+            // When the search button is clicked
+
+            // Case 1: No first name and no last name provided → select all absences
             if ($nom == '' && $prenom == '') {
+                //requete pour recuperer les absences des etudiant en tant qu'un autre role
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)";
                 $stmt = $conn->prepare($sql);
-            } elseif ($nom == '' && $prenom != '') {
+            }
+
+            // Case 2: Only first name provided → filter by first name
+            elseif ($nom == '' && $prenom != '') {
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
@@ -47,7 +60,10 @@ try {
                         WHERE LOWER(fname) = LOWER(:prenom)";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":prenom", $prenom);
-            } elseif ($nom != '' && $prenom == '') {
+            }
+
+            // Case 3: Only last name provided → filter by last name
+            elseif ($nom != '' && $prenom == '') {
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
@@ -55,7 +71,9 @@ try {
                         WHERE LOWER(lname) = LOWER(:nom)";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
-            } else {
+            }
+            // Case 4: Both first name and last name provided → filter by both
+            else {
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
@@ -66,10 +84,13 @@ try {
                 $stmt->bindParam(":prenom", $prenom);
             }
 
+            // Execute the query and fetch all matching rows
             $stmt->execute();
             $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        } else {
+        }
+        // Default case: if no search is performed, display all absences
+        else {
             $stmt = $conn->prepare("
                 SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                 FROM absence 
@@ -81,8 +102,11 @@ try {
         }
     }
 
+
+    // Ensure $abss is defined even if no results were found
     $abss = $abss ?? [];
 
+    // Convert the fetched associative arrays into Absence objects
     $absences = [];
     foreach ($abss as $row) {
         $absenceA = new Absence(
@@ -101,8 +125,10 @@ try {
     $stmt=null;
     $abss=null;
 } catch (PDOException $e) {
+    // Display a secure error message if a PDO exception occurs
     echo "Erreur PDO : " . htmlspecialchars($e->getMessage());
 }
 
+// Finally, load the view that displays the absence table
 require_once "../View/tableauAbs.php";
 ?>
