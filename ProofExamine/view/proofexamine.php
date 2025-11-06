@@ -14,6 +14,7 @@
     ?>
 </head>
 <body>
+<main>
 
 <?php
 if ($_SESSION["role"] != 3) {
@@ -65,6 +66,7 @@ if ($_SESSION["role"] != 3) {
     <?php } ?>
 
 </div>
+</main>
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();

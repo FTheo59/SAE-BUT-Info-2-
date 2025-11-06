@@ -12,7 +12,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
 
     <title>GAE</title>
     <?php
@@ -43,10 +44,12 @@
         </form>
 
         <p class="security-msg">
-            Pour des raisons de sécurité, veuillez vous <a href="#">déconnecter</a> et fermer votre navigateur lorsque vous avez fini d'accéder aux services authentifiés.
+            Pour des raisons de sécurité, veuillez vous <a href="#">déconnecter</a> et fermer votre navigateur lorsque
+            vous avez fini d'accéder aux services authentifiés.
         </p>
         <p class="confidential-msg">
-            Vos identifiants sont strictement confidentiels et ne doivent en aucun cas être transmis à une tierce personne.
+            Vos identifiants sont strictement confidentiels et ne doivent en aucun cas être transmis à une tierce
+            personne.
         </p>
     </section>
 
@@ -59,6 +62,10 @@
     </aside>
 
 </main>
+<?php
+include_once "../../Accueil/vue/footer.php";
+echo footer();
+?>
 </body>
 </html>
 

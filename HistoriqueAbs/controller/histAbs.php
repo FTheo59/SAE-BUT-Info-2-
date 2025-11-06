@@ -54,10 +54,10 @@ try {
         if ($absenceA->getIdProof() != null) {
         $absenceA->setApproved($row['approved']);
         $absenceA->setBlocked($row['blocked']);
-        }else{
         }
         $absences[] = $absenceA;
-    }
+        }
+
     // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)
     $noffers = count($absences);
 

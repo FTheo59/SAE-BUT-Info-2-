@@ -2,7 +2,6 @@ html, body {
     font-family: "Montserrat", sans-serif;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     height: 100vh;
     margin: 0;
     padding: 0;
@@ -173,6 +172,7 @@ footer {
     background: #0081a1;
     color: #efefef;
     text-align: center;
+    height: min-content;
     box-shadow: 10px 10px 10px 10px black;
     margin-top: auto;
     display: flex;

@@ -22,7 +22,7 @@
 </head>
 
 <body>
-<div class="main">
+<main>
     <div class="mainfond">
         <div class="maininfo">
         <h1>Le site pour visionner et gérer vos absences.</h1>
@@ -44,7 +44,7 @@
         <li>Suivi personnalisé : Suivez également l'avancement de vos absences, justificatifs, date et heures, tout est là.</li>
     </ul>
     </div>
-</div>
+</main>
 <?php
 include_once "../vue/footer.php";
 echo footer();

@@ -5,13 +5,6 @@
     --accent: #0b79d0;
     --muted: #6b7280;
 }
-body {
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    background: var(--bg);
-    color: #111827;
-    margin: 0;
-    padding: 40px 20px;
-}
 .containermain {
     max-width: 850px;
     margin: 0 auto;

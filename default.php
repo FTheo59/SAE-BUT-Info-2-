@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../Accueil/vue/styles.css">
-    <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
+    <link rel="stylesheet" href="Accueil/vue/styles.css">
+    <link rel="stylesheet" href="Accueil/vue/navbar_footer.css">
 
     <meta property="og:type" content="website">
     <meta property="og:author" content="Stage UPHF">
@@ -17,7 +17,7 @@
 
     <title>GAE - Liste des absences</title>
     <?php
-    include_once "../../Accueil/vue/navbar.php";
+    include_once "Accueil/vue/navbar.php";
     echo navbar();
     ?>
 </head>
@@ -26,7 +26,7 @@
 
 </body>
 <?php
-include_once "../../Accueil/vue/footer.php";
+include_once "Accueil/vue/footer.php";
 echo footer();
 ?>
 </html>
