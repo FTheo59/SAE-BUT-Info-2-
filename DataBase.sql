@@ -17,7 +17,7 @@ CREATE TABLE Proof
     motif     text      not null,
     fileProof text      not null,
     comment   text      not null,
-    creationDate timestamp not null
+    creationDate timestamp not null default now()
 );
 
 ALTER TABLE Proof
@@ -62,20 +62,11 @@ set password = '$2y$10$n8ym02/4/NOYYX7jKsnl8.DlxjEF2bHNbA2GNQdwZs9ZjdWf2Ya/G'
 where idUser < 0;
 ALTER TABLE Account
     ALTER COLUMN password SET NOT NULL;
+
+
 --rollback ALTER TABLE Account drop column password;
 
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
-
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
-
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
-
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (6, '05/05/2025', '05/07/2025', 'Autre', 'texte', 'TestSansExamination');
-
+--changeset Theo.Lagneau/Matthis.Lustremant/Mirouan.Olivier:4
 
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
@@ -96,19 +87,13 @@ insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-6,  null, '05/07/2025','2nd class');
 insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
 values ('05/05/2025', '05/06/2025',-6,  6, '05/07/2025','2nd class');
+
 insert into ProofExamine(idProof, approved, blocked, date)
-
 values (1,true,default,'05/07/2025 10:00');
-
-
 insert into ProofExamine(idProof, approved, blocked, date)
 values (4,false,default,'05/07/2025 10:00');
-
-
 insert into ProofExamine(idProof, approved, blocked, date)
 values (5,false,true,'05/07/2025 10:00');
-
-values (1,true,default,'05/07/2025 11:00');
 insert into ProofExamine(idProof, approved, blocked, date)
 values (4,false,default,'05/07/2025 11:00');
 insert into ProofExamine(idProof, approved, blocked, date)
@@ -117,7 +102,28 @@ values (5,false,true,'05/07/2025 11:00');
 
 
 ALTER TABLE absence
-ADD CONSTRAINT unique_absence UNIQUE (iduser, datestart, dateend);
+ADD CONSTRAINT unique_absence UNIQUE (idAbs, datestart, dateend);
+--changeset Theo.Lagneau:5
+-- Création des tables Student et Teacher héritant de Account + insertion des comptes correspondants
 
-ALTER TABLE Proof
-ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment)
+CREATE TABLE Student(
+    IDE text not null
+) INHERITS (Account);
+
+CREATE TABLE Teacher(
+    IDT text not null
+) INHERITS (Account);
+
+-- Étudiants (role = 3)
+INSERT INTO Student (idUser, email, fname, lname, role, password, IDE)
+SELECT idUser, email, fname, lname, role, password, 'ETU-' || abs(idUser)
+FROM Account
+WHERE role = 3;
+
+-- Enseignants (role = 2)
+INSERT INTO Teacher (idUser, email, fname, lname, role, password, IDT)
+SELECT idUser, email, fname, lname, role, password, 'ENS-' || abs(idUser)
+FROM Account
+WHERE role = 2;
+
+--rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
