@@ -9,23 +9,14 @@ try {
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
+    // Check if the 'nom' (last name) field was submitted via POST
+    $nom = $_POST["nom"] ?? "";
+    // Check if the 'prenom' (first name) field was submitted via POST
+    $prenom = $_POST["prenom"] ?? "";
 
-    if (isset($_POST["nom"])){
-        $nom = $_POST["nom"];
-    }
-    else{
-        $nom = "";
-    }
-
-    if (isset($_POST["prenom"])) {
-        $prenom = $_POST["prenom"];
-    }
-    else{
-        $prenom = "";
-    }
-
-
+    // If the search button was clicked
     if (isset($_POST["recherche"])) {
+        // Case 1: No first name and no last name provided → select all non-blocked absences
         if ($nom == '' && $prenom == '') {
             $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                     FROM absence 
@@ -33,7 +24,8 @@ try {
                     LEFT JOIN proofexamine USING (idProof)
                     where blocked is false";
             $stmt = $pdo->prepare($sql);
-        } elseif ($nom == '' && $prenom != '') {
+        } // Case 2: Only first name provided → filter by first name (case insensitive)
+        elseif ($nom == '' && $prenom != '') {
             $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                     FROM absence 
                     LEFT JOIN account USING (idUser) 
@@ -41,7 +33,8 @@ try {
                     WHERE LOWER(fname) = LOWER(:prenom) and blocked is false";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":prenom", $prenom);
-        } elseif ($nom != '' && $prenom == '') {
+        } // Case 3: Only last name provided → filter by last name (case insensitive)
+        elseif ($nom != '' && $prenom == '') {
             $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                     FROM absence 
                     LEFT JOIN account USING (idUser) 
@@ -49,7 +42,8 @@ try {
                     WHERE LOWER(lname) = LOWER(:nom) and blocked is false";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":nom", $nom);
-        } else {
+        }         // Case 4: Both first name and last name provided → filter by both (case insensitive)
+        else {
             $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof
                     FROM absence 
                     LEFT JOIN account USING (idUser) 
@@ -60,10 +54,12 @@ try {
             $stmt->bindParam(":prenom", $prenom);
         }
 
+        // Execute the prepared query and fetch all results
         $stmt->execute();
         $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     } else {
+        // Default case: if no search is made, retrieve all unblocked absences that have a proof examined
         $stmt = $pdo->prepare("
             SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idProof
             FROM account join absence USING (idUser)
@@ -77,9 +73,12 @@ try {
     }
 
 
+    // Ensure $abss is defined even if no results were returned
     $abss = $abss ?? [];
 
+    // Initialize an array to store Absence objects
     $absences = [];
+    // Convert each database row into an Absence object
     foreach ($abss as $row) {
         $absenceA = new Absence(
             $row['lname'],
