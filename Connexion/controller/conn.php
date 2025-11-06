@@ -12,6 +12,7 @@ $password = $hostDBB->getPassword();
 
 try {
 
+    //appelle a la connexion de la base de donnee
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
@@ -19,12 +20,13 @@ try {
         $email = $_POST["email"] ?? "";
         $passwordInput = $_POST["password"] ?? "";
 
+        //verifie si les inforamtions données dans la connexion sont dans la base donnée
         $sql = "SELECT * FROM Account WHERE LOWER(email) = LOWER(:email)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([":email" => $email]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-
+        //si oui, on le connecte
         if ($user && password_verify($passwordInput, $user["password"])) {
             session_start();
             $_SESSION["idUser"] = $user["iduser"];
@@ -35,6 +37,7 @@ try {
             header("Location: ../../Accueil/controleur/Accueil.php");
             exit();
         } else {
+            //sinon on affiche un message
             echo "Email ou mot de passe incorrect.";
         }
     }

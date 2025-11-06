@@ -4,6 +4,7 @@ include "../../InfosBDD.php";
 
 try {
 
+    //database connection
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
@@ -21,7 +22,7 @@ try {
             $timestamp = time();
             $justificatif = $_FILES['proof']['name'];
 
-
+            //Ajoute un justificatif dans la base de donnee
             $req = $pdo->prepare('
             INSERT INTO Proof (idproof, datestart, dateend, motif, fileproof, comment, creationdate)
             VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, :comment, now())
@@ -36,6 +37,7 @@ try {
             $req->execute();
             $idProof = $req->fetchColumn();
 
+            //ajoute l'examination de la justification dans la base de donnee
             $req3 = $pdo->prepare('
             INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date)
             VALUES (DEFAULT, :idProof, false, false, null)
@@ -45,7 +47,7 @@ try {
             $req3->execute();
 
             if (isset($idProof)) {
-
+                //Ajoute la justifiaction pour l'absence justifiée
                 $req2 = $pdo->prepare('
                 UPDATE absence SET idproof = :id where absence.datestart >= :dateDebut AND absence.datestart <= :dateFin and absence.idproof is null
             ');
