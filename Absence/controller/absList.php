@@ -43,6 +43,7 @@ try {
 
             // Case 1: No first name and no last name provided → select all absences
             if ($nom == '' && $prenom == '') {
+                //requete pour recuperer les absences des etudiant en tant qu'un autre role
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof
                         FROM absence 
                         LEFT JOIN account USING (idUser) 
