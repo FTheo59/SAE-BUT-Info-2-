@@ -12,7 +12,7 @@ try {
     if (isset($_POST['id2'])) {
         if (isset($_POST['validation'])) {
             $stmt = $pdo->prepare("
-            UPDATE proofexamine SET approved = true, blocked = true WHERE idproof = :id
+            UPDATE proofexamine SET approved = true, blocked = true, date = now() WHERE idproof = :id
         ");
             $stmt->bindParam(":id", $_POST['id2']);
             $stmt->execute();
