@@ -12,9 +12,13 @@ class Absence
 
     public $idProof;
 
+    public $matiere;
+    public $cours;
+    public $controle;
 
 
-    public function __construct($lname, $fname, $datestart, $dateend, $datereturn, $idProof)
+
+    public function __construct($lname, $fname, $datestart, $dateend, $datereturn, $idProof, $Matiere, $cours, $controle)
     {
         $this->lname = $lname;
         $this->fname = $fname;
@@ -24,7 +28,57 @@ class Absence
         $this->idProof = $idProof;
         $this->approved  = false;
         $this->blocked = false;
+        $this->matiere = $Matiere;
+        $this->cours = $cours;
+        $this->controle = $controle;
+
+
     }
+
+    public function getMatiere()
+    {
+        return $this->matiere;
+    }
+
+
+    public function setMatiere($matiere)
+    {
+        $this->matiere = $matiere;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getControle()
+    {
+        return $this->controle;
+    }
+
+    /**
+     * @param mixed $controle
+     */
+    public function setControle($controle)
+    {
+        $this->controle = $controle;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getCours()
+    {
+        return $this->cours;
+    }
+
+    /**
+     * @param mixed $cours
+     */
+    public function setCours($cours)
+    {
+        $this->cours = $cours;
+    }
+
+
 
     public function setIdProof($idProof) {
         $this->idProof = $idProof;

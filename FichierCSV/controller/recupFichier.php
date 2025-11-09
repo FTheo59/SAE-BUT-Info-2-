@@ -51,13 +51,40 @@ if (isset($_POST["submition"])) {
         $recupIdUser->bindParam(":prenom", $prenom);
         $recupIdUser->execute();
         $user = $recupIdUser->fetch(PDO::FETCH_ASSOC);
-        $idUser = (int)$user['iduser'];
 
-
-        //Si l'utilisateur n'esxiste pas aucune requête est éxecuter pour cette ligne
-        if ($idUser == 0){
+        if ($user == null) {
             continue;
         }
+        $idUser = $user["iduser"];
+
+        //Si l'utilisateur n'esxiste pas aucune requête est éxecuter pour cette ligne
+        if ($idUser == 0 ){
+            continue;
+        }
+
+        $recupIdMatiere = $pdo->prepare("SELECT count(*) as nb, idmatiere FROM matiere WHERE idmatiere = :idMatiere group by idmatiere");
+        $recupIdMatiere->bindParam(":idMatiere", $ligne[13]);
+        $recupIdMatiere->execute();
+        $idMatiere = $recupIdMatiere->fetch(PDO::FETCH_ASSOC);
+
+        if ($idMatiere["nb"] == 0){
+            $insertNewMatiere = $pdo->prepare("INSERT INTO matiere(idmatiere, nommatiere) VALUES (:idMatiere, :nommatiere) returning idmatiere");
+            $insertNewMatiere ->bindParam(":idMatiere", $ligne[13]);
+            $insertNewMatiere ->bindParam(":nommatiere", $ligne[12]);
+            $insertNewMatiere ->execute();
+            $idMatiere = $pdo->lastInsertId();
+        }else{
+            $selectIdMatiere = $idMatiere["idmatiere"];
+        }
+
+        if ($ligne[23] == "Oui"){
+            $controle = true;
+        }else{
+            $controle = false;
+        }
+
+        $typeCours = $ligne[11];
+
 
 
         //Cas ou l'absence n'est pas justifié le jour même
@@ -118,14 +145,19 @@ if (isset($_POST["submition"])) {
 
                 //Insertion de l'absence dans la base de donnée
                 $sql = $pdo->prepare("
-                    INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, class)  
-                    VALUES (:dateStart, :dateEnd, :idUser, null, null, null)
+                    INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
+                    VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
                 ");
+
+
 
 
                 $sql->bindParam(":dateStart", $dateStartSQL);
                 $sql->bindParam(":dateEnd", $dateEndSQL);
                 $sql->bindParam(":idUser", $idUser, PDO::PARAM_INT);
+                $sql->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
+                $sql->bindParam("typecours", $typeCours);
+                $sql->bindParam(":controle", $controle, PDO::PARAM_BOOL);
                 $sql->execute();
 
             }
@@ -162,13 +194,11 @@ if (isset($_POST["submition"])) {
                 WHERE proof.datestart = :dateS 
                   AND proof.dateend = :dateE 
                   AND motif = :motif 
-                  AND comment = :comment
                   AND iduser = :idUser
             ");
             $sql->bindParam(":dateS", $dateStartSQL);
             $sql->bindParam(":dateE", $dateEndSQL);
             $sql->bindParam(":motif", $motif);
-            $sql->bindParam(":comment", $comment);
             $sql->bindParam(":idUser", $idUser);
             $sql->execute();
             $nb = $sql->fetchColumn();
@@ -191,21 +221,23 @@ if (isset($_POST["submition"])) {
 
 
                 //Insertion de ProofExamine
-                $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date)
-                                        VALUES (DEFAULT, :idProof, true, true, now())");
+                $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment)
+                                        VALUES (DEFAULT, :idProof, true, true, now(), null)");
                 $sql3->bindParam(":idProof", $idu);
                 $sql3->execute();
 
 
                 //Insertion de l'absence avec le justificatif
-                $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend,idabs, iduser, idproof, datereturn ,class)
-                                             VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, :dateE, null)");
+                $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
+                                             VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)");
                 $sql4->bindParam(":dateS", $dateStartSQL);
                 $sql4->bindParam(":dateE", $dateEndSQL);
                 $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
                 $sql4->bindParam(":idProof", $idu);
+                $sql4->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
+                $sql4->bindParam(":typecours", $typeCours, PDO::PARAM_STR);
+                $sql4->bindParam(":controle", $controle, PDO::PARAM_BOOL);
                 $sql4->execute();
-
             }
         }
     }

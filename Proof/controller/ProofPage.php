@@ -39,8 +39,8 @@ try {
 
             //ajoute l'examination de la justification dans la base de donnee
             $req3 = $pdo->prepare('
-            INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date)
-            VALUES (DEFAULT, :idProof, false, false, null)
+            INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment)
+            VALUES (DEFAULT, :idProof, false, false, null, null)
             ');
             $req3->bindParam(":idProof", $idProof);
 

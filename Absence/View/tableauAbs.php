@@ -53,6 +53,9 @@ if ($_SESSION["role"] != 3) {
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
+                <th>Matiere</th>
+                <th>Cours</th>
+                <th>Controle</th>
             </tr>
             </thead>
             <tbody>
@@ -63,6 +66,10 @@ if ($_SESSION["role"] != 3) {
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
+                    <td><?php echo $abs->getMatiere(); ?></td>
+                    <td><?php echo $abs->getCours(); ?></td>
+                    <td><?php if ($abs->getControle()){ echo 'Oui'; } else{echo 'Non'; } ?></td>
+
 
                 </tr>
             <?php } ?>

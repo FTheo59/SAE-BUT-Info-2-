@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS Account, Proof, ProofExamine, Absence;
+DROP TABLE IF EXISTS  Proof, ProofExamine, Absence;
 
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
@@ -20,10 +20,6 @@ CREATE TABLE Proof
     creationDate timestamp not null default now()
 );
 
-Select *
-from absence
-group by iduser, dateEnd, dateEnd, idAbs, dateReturn, class
-having count(*) > 1;
 
 ALTER TABLE Proof
     ALTER COLUMN fileProof DROP NOT NULL;
@@ -35,8 +31,18 @@ CREATE TABLE ProofExamine
     idProof        int references Proof (idProof),
     approved       boolean,
     blocked        boolean default false,
-    date           timestamp
+    date           timestamp,
+    comment        text
 );
+
+CREATE TABLE Matiere
+(
+    idMatiere int primary key,
+    nomMatiere text not null
+);
+
+
+
 CREATE TABLE Absence
 (
     dateStart timestamp not null,
@@ -45,9 +51,11 @@ CREATE TABLE Absence
     idUser     int references Account (idUser) not null,
     idProof    int references Proof (idProof),
     dateReturn timestamp,
-    class text
+    idMatiere int references Matiere,
+    typeCours text not null,
+    controle boolean not null
 );
---rollback DROP TABLE Account,Proof,ProofExamine,ListAbs CASCADE;
+--rollback DROP TABLE Account,Proof,ProofExamine,ListAbs,Matiere CASCADE;
 
 --changeset Theo.Lagneau:2
 insert into Account (idUser, email, fname, lname, role)
@@ -138,5 +146,6 @@ WHERE role = 2;
 
 --rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
-
+select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32

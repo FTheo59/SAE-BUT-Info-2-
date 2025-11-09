@@ -28,6 +28,9 @@
                 <th>Date fin</th>
                 <th>Date retour</th>
                 <th>Approuvation</th>
+                <th>Matiere</th>
+                <th>Cours</th>
+                <th>Controle</th>
                 <th>Modification Possible</th>
             </tr>
             </thead>
@@ -38,6 +41,9 @@
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn(); ?></td>
+                    <td><?php echo $abs->getMatiere(); ?></td>
+                    <td><?php echo $abs->getCours(); ?></td>
+                    <td><?php if ($abs->getControle()){ echo 'Oui'; } else{echo 'Non'; } ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
                     <td>
                         <?php

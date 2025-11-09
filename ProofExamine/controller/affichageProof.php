@@ -1,7 +1,7 @@
 <?php
 require_once "../../init.php"; ?>
 <!DOCTYPE html>
-<html>
+<html xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,6 +49,7 @@ try {
 }catch (PDOException $e) {
     echo $e;
 }
+$comment = ' ';
 ?>
 
     <h2>Justification d’absence</h2>
@@ -58,14 +59,29 @@ try {
     <p><strong>Date fin :</strong> <?= $dateFin ?></p>
     <p><strong>Date retour :</strong> <?= $dateRetour ?></p>
 
+    <textarea id="comment" name="comment" placeholder="Commentaire..."><?= htmlspecialchars($comment) ?></textarea>
+
     <form method="post" action="approvedProof.php">
         <input type="hidden" name="id2" value="<?= $id; ?>">
+        <input type="hidden" name="comment" id="comment1">
         <button type="submit" name="validation" value="validation">Valider</button>
     </form>
+
     <form method="post" action="approvedProof.php">
         <input type="hidden" name="id2" value="<?= $id; ?>">
+        <input type="hidden" name="comment" id="comment2">
         <button type="submit" name="invalidation" value="invalidation">Invalide</button>
     </form>
+
+    <script>
+        // Quand on soumet un formulaire, copier la valeur du textarea dans le champ caché correspondant
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', () => {
+                const comment = document.getElementById('comment').value;
+                form.querySelector('input[name="comment"]').value = comment;
+            });
+        });
+</script>
 
 <?php
 include_once "../../Accueil/vue/footer.php";
