@@ -15,6 +15,7 @@ class Absence
     public $matiere;
     public $cours;
     public $controle;
+    public $commentaire;
 
 
 
@@ -33,6 +34,16 @@ class Absence
         $this->controle = $controle;
 
 
+    }
+
+
+    public function setCommentaire($commentaire)
+    {
+        $this->commentaire = $commentaire;
+    }
+
+    public function getCommentaire(){
+        return $this->commentaire;
     }
 
     public function getMatiere()

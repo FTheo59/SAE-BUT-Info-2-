@@ -27,10 +27,11 @@
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
-                <th>Approuvation</th>
+
                 <th>Matiere</th>
                 <th>Cours</th>
                 <th>Controle</th>
+                <th>Approuvation</th>
                 <th>Modification Possible</th>
             </tr>
             </thead>

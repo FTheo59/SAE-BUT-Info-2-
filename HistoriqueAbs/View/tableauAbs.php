@@ -41,6 +41,7 @@
                 <th>Controle</th>
                 <th>Approuvation</th>
                 <th>Aucune Modification Possible</th>
+                <th>Commentaire</th>
                 <th>Autoriser le renvoie d'un justificatif</th>
             </tr>
             </thead>
@@ -59,7 +60,6 @@
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
                     <td>
                         <?php
-
                         if (empty($abs->getIdProof())) {
                             echo "Pas de justificatif";
                         } elseif ($abs->getApproved() === true) {
@@ -71,6 +71,7 @@
                         }
                         ?>
                     <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
+                    <td><?php if (!empty($abs->getCommentaire())){ echo $abs->getCommentaire(); } else { echo 'Aucun commentaire';} ?></td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                     <td>
                         <?php if ($abs->getApproved() === false) {?>

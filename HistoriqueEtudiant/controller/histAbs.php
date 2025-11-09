@@ -16,7 +16,7 @@ try {
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
 
     // Préparation d’une requête SQL filtrée selon le nom et le prénom
-    $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof, matiere.nommatiere, absence.typecours, absence.controle
+    $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof, matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
                                             FROM matiere join absence using (idMatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
                                             WHERE LOWER(fname) = LOWER(:prenom) and LOWER(lname) = LOWER(:nom) AND blocked != FALSE");
     $stmt->bindParam(":nom", $_SESSION["lname"]);
