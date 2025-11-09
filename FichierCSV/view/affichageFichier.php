@@ -31,6 +31,14 @@
     </form>
 </div>
 
+<?php if ($erreur) {
+    echo "<div> Mauvais type de fichier ou erreur dans le fichier </div>";
+}else{
+    echo "<div> Insertion réussie </div>";
+}
+?>
+
+
 
 <?php
     include_once "../../Accueil/vue/footer.php";

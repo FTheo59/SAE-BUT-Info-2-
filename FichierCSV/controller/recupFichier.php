@@ -18,23 +18,40 @@ $pdoc = new InfosBDD();
 $pdo = $pdoc->connexion();
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); // pour voir les erreurs
 
+$erreur = false;
+
 if (isset($_POST["submition"])) {
 
     if (isset($_FILES["fichier"]) && $_FILES["fichier"]["error"] === UPLOAD_ERR_OK) {
 
-        $handle = fopen($_FILES["fichier"]["tmp_name"], "r");
+        $fileName = $_FILES["fichier"]["name"];
+        $fileTmpPath = $_FILES["fichier"]["tmp_name"];
+        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
-        $data = [];
-        while (($row = fgetcsv($handle, 1000, ",",'"', "\\")) !== false) {
-            $data[] = $row;
+        if ($fileExtension !== "csv") {
+            $erreur = true;
+        } else {
+
+            $handle = fopen($fileTmpPath, "r");
+            if ($handle === false) {
+                $erreurFichier = "Erreur : impossible d'ouvrir le fichier.";
+            } else {
+                $data = [];
+                while (($row = fgetcsv($handle, 1000, ",", '"', "\\")) !== false) {
+                    $row = array_map('trim', $row);
+                    $data[] = $row;
+                }
+                fclose($handle);
+            }
         }
-        fclose($handle);
 
     } else {
-        echo "Erreur lors de l'upload du fichier.";
+        $erreur = true;
     }
 
 
+
+    if (!$erreur) {
     // Pour toutes les lignes du fichier
     for ($i = 1; $i < count($data); $i++) {
 
@@ -58,7 +75,7 @@ if (isset($_POST["submition"])) {
         $idUser = $user["iduser"];
 
         //Si l'utilisateur n'esxiste pas aucune requête est éxecuter pour cette ligne
-        if ($idUser == 0 ){
+        if ($idUser == 0) {
             continue;
         }
 
@@ -67,24 +84,23 @@ if (isset($_POST["submition"])) {
         $recupIdMatiere->execute();
         $idMatiere = $recupIdMatiere->fetch(PDO::FETCH_ASSOC);
 
-        if ($idMatiere["nb"] == 0){
+        if ($idMatiere["nb"] == 0) {
             $insertNewMatiere = $pdo->prepare("INSERT INTO matiere(idmatiere, nommatiere) VALUES (:idMatiere, :nommatiere) returning idmatiere");
-            $insertNewMatiere ->bindParam(":idMatiere", $ligne[13]);
-            $insertNewMatiere ->bindParam(":nommatiere", $ligne[12]);
-            $insertNewMatiere ->execute();
+            $insertNewMatiere->bindParam(":idMatiere", $ligne[13]);
+            $insertNewMatiere->bindParam(":nommatiere", $ligne[12]);
+            $insertNewMatiere->execute();
             $idMatiere = $pdo->lastInsertId();
-        }else{
+        } else {
             $selectIdMatiere = $idMatiere["idmatiere"];
         }
 
-        if ($ligne[23] == "Oui"){
+        if ($ligne[23] == "Oui") {
             $controle = true;
-        }else{
+        } else {
             $controle = false;
         }
 
         $typeCours = $ligne[11];
-
 
 
         //Cas ou l'absence n'est pas justifié le jour même
@@ -111,7 +127,7 @@ if (isset($_POST["submition"])) {
 
             // Transformation en TIMESTAMP
             $dateStartSQL = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut")->format('Y-m-d H:i:s');
-            $dateEndSQL   = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
+            $dateEndSQL = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
 
 
             //Permet de regarder si l'absence existe dèja
@@ -130,7 +146,6 @@ if (isset($_POST["submition"])) {
             if ($nb == 0) {
 
 
-
                 // Calcul date de fin
                 $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
                 if (!$date) {
@@ -142,14 +157,11 @@ if (isset($_POST["submition"])) {
                 $dateFinAbsence = $date->format('d/m/Y H:i');
 
 
-
                 //Insertion de l'absence dans la base de donnée
                 $sql = $pdo->prepare("
                     INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
                     VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
                 ");
-
-
 
 
                 $sql->bindParam(":dateStart", $dateStartSQL);
@@ -162,7 +174,7 @@ if (isset($_POST["submition"])) {
 
             }
 
-        //Cas ou l'absence est justifié le jour même
+            //Cas ou l'absence est justifié le jour même
         } elseif (trim($ligne[17]) === "Absence justifiée") {
 
             // Extraction date, heure début et durée
@@ -240,6 +252,7 @@ if (isset($_POST["submition"])) {
                 $sql4->execute();
             }
         }
+    }
     }
 
 }
