@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS  Proof, ProofExamine, Absence;
+DROP TABLE IF EXISTS  Proof, ProofExamine, Absence, Matiere cascade;
 
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
@@ -90,16 +90,22 @@ values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (6, '05/05/2025', '05/07/2025', 'Autre', 'texte', 'TestSansExamination');
 
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025','2nd class');
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-5,  1, '05/07/2025','2nd class');
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-6,  4, '05/07/2025','2nd class');
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-6,  null, '05/07/2025','2nd class');
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, class)
-values ('05/05/2025', '05/06/2025',-6,  6, '05/07/2025','2nd class');
+INSERT INTO Matiere (idMatiere, nomMatiere)
+   VALUES  (21212121,'Probabilite'),
+           (21212122, 'Francais');
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
+values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025',21212121, 'TD', false);
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
+values ('05/05/2025', '05/06/2025',-6,  1, '05/07/2025',21212122, 'TP', false);
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
+values ('05/05/2025', '05/06/2025',-6,  4, '05/07/2025',21212121, 'TD', true);
+
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
+values ('05/05/2025', '05/06/2025',-6,  null, '05/07/2025',21212122, 'DS', false);
+
 
 insert into ProofExamine(idProof, approved, blocked, date)
 values (1,true,default,'05/07/2025 10:00');
@@ -118,7 +124,7 @@ values (5,false,true,'05/07/2025 11:00');
 ALTER TABLE absence
 ADD CONSTRAINT unique_absence UNIQUE (idabs, datestart, dateend, iduser, idproof);
 ALTER TABLE Proof
-ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment)
+ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment);
 --roolback ALTER TABLE absence DROP CONSTRAINT unique_absence; ALTER TABLE Proof DROP CONSTRAINT unique_proof;
 
 --changeset Theo.Lagneau:6
@@ -149,3 +155,10 @@ WHERE role = 2;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32
+
+select
+    typeCours,
+    count(*) as n
+from Absence
+where dateStart between '2025/01/01' and '2025/12/31'
+group by typeCours;

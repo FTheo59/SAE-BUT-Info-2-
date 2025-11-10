@@ -9,9 +9,7 @@ class Absence
     public $datereturn;
     public $approved;
     public $blocked;
-
     public $idProof;
-
     public $matiere;
     public $cours;
     public $controle;
@@ -57,39 +55,25 @@ class Absence
         $this->matiere = $matiere;
     }
 
-    /**
-     * @return mixed
-     */
     public function getControle()
     {
         return $this->controle;
     }
 
-    /**
-     * @param mixed $controle
-     */
     public function setControle($controle)
     {
         $this->controle = $controle;
     }
 
-    /**
-     * @return mixed
-     */
     public function getCours()
     {
         return $this->cours;
     }
 
-    /**
-     * @param mixed $cours
-     */
     public function setCours($cours)
     {
         $this->cours = $cours;
     }
-
-
 
     public function setIdProof($idProof) {
         $this->idProof = $idProof;
@@ -115,57 +99,41 @@ class Absence
         $this->blocked = $blocked;
     }
 
-
     public function getLname()
     {
         return $this->lname;
     }
 
-    /**
-     * @param mixed $lname
-     */
     public function setLname($lname)
     {
         $this->lname = $lname;
     }
-
 
     public function getFname()
     {
         return $this->fname;
     }
 
-    /**
-     * @param mixed $fname
-     */
     public function setFname($fname)
     {
         $this->fname = $fname;
     }
-
 
     public function getDatestart()
     {
         return $this->datestart;
     }
 
-    /**
-     * @param mixed $datestart
-     */
     public function setDatestart($datestart)
     {
         $this->datestart = $datestart;
     }
-
 
     public function getDateend()
     {
         return $this->dateend;
     }
 
-    /**
-     * @param mixed $dateend
-     */
     public function setDateend($dateend)
     {
         $this->dateend = $dateend;
@@ -177,14 +145,10 @@ class Absence
         return $this->datereturn;
     }
 
-    /**
-     * @param mixed $datereturn
-     */
     public function setDatereturn($datereturn)
     {
         $this->datereturn = $datereturn;
     }
-
 
     public function __toString()
     {
