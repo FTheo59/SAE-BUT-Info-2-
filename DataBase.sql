@@ -148,4 +148,16 @@ WHERE role = 2;
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
-select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32
+select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32;
+
+
+
+CREATE TABLE HistoriqueFichier (
+    idFichier serial primary key,
+    nomFichier text not null,
+    idUser int references Account,
+    dateImport timestamp not null default now()
+);
+--DROP TABLE historiquefichier;
+
+Select idfichier, nomfichier, lname, fname, dateimport FROM historiquefichier Join account using(iduser) where iduser = :idUser
