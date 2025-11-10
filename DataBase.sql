@@ -149,3 +149,25 @@ WHERE role = 2;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32
+
+--changeset Theo.Lagneau:7
+-- Absences de test
+INSERT INTO Absence (datestart, dateend, idUser, idMatiere, typeCours, controle)
+VALUES
+-- 1h30 → INFFIS4-ANGLAIS, début 08:00 → 09:30
+('2025-11-10 08:00:00','2025-11-10 09:30:00', -6, 24289450, 'Cours', false),
+
+-- 3h → INFFIS4-METHODES D’OPTIMISATION, début 09:30 → 12:30
+('2025-11-13 09:30:00','2025-11-13 12:30:00', -6, 68221984, 'Cours', false),
+
+-- 1h30 → INFFIS4-ARCHITECTURE LOGICIELLE, début 11:00 → 12:30 (pas 3h car pause)
+('2025-11-10 11:00:00','2025-11-10 12:30:00', -6, 29554182, 'Cours', false),
+
+-- 4h30 → INFFIS3-CRYPTOGRAPHIE ET SECURITE, début 08:00 → 12:30 (jeudi ou vendredi)
+('2025-11-07 08:00:00','2025-11-07 12:30:00', -6, 85848113, 'Cours', false),
+
+-- 1h30 → INFFIS3-SQL DANS UN LANGAGE DE PROGRAMMATION, début 14:00 → 15:30
+('2025-11-12 14:00:00','2025-11-12 15:30:00', -6, 15144760, 'Cours', false),
+
+-- 3h → INFFAS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES, début 15:30 → 18:30 (cas exceptionnel)
+('2025-11-11 15:30:00','2025-11-11 18:30:00', -6, 20609832, 'Cours', false);
