@@ -16,7 +16,7 @@ require_once "../../init.php"; ?>
 <body>
 <main>
     <div class="displayMatiere">
-        <form method="post" action="tendance.php">
+        <form method="post" action="../controller/tendance.php">
             <select name="matieres" id="mat-select">
                 <option value="nothing">--Choisir--</option>
                 <?php foreach ($matieres as $mat): ?>
@@ -24,6 +24,10 @@ require_once "../../init.php"; ?>
                         <?php echo $mat->getNommatiere(); ?>
                     </option>
                 <?php endforeach; ?>
+            </select>
+            <select name="semestres" id="semestreId">
+                <option value="semestre1">Semestre 1</option>
+                <option value="semestre2">Semestre 2</option>
             </select>
             <input type="submit" name="recherche">
         </form>
@@ -36,6 +40,8 @@ require_once "../../init.php"; ?>
             <table border="1" cellpadding="8" cellspacing="0">
                 <thead>
                 <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
                     <th>Date début</th>
                     <th>Date fin</th>
                     <th>Date retour</th>
@@ -47,6 +53,8 @@ require_once "../../init.php"; ?>
                 <tbody>
                 <?php foreach ($absencesM as $abs) { ?>
                     <tr>
+                        <td><?php echo $abs->getLname();?> </td>
+                        <td><?php echo $abs->getFname();?> </td>
                         <td><?php echo $abs->getDateStart(); ?></td>
                         <td><?php echo $abs->getDateEnd(); ?></td>
                         <td><?php echo $abs->getDateReturn(); ?></td>

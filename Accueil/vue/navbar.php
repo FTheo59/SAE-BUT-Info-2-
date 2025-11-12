@@ -95,6 +95,7 @@ function navbar()
                 </a>
                 <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À justifier</a>
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique des désisions absences</a>
+                <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance des absences</a>
                 </div>
                 <div class="inContainerR">
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>

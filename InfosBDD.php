@@ -2,9 +2,9 @@
 
 class InfosBDD{
     private $host="iutinfo-sgbd.uphf.fr";
-    private $dbname="iutinfo349";
-    private $user="iutinfo349";
-    private $password="1PSMdK2i";
+    private $dbname="iutinfo369";
+    private $user="iutinfo369";
+    private $password="TAbyIrCd";
     private $port = 5432;
 
     public function getPort(): int

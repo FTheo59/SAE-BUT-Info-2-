@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS  Proof, ProofExamine, Absence, Matiere cascade;
+DROP TABLE IF EXISTS  Proof, ProofExamine, Absence, Matiere, Account cascade;
 
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
