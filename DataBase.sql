@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS  Proof, ProofExamine, Absence, Matiere, Account cascade;
+DROP TABLE IF EXISTS Proof, ProofExamine, Absence, Matiere, Account cascade;
 
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
@@ -11,12 +11,12 @@ CREATE TABLE Account
 );
 CREATE TABLE Proof
 (
-    idProof   serial primary key,
-    dateStart timestamp not null,
-    dateEnd   timestamp not null,
-    motif     text      not null,
-    fileProof text      not null,
-    comment   text      not null,
+    idProof      serial primary key,
+    dateStart    timestamp not null,
+    dateEnd      timestamp not null,
+    motif        text      not null,
+    fileProof    text      not null,
+    comment      text      not null,
     creationDate timestamp not null default now()
 );
 
@@ -37,25 +37,36 @@ CREATE TABLE ProofExamine
 
 CREATE TABLE Matiere
 (
-    idMatiere int primary key,
+    idMatiere  int primary key,
     nomMatiere text not null
 );
 
-
-
 CREATE TABLE Absence
 (
-    dateStart timestamp not null,
-    dateEnd   timestamp not null,
+    dateStart  timestamp                       not null,
+    dateEnd    timestamp                       not null,
     idAbs      serial primary key,
     idUser     int references Account (idUser) not null,
     idProof    int references Proof (idProof),
     dateReturn timestamp,
-    idMatiere int references Matiere,
-    typeCours text not null,
-    controle boolean not null
+    idMatiere  int references Matiere,
+    typeCours  text                            not null,
+    controle   boolean                         not null
 );
 --rollback DROP TABLE Account,Proof,ProofExamine,ListAbs,Matiere CASCADE;
+
+CREATE TABLE Student
+(
+    IDE text not null
+) INHERITS (Account);
+
+CREATE TABLE Teacher
+(
+    IDT text not null
+) INHERITS (Account);
+
+-- Extension trigrammes pour similarity()
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 --changeset Theo.Lagneau:2
 insert into Account (idUser, email, fname, lname, role)
@@ -77,88 +88,70 @@ ALTER TABLE Account
     ALTER COLUMN password SET NOT NULL;
 
 
---rollback ALTER TABLE Account drop column password;
-
---changeset Theo.Lagneau/Matthis.Lustremant/Mirouan.Olivier:4
-
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (1, '05/05/2025', '05/06/2025', 'Je ne sais pas', 'texte', 'approuve');
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (4, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (5, '05/05/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
-insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-values (6, '05/05/2025', '05/07/2025', 'Autre', 'texte', 'TestSansExamination');
-
-INSERT INTO Matiere (idMatiere, nomMatiere)
-   VALUES  (21212121,'Probabilite'),
-           (21212122, 'Francais');
-
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
-values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025',21212121, 'TD', false);
-
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
-values ('05/05/2025', '05/06/2025',-6,  1, '05/07/2025',21212122, 'TP', false);
-
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
-values ('05/05/2025', '05/06/2025',-6,  4, '05/07/2025',21212121, 'TD', true);
-
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, idMatiere, typeCours, controle)
-values ('05/05/2025', '05/06/2025',-6,  null, '05/07/2025',21212122, 'DS', false);
-
-
-insert into ProofExamine(idProof, approved, blocked, date)
-values (1,true,default,'05/07/2025 10:00');
-insert into ProofExamine(idProof, approved, blocked, date)
-values (4,false,default,'05/07/2025 10:00');
-insert into ProofExamine(idProof, approved, blocked, date)
-values (5,false,true,'05/07/2025 10:00');
-insert into ProofExamine(idProof, approved, blocked, date)
-values (4,false,default,'05/07/2025 11:00');
-insert into ProofExamine(idProof, approved, blocked, date)
-values (5,false,true,'05/07/2025 11:00');
---rollback delete from ProofExamine where idProof>0; delete from absence where idAbs>0; delete from Proof where idProof>0;
-
-
---changeset Matthis.Lustremant:5
-ALTER TABLE absence
-ADD CONSTRAINT unique_absence UNIQUE (idabs, datestart, dateend, iduser, idproof);
-ALTER TABLE Proof
-ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment);
---roolback ALTER TABLE absence DROP CONSTRAINT unique_absence; ALTER TABLE Proof DROP CONSTRAINT unique_proof;
-
---changeset Theo.Lagneau:6
--- Création des tables Student et Teacher héritant de Account + insertion des comptes correspondants
-
-CREATE TABLE Student(
-    IDE text not null
-) INHERITS (Account);
-
-CREATE TABLE Teacher(
-    IDT text not null
-) INHERITS (Account);
-
--- Étudiants (role = 3)
 INSERT INTO Student (idUser, email, fname, lname, role, password, IDE)
 SELECT idUser, email, fname, lname, role, password, 'ETU-' || abs(idUser)
 FROM Account
 WHERE role = 3;
 
--- Enseignants (role = 2)
 INSERT INTO Teacher (idUser, email, fname, lname, role, password, IDT)
 SELECT idUser, email, fname, lname, role, password, 'ENS-' || abs(idUser)
 FROM Account
 WHERE role = 2;
 
---rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
+INSERT INTO Matiere (idMatiere, nomMatiere)
+VALUES (1, 'Probabilités'),
+       (2, 'Analyse'),
+       (3, 'Programmation'),
+       (4, 'Bases de données'),
+       (5, 'Anglais');
 
-CREATE EXTENSION IF NOT EXISTS pg_trgm;
+INSERT INTO Proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
+VALUES (1, '2025-05-01', '2025-05-03', 'Maladie', 'certif_medical.pdf', 'Approuvé'),
+       (2, '2025-06-10', '2025-06-12', 'Rendez-vous administratif', 'rdv.pdf', 'À vérifier'),
+       (3, '2025-07-05', '2025-07-06', 'Transport', 'billet_train.pdf', 'Refusé'),
+       (4, '2025-09-15', '2025-09-16', 'Autre', 'aucun.pdf', 'En attente'),
+       (5, '2025-10-02', '2025-10-04', 'Maladie', 'certif2.pdf', 'Approuvé');
 
-select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32
+INSERT INTO ProofExamine (idProof, approved, blocked, date, comment)
+VALUES (1, true, false, '2025-05-04 09:00', 'Justificatif accepté'),
+       (2, false, true, '2025-06-13 14:00', 'Document non valide'),
+       (3, false, false, '2025-07-07 10:00', 'Absence non justifiée'),
+       (4, null, false, '2025-09-17 11:00', 'En cours d’analyse'),
+       (5, true, true, '2025-10-05 08:30', 'Accepté mais blocage administratif');
 
-select
-    typeCours,
-    count(*) as n
-from Absence
-where dateStart between '2025/01/01' and '2025/12/31'
-group by typeCours;
+-- Mirouan
+INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
+VALUES ('2025-05-01', '2025-05-03', -4, 1, '2025-05-04', 1, 'TD', false),
+       ('2025-09-15', '2025-09-16', -4, 4, '2025-09-17', 2, 'TP', false);
+
+-- Theo
+INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
+VALUES ('2025-06-10', '2025-06-12', -5, 2, '2025-06-13', 3, 'CM', false),
+       ('2025-10-02', '2025-10-04', -5, 5, '2025-10-05', 4, 'DS', true);
+
+-- Matthis
+INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
+VALUES ('2025-07-05', '2025-07-06', -6, 3, '2025-07-07', 5, 'TD', false),
+       ('2025-09-15', '2025-09-16', -6, NULL, '2025-09-17', 1, 'TP', false);
+
+-- Vérifie qu’on a bien tout
+SELECT 'Accounts', count(*)
+FROM Account
+UNION ALL
+SELECT 'Students', count(*)
+FROM Student
+UNION ALL
+SELECT 'Teachers', count(*)
+FROM Teacher
+UNION ALL
+SELECT 'Matieres', count(*)
+FROM Matiere
+UNION ALL
+SELECT 'Proofs', count(*)
+FROM Proof
+UNION ALL
+SELECT 'Examinations', count(*)
+FROM ProofExamine
+UNION ALL
+SELECT 'Absences', count(*)
+FROM Absence;

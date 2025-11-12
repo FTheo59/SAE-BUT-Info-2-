@@ -16,30 +16,83 @@ require_once "../../init.php"; ?>
 <body>
 <main>
     <div class="displayMatiere">
-        <form method="post" action="../controller/tendance.php">
+
+
+        <form method="post" action="../controller/tendance.php" class="formu">
+            <?php if ($_SESSION["role"] != 3) { ?>
+                Nom :
+                <input type="text" name="nom"
+                       value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
+                <br>Prénom :
+                <input type="text" name="prenom"
+                       value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
+            <?php } ?>
+
+            <br>Matière :
             <select name="matieres" id="mat-select">
-                <option value="nothing">--Choisir--</option>
-                <?php foreach ($matieres as $mat): ?>
-                    <option value="<?php echo $mat->getNommatiere(); ?>">
-                        <?php echo $mat->getNommatiere(); ?>
+                <option value="no_mat"
+                        <?= (!isset($_POST['matieres']) || $_POST['matieres'] == 'no_mat') ? 'selected' : '' ?>>
+                    Tout
+                </option>
+                <?php foreach ($matieres as $mat):
+                    $nomMat = $mat->getNommatiere(); ?>
+                    <option value="<?= htmlspecialchars($nomMat) ?>"
+                            <?= (isset($_POST['matieres']) && $_POST['matieres'] == $nomMat) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($nomMat) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
-            <select name="semestres" id="semestreId">
-                <option value="semestre1">Semestre 1</option>
-                <option value="semestre2">Semestre 2</option>
-            </select>
-            <input type="submit" name="recherche">
+
+            <br>
+            <fieldset style="border: none; padding: 0; margin-top: 10px;">
+                <legend>Filtrer par :</legend>
+                <input type="radio" id="filter_semestre" name="filter_type" value="semestre"
+                        <?= (!isset($_POST['filter_type']) || $_POST['filter_type'] == 'semestre') ? 'checked' : '' ?>>
+                <label for="filter_semestre">Semestre</label>
+
+                <input type="radio" id="filter_mois" name="filter_type" value="mois"
+                        <?= (isset($_POST['filter_type']) && $_POST['filter_type'] == 'mois') ? 'checked' : '' ?>>
+                <label for="filter_mois">Mois</label>
+            </fieldset>
+
+            <div id="semestre_select">
+                Semestre :
+                <select name="semestres" id="semestreId">
+                    <option value="no_sem"
+                            <?= (!isset($_POST['semestres']) || $_POST['semestres'] == 'no_sem') ? 'selected' : '' ?>>
+                        Tout
+                    </option>
+                    <option value="semestre1"
+                            <?= (isset($_POST['semestres']) && $_POST['semestres'] == 'semestre1') ? 'selected' : '' ?>>
+                        Semestre 1
+                    </option>
+                    <option value="semestre2"
+                            <?= (isset($_POST['semestres']) && $_POST['semestres'] == 'semestre2') ? 'selected' : '' ?>>
+                        Semestre 2
+                    </option>
+                </select>
+            </div>
+
+            <div id="mois_select" style="margin-top: 5px;">
+                Mois (Sept. à Juil.) :
+                <input type="month" name="mois" min="2024-09" max="2025-07"
+                       value="<?= htmlspecialchars($_POST['mois'] ?? '') ?>">
+            </div>
+
+            <input type="submit" name="recherche" value="Rechercher">
+
+            <a href="../controller/tendance.php" style="text-decoration: none;">
+                <input type="button" value="Réinitialiser le filtre" style="margin-left: 10px;">
+            </a>
         </form>
-        <p>Voici la liste de vos absences :</p>
 
-
+        <p>Voici la liste des absences :</p>
         <?php if (empty($absencesM)) { ?>
             <h2>Vous n'avez aucune absence</h2>
         <?php } else { ?>
             <table border="1" cellpadding="8" cellspacing="0">
                 <thead>
-                <tr>
+                <tr class="premiere">
                     <th>Nom</th>
                     <th>Prénom</th>
                     <th>Date début</th>
@@ -53,14 +106,18 @@ require_once "../../init.php"; ?>
                 <tbody>
                 <?php foreach ($absencesM as $abs) { ?>
                     <tr>
-                        <td><?php echo $abs->getLname();?> </td>
-                        <td><?php echo $abs->getFname();?> </td>
+                        <td><?php echo $abs->getLname(); ?> </td>
+                        <td><?php echo $abs->getFname(); ?> </td>
                         <td><?php echo $abs->getDateStart(); ?></td>
                         <td><?php echo $abs->getDateEnd(); ?></td>
                         <td><?php echo $abs->getDateReturn(); ?></td>
                         <td><?php echo $abs->getMatiere(); ?></td>
                         <td><?php echo $abs->getCours(); ?></td>
-                        <td><?php if ($abs->getControle()){ echo 'Oui'; } else{echo 'Non'; } ?></td>
+                        <td><?php if ($abs->getControle()) {
+                                echo 'Oui';
+                            } else {
+                                echo 'Non';
+                            } ?></td>
 
                     </tr>
                 <?php } ?>
@@ -74,5 +131,29 @@ require_once "../../init.php"; ?>
 include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterTypeRadios = document.querySelectorAll('input[name="filter_type"]');
+        const semestreSelect = document.getElementById('semestre_select');
+        const moisSelect = document.getElementById('mois_select');
+
+        function togglePeriodFields() {
+            if (document.getElementById('filter_semestre').checked) {
+                semestreSelect.style.display = 'block';
+                moisSelect.style.display = 'none';
+            } else {
+                semestreSelect.style.display = 'none';
+                moisSelect.style.display = 'block';
+            }
+        }
+
+        filterTypeRadios.forEach(radio => {
+            radio.addEventListener('change', togglePeriodFields);
+        });
+
+        // Initialisation au chargement de la page
+        togglePeriodFields();
+    });
+</script>
 </body>
 </html>

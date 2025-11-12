@@ -16,7 +16,7 @@ function navbar()
         <div class="container">
                 <div class="inContainerL">
             <a href="../../Accueil/controleur/Accueil.php">
-                <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
             </a>
                 </div>
                 <div class="inContainerR">
@@ -32,7 +32,7 @@ function navbar()
                 '<div class="container">
                 <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
-                    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                    <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 <a href="../../Proof/controller/proofpage.php" class="button dropbtn">Absences</a>
                 </div>
@@ -51,7 +51,7 @@ function navbar()
                 '<div class="container">
                 <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
-                    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                    <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn">Justifier mes absences</a>
                 <a href="../../HistoriqueEtudiant/controller/histAbs.php" class="button dropbtn">Absences justifiées</a>
@@ -72,7 +72,7 @@ function navbar()
                 '<div class="container">
                 <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
-                    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                    <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 </div>
                 <div class="inContainerR">
@@ -91,9 +91,9 @@ function navbar()
                 '<div class="container">
                 <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
-                    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                    <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
-                <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À justifier</a>
+                <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À valider</a>
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique des désisions absences</a>
                 <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance des absences</a>
                 </div>
@@ -112,7 +112,7 @@ function navbar()
                 '<div class="container">
                 <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
-                    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                    <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique</a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn">Absences</a>
@@ -133,7 +133,7 @@ function navbar()
                 '<div class="container">
                 <div class="inContainerL">
                 <a href="../../Accueil/controleur/Accueil.php">
-                    <img src="../../image/Logo_clair_1.png" class="logo" alt="Logo Stage UPHF">
+                    <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 </div>
                 <div class="inContainerR">

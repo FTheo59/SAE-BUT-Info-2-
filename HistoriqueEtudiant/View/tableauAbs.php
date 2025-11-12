@@ -23,7 +23,7 @@
         <!-- Sinon, affichage du tableau des absences -->
         <table border="1" cellpadding="8" cellspacing="0">
             <thead>
-            <tr>
+            <tr class="premiere">
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
