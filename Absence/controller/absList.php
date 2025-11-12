@@ -30,6 +30,7 @@ try {
             SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, absence.idproof, nommatiere, absence.typecours, absence.controle
             FROM account left join absence using (iduser) join matiere using(idmatiere)
             WHERE fname = :prenom AND lname = :nom and absence.idproof is null
+            ORDER BY datestart, dateend desc;
         ");
         $stmt->bindParam(":nom", $nom);
         $stmt->bindParam(":prenom", $prenom);
@@ -50,7 +51,8 @@ try {
                 $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idproof, nommatiere, absence.typecours, absence.controle
                         FROM absence  join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
-                        LEFT JOIN proofexamine USING (idProof)";
+                        LEFT JOIN proofexamine USING (idProof)
+                        ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
             }
 
@@ -60,7 +62,8 @@ try {
                         FROM absence  join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
-                        WHERE similarity(fname,:prenom) > 0.3";
+                        WHERE similarity(fname,:prenom) > 0.3
+                        ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":prenom", $prenom);
             }
@@ -71,7 +74,8 @@ try {
                         FROM absence  join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
-                        WHERE similarity(lname,:nom) > 0.3";
+                        WHERE similarity(lname,:nom) > 0.3
+                        ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
             }
@@ -81,7 +85,8 @@ try {
                         FROM absence join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
-                        WHERE similarity(fname,:prenom) > 0.3 AND similarity(lname,:nom) > 0.3";
+                        WHERE similarity(fname,:prenom) > 0.3 AND similarity(lname,:nom) > 0.3
+                        ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
                 $stmt->bindParam(":prenom", $prenom);
@@ -99,6 +104,7 @@ try {
                 FROM absence  join matiere USING (idMatiere)
                 LEFT JOIN account USING (idUser) 
                 LEFT JOIN proofexamine USING (idProof)
+                ORDER BY datestart, dateend desc
             ");
             $stmt->execute();
             $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
