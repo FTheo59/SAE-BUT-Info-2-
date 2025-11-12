@@ -52,7 +52,7 @@ CREATE TABLE Absence
     idProof    int references Proof (idProof),
     dateReturn timestamp,
     idMatiere int references Matiere,
-    typeCM text not null,
+    typecours text not null,
     controle boolean not null
 );
 --rollback DROP TABLE Account,Proof,ProofExamine,ListAbs,Matiere CASCADE;
@@ -90,7 +90,7 @@ values (5, '05/06/2025', '05/07/2025', 'Je ne sais pas', 'texte', 'approuve');
 insert into proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 values (6, '05/07/2025', '05/08/2025', 'Autre', 'texte', 'TestSansExamination');
 
-insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, typeCM, controle)
+insert into absence (dateStart, dateEnd, idUSer, idProof, dateReturn, typecours, controle)
 values ('05/05/2025', '05/06/2025',-4,  5, '05/07/2025','CM',true),
 ('05/05/2025', '05/06/2025',-5,  1, '05/07/2025','CM',false),
 ('05/05/2025', '05/06/2025',-6,  4, '05/07/2025','TD',false),
@@ -143,7 +143,7 @@ Insert into matiere values
 (82647610, 'INFFAS4-COMPLEMENT WEB (T3BUTINFFA-R4.A.10)');
 
 -- Absences de test
-INSERT INTO Absence (datestart, dateend, idUser, idMatiere, typeCM, controle)
+INSERT INTO Absence (datestart, dateend, idUser, idMatiere, typecours, controle)
 VALUES
 -- 1h30 → INFFIS4-ANGLAIS, début 08:00 → 09:30
 ('2025-11-10 08:00:00','2025-11-10 09:30:00', -6, 24289450, 'CM', false),
