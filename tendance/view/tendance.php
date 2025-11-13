@@ -74,9 +74,21 @@ require_once "../../init.php"; ?>
             </div>
 
             <div id="mois_select" style="margin-top: 5px;">
-                Mois (Sept. à Juil.) :
-                <input type="month" name="mois" min="2024-09" max="2025-07"
-                       value="<?= htmlspecialchars($_POST['mois'] ?? '') ?>">
+                Mois :
+                <select name="mois" value="<?= htmlspecialchars($_POST['mois'] ?? '') ?>">
+                    <option value="nomonth">Tout</option>
+                    <option value="sep">Septembre</option>
+                    <option value="oct">Octobre</option>
+                    <option value="nov">Novembre</option>
+                    <option value="dec">Décembre</option>
+                    <option value="jan">Janvier</option>
+                    <option value="fev">Février</option>
+                    <option value="mar">Mars</option>
+                    <option value="avr">Avril</option>
+                    <option value="mai">Mai</option>
+                    <option value="juin">Juin</option>
+                    <option value="juil">Juillet</option>
+                </select>
             </div>
 
             <input type="submit" name="recherche" value="Rechercher">
@@ -85,8 +97,6 @@ require_once "../../init.php"; ?>
                 <input type="button" value="Réinitialiser le filtre" style="margin-left: 10px;">
             </a>
         </form>
-
-        <p>Voici la liste des absences :</p>
         <?php if (empty($absencesM)) { ?>
             <h2>Vous n'avez aucune absence</h2>
         <?php } else { ?>
