@@ -19,6 +19,7 @@ try {
     $stmt = null;
 
     if (isset($_POST['recherche']) || $_SERVER['REQUEST_METHOD'] === 'GET') {
+        $role = $_SESSION['role'];
         $idUser = $_SESSION['idUser'] ?? null;
         $matiere = $_POST['matieres'] ?? 'no_mat';
         $semestre = $_POST['semestres'] ?? 'no_sem';
