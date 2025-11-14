@@ -163,3 +163,14 @@ VALUES
 -- 3h → INFFAS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES, début 15:30 → 18:30 (cas exceptionnel)
 ('2025-11-11 15:30:00','2025-11-11 18:30:00', -6, 20609832, 'DS', false);
 
+
+
+CREATE TABLE HistoriqueFichier (
+    idFichier serial primary key,
+    nomFichier text not null,
+    idUser int references Account,
+    dateImport timestamp not null default now()
+);
+--DROP TABLE historiquefichier;
+
+Select idfichier, nomfichier, lname, fname, dateimport FROM historiquefichier Join account using(iduser) where iduser = :idUser

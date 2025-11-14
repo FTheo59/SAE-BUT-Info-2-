@@ -5,44 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../view/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
+    <title>Historique des fichiers</title>
 
-    <meta property="og:type" content="website">
-    <meta property="og:author" content="GAE">
-    <meta property="og:title" content="GAE">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <title>GAE</title>
     <?php
     include_once "../../Accueil/vue/navbar.php";
     echo navbar();
     ?>
-
 </head>
-
 <body>
 
-<div>
+<div class="import-section">
     <form method="post" action="../controller/recupFichier.php" enctype="multipart/form-data">
-        Veuillez insérer un fichier CSV/VT : <input type="file" name="fichier" accept=".csv"/>
-        <input type="submit" name="submition">
+        <label>Veuillez insérer un fichier CSV :</label>
+        <input type="file" name="fichier" accept=".csv" required>
+        <input type="submit" name="submition" value="Importer">
     </form>
 </div>
 
-<?php if ($erreur) {
-    echo "<div> Mauvais type de fichier ou erreur dans le fichier </div>";
-}else{
-    echo "<div> Insertion réussie </div>";
-}
-?>
+<?php if ($erreur): ?>
+    <div class="error-message">
+        <?= isset($messageErreur) ? $messageErreur : "Erreur inconnue." ?>
+    </div>
+<?php endif; ?>
 
-
+<?php if (empty($hist)): ?>
+    <h2>Vous n'avez jamais importé de fichier.</h2>
+<?php else: ?>
+    <h2>Historique de vos fichiers importés</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Nom du fichier</th>
+            <th>Date d’import</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($hist as $row): ?>
+            <tr>
+                <td><?= htmlspecialchars($row->getLnameFichier()) ?></td>
+                <td><?= htmlspecialchars($row->getFnameFichier()) ?></td>
+                <td><?= htmlspecialchars($row->getNomFichier()) ?></td>
+                <td><?= htmlspecialchars($row->getDateHistorique()) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
 
 <?php
-    include_once "../../Accueil/vue/footer.php";
-    echo footer();
+include_once "../../Accueil/vue/footer.php";
+echo footer();
 ?>
 
 </body>

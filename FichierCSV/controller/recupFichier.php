@@ -52,208 +52,215 @@ if (isset($_POST["submition"])) {
 
 
     if (!$erreur) {
-    // Pour toutes les lignes du fichier
-    for ($i = 1; $i < count($data); $i++) {
-
-        //Ligne regarder
-        $ligne = $data[$i];
-
-        //Récupération du nom est du prénom de l'utilisateur
-        $nom = trim($ligne[0]);
-        $prenom = trim($ligne[1]);
-
-        //Récupération ID utilisateur
-        $recupIdUser = $pdo->prepare("SELECT iduser FROM account WHERE Lower(fname) = Lower(:prenom) AND Lower(lname) = Lower(:nom)");
-        $recupIdUser->bindParam(":nom", $nom);
-        $recupIdUser->bindParam(":prenom", $prenom);
-        $recupIdUser->execute();
-        $user = $recupIdUser->fetch(PDO::FETCH_ASSOC);
-
-        if ($user == null) {
-            continue;
-        }
-        $idUser = $user["iduser"];
-
-        //Si l'utilisateur n'esxiste pas aucune requête est éxecuter pour cette ligne
-        if ($idUser == 0) {
-            continue;
-        }
-
-        $recupIdMatiere = $pdo->prepare("SELECT count(*) as nb, idmatiere FROM matiere WHERE idmatiere = :idMatiere group by idmatiere");
-        $recupIdMatiere->bindParam(":idMatiere", $ligne[13]);
-        $recupIdMatiere->execute();
-        $idMatiere = $recupIdMatiere->fetch(PDO::FETCH_ASSOC);
-
-        if ($idMatiere["nb"] == 0) {
-            $insertNewMatiere = $pdo->prepare("INSERT INTO matiere(idmatiere, nommatiere) VALUES (:idMatiere, :nommatiere) returning idmatiere");
-            $insertNewMatiere->bindParam(":idMatiere", $ligne[13]);
-            $insertNewMatiere->bindParam(":nommatiere", $ligne[12]);
-            $insertNewMatiere->execute();
-            $idMatiere = $pdo->lastInsertId();
-        } else {
-            $selectIdMatiere = $idMatiere["idmatiere"];
-        }
-
-        if ($ligne[23] == "Oui") {
-            $controle = true;
-        } else {
-            $controle = false;
-        }
-
-        $typeCours = $ligne[11];
+        $insertHistorique = $pdo->prepare("INSERT INTO historiquefichier(nomfichier, iduser, dateImport) 
+                                                 VALUES (:nomFichier, :idUser, now())");
+        $insertHistorique->bindParam(":nomFichier", $fileName);
+        $insertHistorique->bindParam("idUser", $_SESSION['idUser']);
+        $insertHistorique->execute();
 
 
-        //Cas ou l'absence n'est pas justifié le jour même
-        if (trim($ligne[17]) === "Non justifié") {
+        // Pour toutes les lignes du fichier
+        for ($i = 1; $i < count($data); $i++) {
 
-            // Extraction date et heure
-            $dateStr = trim($ligne[8]);
-            $heureDebut = substr(trim($ligne[9]), 0, strpos($ligne[9], 'H'));
-            $minuteDebut = substr(trim($ligne[9]), strpos($ligne[9], 'H') + 1);
-            $heureDuree = substr(trim($ligne[10]), 0, strpos($ligne[10], 'H'));
-            $minuteDuree = substr(trim($ligne[10]), strpos($ligne[10], 'H') + 1);
+            //Ligne regarder
+            $ligne = $data[$i];
 
-            // Création date de début
-            $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
-            if (!$date) {
-                echo "⚠️ Erreur date ligne $i : $dateStr $heureDebut:$minuteDebut<br>";
+            //Récupération du nom est du prénom de l'utilisateur
+            $nom = trim($ligne[0]);
+            $prenom = trim($ligne[1]);
+
+            //Récupération ID utilisateur
+            $recupIdUser = $pdo->prepare("SELECT iduser FROM account WHERE Lower(fname) = Lower(:prenom) AND Lower(lname) = Lower(:nom)");
+            $recupIdUser->bindParam(":nom", $nom);
+            $recupIdUser->bindParam(":prenom", $prenom);
+            $recupIdUser->execute();
+            $user = $recupIdUser->fetch(PDO::FETCH_ASSOC);
+
+            if ($user == null) {
+                continue;
+            }
+            $idUser = $user["iduser"];
+
+            //Si l'utilisateur n'esxiste pas aucune requête est éxecuter pour cette ligne
+            if ($idUser == 0) {
                 continue;
             }
 
-            // Calcul date de fin
-            $date->modify("+{$heureDuree} hours");
-            $date->modify("+{$minuteDuree} minutes");
-            $dateFinAbsence = $date->format('d/m/Y H:i');
+            $recupIdMatiere = $pdo->prepare("SELECT count(*) as nb, idmatiere FROM matiere WHERE idmatiere = :idMatiere group by idmatiere");
+            $recupIdMatiere->bindParam(":idMatiere", $ligne[13]);
+            $recupIdMatiere->execute();
+            $idMatiere = $recupIdMatiere->fetch(PDO::FETCH_ASSOC);
 
-            // Transformation en TIMESTAMP
-            $dateStartSQL = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut")->format('Y-m-d H:i:s');
-            $dateEndSQL = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
+            if ($idMatiere["nb"] == 0) {
+                $insertNewMatiere = $pdo->prepare("INSERT INTO matiere(idmatiere, nommatiere) VALUES (:idMatiere, :nommatiere) returning idmatiere");
+                $insertNewMatiere->bindParam(":idMatiere", $ligne[13]);
+                $insertNewMatiere->bindParam(":nommatiere", $ligne[12]);
+                $insertNewMatiere->execute();
+                $idMatiere = $pdo->lastInsertId();
+            } else {
+                $selectIdMatiere = $idMatiere["idmatiere"];
+            }
 
+            if ($ligne[23] == "Oui") {
+                $controle = true;
+            } else {
+                $controle = false;
+            }
 
-            //Permet de regarder si l'absence existe dèja
-            $sql = $pdo->prepare("
-                SELECT COUNT(*) 
-                FROM absence
-                WHERE datestart = :dateS AND dateend = :dateE and iduser = :idUser and idproof is null
-            ");
-            $sql->bindParam(":dateS", $dateStartSQL);
-            $sql->bindParam(":dateE", $dateEndSQL);
-            $sql->bindParam(":idUser", $idUser);
-            $sql->execute();
-            $nb = $sql->fetchColumn();
-
-            //Si elle n'existe pas le code si dessous s'éxecute
-            if ($nb == 0) {
+            $typeCours = $ligne[11];
 
 
-                // Calcul date de fin
+            //Cas ou l'absence n'est pas justifié le jour même
+            if (trim($ligne[17]) === "Non justifié") {
+
+                // Extraction date et heure
+                $dateStr = trim($ligne[8]);
+                $heureDebut = substr(trim($ligne[9]), 0, strpos($ligne[9], 'H'));
+                $minuteDebut = substr(trim($ligne[9]), strpos($ligne[9], 'H') + 1);
+                $heureDuree = substr(trim($ligne[10]), 0, strpos($ligne[10], 'H'));
+                $minuteDuree = substr(trim($ligne[10]), strpos($ligne[10], 'H') + 1);
+
+                // Création date de début
                 $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
                 if (!$date) {
-                    echo "Erreur de format date sur la ligne $i<br>";
+                    echo "⚠️ Erreur date ligne $i : $dateStr $heureDebut:$minuteDebut<br>";
                     continue;
                 }
+
+                // Calcul date de fin
                 $date->modify("+{$heureDuree} hours");
                 $date->modify("+{$minuteDuree} minutes");
                 $dateFinAbsence = $date->format('d/m/Y H:i');
 
+                // Transformation en TIMESTAMP
+                $dateStartSQL = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut")->format('Y-m-d H:i:s');
+                $dateEndSQL = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
 
-                //Insertion de l'absence dans la base de donnée
+
+                //Permet de regarder si l'absence existe dèja
                 $sql = $pdo->prepare("
-                    INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
-                    VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
+                    SELECT COUNT(*) 
+                    FROM absence
+                    WHERE datestart = :dateS AND dateend = :dateE and iduser = :idUser and idproof is null
                 ");
-
-
-                $sql->bindParam(":dateStart", $dateStartSQL);
-                $sql->bindParam(":dateEnd", $dateEndSQL);
-                $sql->bindParam(":idUser", $idUser, PDO::PARAM_INT);
-                $sql->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
-                $sql->bindParam("typecours", $typeCours);
-                $sql->bindParam(":controle", $controle, PDO::PARAM_BOOL);
+                $sql->bindParam(":dateS", $dateStartSQL);
+                $sql->bindParam(":dateE", $dateEndSQL);
+                $sql->bindParam(":idUser", $idUser);
                 $sql->execute();
+                $nb = $sql->fetchColumn();
 
-            }
-
-            //Cas ou l'absence est justifié le jour même
-        } elseif (trim($ligne[17]) === "Absence justifiée") {
-
-            // Extraction date, heure début et durée
-            $dateStr = trim($ligne[8]);
-            $heureDebut = substr(trim($ligne[9]), 0, strpos($ligne[9], 'H'));
-            $minuteDebut = substr(trim($ligne[9]), strpos($ligne[9], 'H') + 1);
-            $heureDuree = substr(trim($ligne[10]), 0, strpos($ligne[10], 'H'));
-            $minuteDuree = substr(trim($ligne[10]), strpos($ligne[10], 'H') + 1);
-
-            //Date en Timestamp
-            $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
-            $date->modify("+{$heureDuree} hours");
-            $date->modify("+{$minuteDuree} minutes");
-            $dateFinAbsence = $date->format('d/m/Y H:i');
-
-            //Date en Timestamp
-            $dateStartSQL = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut")->format('Y-m-d H:i:s');
-            $dateEndSQL = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
-
-            //Récupération du motif et du commentaire
-            $motif = trim($ligne[18]);
-            $comment = trim($ligne[19]);
+                //Si elle n'existe pas le code si dessous s'éxecute
+                if ($nb == 0) {
 
 
-            //Regarde si le justificatif existe dèja
-            $sql = $pdo->prepare("
-                SELECT COUNT(*) 
-                FROM absence join proof using(idproof) join proofexamine using(idproof)
-                WHERE proof.datestart = :dateS 
-                  AND proof.dateend = :dateE 
-                  AND motif = :motif 
-                  AND iduser = :idUser
-            ");
-            $sql->bindParam(":dateS", $dateStartSQL);
-            $sql->bindParam(":dateE", $dateEndSQL);
-            $sql->bindParam(":motif", $motif);
-            $sql->bindParam(":idUser", $idUser);
-            $sql->execute();
-            $nb = $sql->fetchColumn();
-
-            //Si le justificatif n'existe pas
-            if ($nb == 0) {
-
-                //Insertion du justificatif
-                $sql2 = $pdo->prepare("INSERT into proof(idproof, datestart, dateend, motif, fileproof, comment, creationdate)
-                                    values (DEFAULT, :dateS, :dateE, :motif, null, :comment, now())
-                                    returning idproof");
-                $sql2->bindParam(":dateS", $dateStartSQL);
-                $sql2->bindParam(":dateE", $dateEndSQL);
-                $sql2->bindParam(":motif", $motif);
-                $sql2->bindParam(":comment", $comment);
-                $sql2->execute();
-
-                //Recupération de l'idProof
-                $idu = $sql2->fetchColumn();
+                    // Calcul date de fin
+                    $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
+                    if (!$date) {
+                        echo "Erreur de format date sur la ligne $i<br>";
+                        continue;
+                    }
+                    $date->modify("+{$heureDuree} hours");
+                    $date->modify("+{$minuteDuree} minutes");
+                    $dateFinAbsence = $date->format('d/m/Y H:i');
 
 
-                //Insertion de ProofExamine
-                $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment)
-                                        VALUES (DEFAULT, :idProof, true, true, now(), null)");
-                $sql3->bindParam(":idProof", $idu);
-                $sql3->execute();
+                    //Insertion de l'absence dans la base de donnée
+                    $sql = $pdo->prepare("
+                        INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
+                        VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
+                    ");
 
 
-                //Insertion de l'absence avec le justificatif
-                $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
-                                             VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)");
-                $sql4->bindParam(":dateS", $dateStartSQL);
-                $sql4->bindParam(":dateE", $dateEndSQL);
-                $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
-                $sql4->bindParam(":idProof", $idu);
-                $sql4->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
-                $sql4->bindParam(":typecours", $typeCours, PDO::PARAM_STR);
-                $sql4->bindParam(":controle", $controle, PDO::PARAM_BOOL);
-                $sql4->execute();
+                    $sql->bindParam(":dateStart", $dateStartSQL);
+                    $sql->bindParam(":dateEnd", $dateEndSQL);
+                    $sql->bindParam(":idUser", $idUser, PDO::PARAM_INT);
+                    $sql->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
+                    $sql->bindParam("typecours", $typeCours);
+                    $sql->bindParam(":controle", $controle, PDO::PARAM_BOOL);
+                    $sql->execute();
+
+                }
+
+                //Cas ou l'absence est justifié le jour même
+            } elseif (trim($ligne[17]) === "Absence justifiée") {
+
+                // Extraction date, heure début et durée
+                $dateStr = trim($ligne[8]);
+                $heureDebut = substr(trim($ligne[9]), 0, strpos($ligne[9], 'H'));
+                $minuteDebut = substr(trim($ligne[9]), strpos($ligne[9], 'H') + 1);
+                $heureDuree = substr(trim($ligne[10]), 0, strpos($ligne[10], 'H'));
+                $minuteDuree = substr(trim($ligne[10]), strpos($ligne[10], 'H') + 1);
+
+                //Date en Timestamp
+                $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
+                $date->modify("+{$heureDuree} hours");
+                $date->modify("+{$minuteDuree} minutes");
+                $dateFinAbsence = $date->format('d/m/Y H:i');
+
+                //Date en Timestamp
+                $dateStartSQL = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut")->format('Y-m-d H:i:s');
+                $dateEndSQL = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
+
+                //Récupération du motif et du commentaire
+                $motif = trim($ligne[18]);
+                $comment = trim($ligne[19]);
+
+
+                //Regarde si le justificatif existe dèja
+                $sql = $pdo->prepare("
+                    SELECT COUNT(*) 
+                    FROM absence join proof using(idproof) join proofexamine using(idproof)
+                    WHERE proof.datestart = :dateS 
+                      AND proof.dateend = :dateE 
+                      AND motif = :motif 
+                      AND iduser = :idUser
+                ");
+                $sql->bindParam(":dateS", $dateStartSQL);
+                $sql->bindParam(":dateE", $dateEndSQL);
+                $sql->bindParam(":motif", $motif);
+                $sql->bindParam(":idUser", $idUser);
+                $sql->execute();
+                $nb = $sql->fetchColumn();
+
+                //Si le justificatif n'existe pas
+                if ($nb == 0) {
+
+                    //Insertion du justificatif
+                    $sql2 = $pdo->prepare("INSERT into proof(idproof, datestart, dateend, motif, fileproof, comment, creationdate)
+                                        values (DEFAULT, :dateS, :dateE, :motif, null, :comment, now())
+                                        returning idproof");
+                    $sql2->bindParam(":dateS", $dateStartSQL);
+                    $sql2->bindParam(":dateE", $dateEndSQL);
+                    $sql2->bindParam(":motif", $motif);
+                    $sql2->bindParam(":comment", $comment);
+                    $sql2->execute();
+
+                    //Recupération de l'idProof
+                    $idu = $sql2->fetchColumn();
+
+
+                    //Insertion de ProofExamine
+                    $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment)
+                                            VALUES (DEFAULT, :idProof, true, true, now(), null)");
+                    $sql3->bindParam(":idProof", $idu);
+                    $sql3->execute();
+
+
+                    //Insertion de l'absence avec le justificatif
+                    $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
+                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)");
+                    $sql4->bindParam(":dateS", $dateStartSQL);
+                    $sql4->bindParam(":dateE", $dateEndSQL);
+                    $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
+                    $sql4->bindParam(":idProof", $idu);
+                    $sql4->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
+                    $sql4->bindParam(":typecours", $typeCours, PDO::PARAM_STR);
+                    $sql4->bindParam(":controle", $controle, PDO::PARAM_BOOL);
+                    $sql4->execute();
+                }
             }
         }
     }
-    }
 
 }
-require_once "../view/affichageFichier.php";
+require_once "../controller/HistoriqueFichier.php";

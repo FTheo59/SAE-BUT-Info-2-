@@ -114,7 +114,7 @@ function navbar()
                 </a>
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique</a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn">Absences</a>
-                <a href="../../FichierCSV/controller/recupFichier.php" class="button dropbtn">Fichier</a>
+                <a href="../../FichierCSV/controller/HistoriqueFichier.php" class="button dropbtn">Fichier</a>
                 </div>
                 <div class="inContainerR">
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
