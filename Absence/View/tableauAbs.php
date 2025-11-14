@@ -13,11 +13,43 @@ require_once "../../init.php"; ?>
     echo navbar();
     ?>
 </head>
+
+
+<style>
+    .scrollable-table {
+        max-height: 295px; /* hauteur fixe */
+        overflow-y: auto;   /* scroll vertical */
+        overflow-x: auto;   /* scroll horizontal */
+        border: 1px solid #ccc;
+    }
+
+    .scrollable-table table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px; /* pour forcer le scroll horizontal si nécessaire */
+    }
+
+    .scrollable-table th, .scrollable-table td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        white-space: nowrap; /* empêche le texte de se couper */
+    }
+
+    .scrollable-table th {
+        background: #f2f2f2;
+        position: sticky;
+        top: 0; /* entête fixe */
+        z-index: 1;
+    }
+</style>
+
+
+
 <body>
 <main>
 
 <?php
-if ($_SESSION["role"] != 3) {
+    if ($_SESSION["role"] != 3) {
 ?>
 <div class="displayAbsences">
     <form method="Post">
@@ -45,39 +77,42 @@ if ($_SESSION["role"] != 3) {
         ?>
 
 
-        <table border="1" cellpadding="8" cellspacing="0">
+    <div class="scrollable-table">
+        <table>
             <thead>
             <tr>
                 <th>Nom</th>
                 <th>Prénom</th>
                 <th>Date début</th>
                 <th>Date fin</th>
-                <th>Date retour</th>
+                <?php if ($_SESSION["role"] != 3): ?>
+                    <th>Date retour</th>
+                <?php endif; ?>
                 <th>Matiere</th>
                 <th>Cours</th>
                 <th>Controle</th>
             </tr>
             </thead>
             <tbody>
-            <?php foreach ($absences as $abs) { ?>
+            <?php foreach ($absences as $abs): ?>
                 <tr>
-                    <td><?php echo $abs->getLname(); ?></td>
-                    <td><?php echo $abs->getFname(); ?></td>
-                    <td><?php echo $abs->getDateStart(); ?></td>
-                    <td><?php echo $abs->getDateEnd(); ?></td>
-                    <td><?php echo $abs->getDateReturn(); ?></td>
-                    <td><?php echo $abs->getMatiere(); ?></td>
-                    <td><?php echo $abs->getCours(); ?></td>
-                    <td><?php if ($abs->getControle()){ echo 'Oui'; } else{echo 'Non'; } ?></td>
-
-
+                    <td><?= $abs->getLname(); ?></td>
+                    <td><?= $abs->getFname(); ?></td>
+                    <td><?= $abs->getDateStart(); ?></td>
+                    <td><?= $abs->getDateEnd(); ?></td>
+                    <?php if ($_SESSION["role"] != 3): ?>
+                        <td><?= $abs->getDateReturn(); ?></td>
+                    <?php endif; ?>
+                    <td><?= $abs->getMatiere(); ?></td>
+                    <td><?= $abs->getCours(); ?></td>
+                    <td><?= $abs->getControle() ? 'Oui' : 'Non'; ?></td>
                 </tr>
-            <?php } ?>
+            <?php endforeach; }?>
             </tbody>
         </table>
-    <?php } ?>
-
+    </div>
 </div>
+
 </main>
 <?php
 include_once "../../Accueil/vue/footer.php";

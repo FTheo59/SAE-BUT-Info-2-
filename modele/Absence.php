@@ -30,9 +30,11 @@ class Absence
         $this->matiere = $Matiere;
         $this->cours = $cours;
         $this->controle = $controle;
-
-
     }
+
+
+
+
 
 
     public function setCommentaire($commentaire)
