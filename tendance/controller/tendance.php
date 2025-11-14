@@ -30,6 +30,7 @@ try {
         $mois = $moisMap[$_POST['mois']] ?? null;
         $bind_params = [];
         $sql = "";
+        $annee = $_POST['annee'] ?? '';
 
         // Étudiant
         if ($role == 3 && $idUser) {
@@ -84,6 +85,11 @@ try {
             if ($nom) {
                 $sql .= " AND similarity(lname, :nom) > 0.3";
                 $bind_params[':nom'] = $nom;
+            }
+
+            if ($annee) {
+                $sql .= " AND EXTRACT(YEAR FROM datestart) = :annee";
+                $bind_params[':annee'] = $annee;
             }
         }
         if (!empty($sql)) {

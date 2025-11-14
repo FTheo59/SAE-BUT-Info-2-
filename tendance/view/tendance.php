@@ -75,7 +75,7 @@ require_once "../../init.php"; ?>
 
             <div id="mois_select" style="margin-top: 5px;">
                 Mois :
-                <select name="mois" value="<?= htmlspecialchars($_POST['mois'] ?? '') ?>">
+                <select name="mois" <?= (isset($_POST['semestres']) && $_POST['semestres'] == 'semestre2') ? 'selected' : '' ?>>
                     <option value="nomonth">Tout</option>
                     <option value="sep">Septembre</option>
                     <option value="oct">Octobre</option>
@@ -89,10 +89,10 @@ require_once "../../init.php"; ?>
                     <option value="juin">Juin</option>
                     <option value="juil">Juillet</option>
                 </select>
-            </div>
-
+            </div><br>
+            Année :
+            <input name="annee" type="number" min=2020 max="2025"/><br>
             <input type="submit" name="recherche" value="Rechercher">
-
             <a href="../controller/tendance.php" style="text-decoration: none;">
                 <input type="button" value="Réinitialiser le filtre" style="margin-left: 10px;">
             </a>

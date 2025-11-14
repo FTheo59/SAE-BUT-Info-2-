@@ -110,19 +110,26 @@ VALUES (1, '2025-05-01', '2025-05-03', 'Maladie', 'certif_medical.pdf', 'Approuv
        (2, '2025-06-10', '2025-06-12', 'Rendez-vous administratif', 'rdv.pdf', 'À vérifier'),
        (3, '2025-07-05', '2025-07-06', 'Transport', 'billet_train.pdf', 'Refusé'),
        (4, '2025-09-15', '2025-09-16', 'Autre', 'aucun.pdf', 'En attente'),
-       (5, '2025-10-02', '2025-10-04', 'Maladie', 'certif2.pdf', 'Approuvé');
+       (5, '2025-10-02', '2025-10-04', 'Maladie', 'certif2.pdf', 'Approuvé'),
+       (6, '2024-07-05', '2024-09-05', 'Autre', '', 'Approuvé'),
+       (7, '2024-01-05', '2024-09-05', 'Autre', '', 'Approuvé');
 
 INSERT INTO ProofExamine (idProof, approved, blocked, date, comment)
 VALUES (1, true, false, '2025-05-04 09:00', 'Justificatif accepté'),
        (2, false, true, '2025-06-13 14:00', 'Document non valide'),
        (3, false, false, '2025-07-07 10:00', 'Absence non justifiée'),
        (4, null, false, '2025-09-17 11:00', 'En cours d’analyse'),
-       (5, true, true, '2025-10-05 08:30', 'Accepté mais blocage administratif');
+       (5, true, true, '2025-10-05 08:30', 'Accepté mais blocage administratif'),
+       (6, true, false, '2024-09-05', 'Non valide'),
+       (7, true, false, '2024-09-05', 'Non valide');
+
 
 -- Mirouan
 INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
 VALUES ('2025-05-01', '2025-05-03', -4, 1, '2025-05-04', 1, 'TD', false),
-       ('2025-09-15', '2025-09-16', -4, 4, '2025-09-17', 2, 'TP', false);
+       ('2025-09-15', '2025-09-16', -4, 4, '2025-09-17', 2, 'TP', false),
+       ('2024-07-05', '2024-09-05', -4, 6, '2024-09-05', 1, 'TP', true),
+       ('2024-05-05', '2024-09-05', -4, 7, '2024-09-05', 1, 'TD', true);
 
 -- Theo
 INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)

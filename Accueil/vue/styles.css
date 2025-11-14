@@ -217,7 +217,6 @@ tbody {
     background-color: #ffffff;
     border-radius: 5px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    display: flex;
     flex-wrap: wrap;
     gap: 3px;
 
@@ -293,10 +292,6 @@ tbody {
         margin-right: 15px;
         color: #495057;
         font-size: 14px;
-    }
-
-    br {
-        display: none;
     }
 }
 
