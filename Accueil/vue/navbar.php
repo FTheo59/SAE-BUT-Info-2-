@@ -11,6 +11,7 @@ function navbar()
 
 
 
+
     if (!isset($_SESSION['idUser'])) {
         return $head . '
         <div class="container">

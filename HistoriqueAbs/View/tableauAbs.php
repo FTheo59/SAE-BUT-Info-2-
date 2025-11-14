@@ -14,6 +14,7 @@
 <body>
 <main>
 
+
 <div class="displayAbsences">
     <form method="Post">
         Nom :
