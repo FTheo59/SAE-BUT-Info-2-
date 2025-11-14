@@ -16,9 +16,13 @@
 
 <div class="displayAbsences">
     <form method="Post">
-        nom : <input type="text" name="nom">
-        prenom : <input type="text" name="prenom">
-        prenom : <input type="submit" name="recherche">
+        Nom :
+        <input type="text" name="nom"
+               value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
+        <br>Prénom :
+        <input type="text" name="prenom"
+               value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
+        <input type="submit" name="recherche" value="Rechercher">
     </form>
     <p>Voici l'historique des décisions d'absences :</p>
 
@@ -30,7 +34,7 @@
         <!-- Sinon, affichage du tableau des absences -->
         <table border="1" cellpadding="8" cellspacing="0">
             <thead>
-            <tr>
+            <tr class="premiere">
                 <th>Nom</th>
                 <th>Prénom</th>
                 <th>Date début</th>

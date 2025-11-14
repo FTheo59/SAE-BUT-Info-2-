@@ -25,9 +25,6 @@ try {
     $conn = $pdo->connexion();
 
     $id = $_POST['id'];
-    if (empty($id)){
-        echo "id manquant";
-    }
 
     $stmt = $conn->prepare("
         SELECT account.lname, account.fname, absence.datestart, absence.dateend, absence.datereturn
@@ -51,7 +48,7 @@ try {
 }
 $comment = ' ';
 ?>
-
+<main>
     <h2>Justification d’absence</h2>
     <p><strong>Nom :</strong> <?= $nom ?></p>
     <p><strong>Prénom :</strong> <?= $prenom ?></p>
@@ -82,7 +79,7 @@ $comment = ' ';
             });
         });
 </script>
-
+</main>
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();
