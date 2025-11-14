@@ -18,8 +18,7 @@ try {
     $absencesM = [];
     $stmt = null;
 
-    if (isset($_POST['recherche'])) {
-        $role = $_SESSION['role'];
+    if (isset($_POST['recherche']) || $_SERVER['REQUEST_METHOD'] === 'GET') {
         $idUser = $_SESSION['idUser'] ?? null;
         $matiere = $_POST['matieres'] ?? 'no_mat';
         $semestre = $_POST['semestres'] ?? 'no_sem';
