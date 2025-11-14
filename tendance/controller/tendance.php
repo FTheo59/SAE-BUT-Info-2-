@@ -52,6 +52,11 @@ try {
                 $bind_params[':mois'] = $mois;
             }
 
+            if ($annee) {
+                $sql .= " AND EXTRACT(YEAR FROM datestart) = :annee";
+                $bind_params[':annee'] = $annee;
+            }
+
             // Administration
         } elseif ($role == 1) {
             $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn,

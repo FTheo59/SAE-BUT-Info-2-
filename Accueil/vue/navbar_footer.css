@@ -86,8 +86,8 @@ button, a {
 }
 
 .button:hover {
-    color: #ddb256;
-    border-bottom-color: #ddb256;
+    color: #0056b3;
+    border-bottom-color: #0056b3;
 }
 
 .logo {
@@ -152,7 +152,7 @@ footer {
     background-color: #0081a1;
     z-index: 999;
     border: #006981 0.5px solid;
-    right: 0px;
+    right: 0;
     top: 20px;
     border-radius: 10px;
     transition: .3s;
