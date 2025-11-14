@@ -31,7 +31,6 @@ if ($_SESSION["role"] != 3) {
         <input type="submit" name="recherche" value="Rechercher">
     </form>
     <?php }?>
-    <p>Voici la liste des absences à justifier :</p>
 
 
     <?php if (empty($absences)) {?>

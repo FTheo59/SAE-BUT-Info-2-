@@ -160,7 +160,6 @@ button {
     cursor: pointer;
     font-weight: 600;
     font-size: 14px;
-    margin-top: 20px;
     transition: background-color 0.3s ease, transform 0.1s;
 }
 
