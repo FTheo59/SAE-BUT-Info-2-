@@ -184,8 +184,8 @@ if (isset($_POST["submition"])) {
 
                     $idAbs = $sql->fetchColumn();
 
-                    $sql2 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment, idabs) 
-                                                 VALUES (DEFAULT, null, false, false, now(), null, :idabs) ");
+                    $sql2 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, idabs) 
+                                                 VALUES (DEFAULT, null, false, false, now(), :idabs) ");
                     $sql2->bindParam(":idabs", $idAbs, PDO::PARAM_INT);
                     $sql2->execute();
                 }
@@ -265,8 +265,8 @@ if (isset($_POST["submition"])) {
 
 
                     //Insertion de ProofExamine
-                    $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment, idabs)
-                                            VALUES (DEFAULT, :idProof, true, true, now(), 'Approuver le jour même ! ', :idabs)");
+                    $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, idabs)
+                                            VALUES (DEFAULT, :idProof, true, true, now(), :idabs)");
                     $sql3->bindParam(":idProof", $idu);
                     $sql3->bindParam(":idabs", $idAbs, PDO::PARAM_INT);
                     $sql3->execute();

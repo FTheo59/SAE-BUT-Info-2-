@@ -8,6 +8,8 @@ class ProofAValide
     public $dateend;
     public $datereturn;
     public $idproof;
+    public $approved;
+    public $blocked;
 
 
 
@@ -20,6 +22,40 @@ class ProofAValide
         $this->datereturn = $datereturn;
         $this->idproof = $idProof;
     }
+
+    /**
+     * @return mixed
+     */
+    public function getApproved()
+    {
+        return $this->approved;
+    }
+
+    /**
+     * @param mixed $approved
+     */
+    public function setApproved($approved)
+    {
+        $this->approved = $approved;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getBlocked()
+    {
+        return $this->blocked;
+    }
+
+    /**
+     * @param mixed $blocked
+     */
+    public function setBlocked($blocked)
+    {
+        $this->blocked = $blocked;
+    }
+
+
 
     /**
      * @return mixed

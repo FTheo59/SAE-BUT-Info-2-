@@ -15,33 +15,6 @@ require_once "../../init.php"; ?>
 </head>
 
 
-<style>
-    .scrollable-table {
-        max-height: 295px; /* hauteur fixe */
-        overflow-y: auto;   /* scroll vertical */
-        overflow-x: auto;   /* scroll horizontal */
-        border: 1px solid #ccc;
-    }
-
-    .scrollable-table table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 900px; /* pour forcer le scroll horizontal si nécessaire */
-    }
-
-    .scrollable-table th, .scrollable-table td {
-        border: 1px solid #ccc;
-        padding: 8px;
-        white-space: nowrap; /* empêche le texte de se couper */
-    }
-
-    .scrollable-table th {
-        background: #f2f2f2;
-        position: sticky;
-        top: 0; /* entête fixe */
-        z-index: 1;
-    }
-</style>
 
 
 

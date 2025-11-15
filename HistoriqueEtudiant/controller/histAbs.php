@@ -1,6 +1,6 @@
 <?php
 require_once "../../init.php";
-include_once "../../modele/Absence.php";
+include_once "../../modele/ProofAValide.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
@@ -10,39 +10,37 @@ try {
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
-    $nom = $_SESSION["lname"];
-    $prenom = $_SESSION["fname"];
 
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
 
     // Préparation d’une requête SQL filtrée selon le nom et le prénom
-    $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof, matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
-                                            FROM matiere join absence using (idMatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
-                                            WHERE LOWER(fname) = LOWER(:prenom) and LOWER(lname) = LOWER(:nom) AND blocked != FALSE");
-    $stmt->bindParam(":nom", $_SESSION["lname"]);
-    $stmt->bindParam(":prenom", $_SESSION["fname"]);
+    $stmt = $pdo->prepare("SELECT proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+                    FROM Proof
+                    Join ProofExamine USING (idProof)
+                    JOIN Absence USING (idProof)
+                    JOIN Account USING (idUser)
+                    where ProofExamine.blocked is true and iduser = :idUser 
+                    group by Account.fname,Account.lname, proof.dateStart  ,proof.dateEnd, datereturn ,Proof.idProof;");
+    $stmt->bindParam(":idUser", $_SESSION["idUser"]);
     $stmt->execute();
     $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $absences = [];
     // Création d’un tableau d’objets Absence à partir des résultats de la requête
     foreach ($abss as $row) {
 
-        if ($row['idproof'] != null) {
+        if ($row['id'] != null) {
             // Instanciation d’un objet Absence avec les données de la BDD
-            $absenceA = new Absence(
-                $row['lname'],
-                $row['fname'],
-                $row['datestart'],
-                $row['dateend'],
+            $absenceA = new ProofAValide(
+                null,
+                null,
+                $row['dates'],
+                $row['datee'],
                 $row['datereturn'],
-                $row['idproof'],
-                $row['nommatiere'],
-                $row['typecours'],
-                $row['controle']
+                $row['id']
             );
             $absences[] = $absenceA;
-            $absenceA->setApproved($row['approved']);
-            $absenceA->setBlocked($row['blocked']);
+            $absenceA->setBlocked(true);
+            $absenceA->setApproved(true);
         }
     }
     // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)

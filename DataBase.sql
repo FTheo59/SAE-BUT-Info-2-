@@ -51,7 +51,6 @@ CREATE TABLE ProofExamine
     approved       boolean,
     blocked        boolean default false,
     date           timestamp,
-    comment        text,
     idAbs          int references Absence (idAbs)
 );
 
@@ -115,14 +114,14 @@ VALUES (1, '2025-05-01', '2025-05-03', 'Maladie', 'certif_medical.pdf', 'Approuv
        (6, '2024-07-05', '2024-09-05', 'Autre', '', 'Approuvé'),
        (7, '2024-01-05', '2024-09-05', 'Autre', '', 'Approuvé');
 
-INSERT INTO ProofExamine (idProof, approved, blocked, date, comment)
-VALUES (1, true, false, '2025-05-04 09:00', 'Justificatif accepté'),
-       (2, false, true, '2025-06-13 14:00', 'Document non valide'),
-       (3, false, false, '2025-07-07 10:00', 'Absence non justifiée'),
-       (4, null, false, '2025-09-17 11:00', 'En cours d’analyse'),
-       (5, true, true, '2025-10-05 08:30', 'Accepté mais blocage administratif'),
-       (6, true, false, '2024-09-05', 'Non valide'),
-       (7, true, false, '2024-09-05', 'Non valide');
+INSERT INTO ProofExamine (idProof, approved, blocked, date)
+VALUES (1, true, false, '2025-05-04 09:00'),
+       (2, false, true, '2025-06-13 14:00'),
+       (3, false, false, '2025-07-07 10:00'),
+       (4, null, false, '2025-09-17 11:00'),
+       (5, true, true, '2025-10-05 08:30'),
+       (6, true, false, '2024-09-05'),
+       (7, true, false, '2024-09-05');
 
 
 -- Vérifie qu’on a bien tout

@@ -18,17 +18,19 @@ try {
         $UnselectAbsence = array_diff($AllAbsence, $SelectAbsence);
 
 
-        print_r($comment);
+        $sql = $pdo->prepare('UPDATE proof set comment = :comment WHERE idProof = :id');
+        $sql->bindValue(":comment", $comment, PDO::PARAM_STR);
+        $sql->bindValue(":id", $id, PDO::PARAM_INT);
+        $sql->execute();
 
 
         // SQL query: mark the proof as approved and blocked
         foreach ($SelectAbsence as $abs) {
             $stmt = $pdo->prepare("
-                    UPDATE proofexamine SET approved = true, blocked = true, date = now(), comment = :comment WHERE idAbs = :id
+                    UPDATE proofexamine SET approved = true, blocked = true, date = now() WHERE idAbs = :id
                 ");
             // Bind the proof ID parameter to the query
             $stmt->bindParam(":id", $abs);
-            $stmt->bindParam(":comment", $comment);
             $stmt->execute();
 
         }
@@ -36,11 +38,10 @@ try {
 
         foreach ($UnselectAbsence as $abs) {
             $stmt = $pdo->prepare("
-                UPDATE proofexamine SET approved = false, blocked = true, date = now(), comment = :comment WHERE idabs = :id
+                UPDATE proofexamine SET approved = false, blocked = true, date = now() WHERE idabs = :id
             ");
             // Bind the proof ID parameter to the query
             $stmt->bindParam(":id", $abs);
-            $stmt->bindParam(":comment", $comment);
             $stmt->execute();
         }
 

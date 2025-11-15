@@ -18,27 +18,27 @@ try {
     if (isset($_POST["recherche"])) {
         // Case 1: No first name and no last name provided → select all non-blocked absences
         if ($nom == '' && $prenom == '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof, matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof, matiere.nommatiere, absence.typecours, absence.controle
                     FROM matiere join absence using(idmatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof) 
                     where proofexamine.blocked is true";
             $stmt = $pdo->prepare($sql);
         } // Case 2: Only first name provided → filter by first name (case insensitive)
         elseif ($nom == '' && $prenom != '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle
                     FROM  matiere join absence using(idmatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
                     WHERE similarity(fname, :prenom) > 0.3 and proofexamine.blocked is true";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":prenom", $prenom);
         } // Case 3: Only last name provided → filter by last name (case insensitive)
         elseif ($nom != '' && $prenom == '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle
                     FROM  matiere join absence using(idmatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
                     WHERE similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":nom", $nom);
         }  // Case 4: Both first name and last name provided → filter by both (case insensitive)
         else {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle
                     FROM  matiere join absence using(idmatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
                     WHERE similarity(fname, :prenom) > 0.3 and similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
             $stmt = $pdo->prepare($sql);
@@ -52,7 +52,7 @@ try {
 
     } else {
         // Default case: if no search is made, retrieve all unblocked absences that have a proof examined
-        $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
+        $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.blocked, proofexamine.idproof,matiere.nommatiere, absence.typecours, absence.controle
                                      FROM  matiere join absence using(idmatiere) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
                                      where proofexamine.blocked is true");
         $stmt->execute();
@@ -78,7 +78,6 @@ try {
                 $row['typecours'],
                 $row['controle']
             );
-            $absenceA->setCommentaire($row['comment']);
             $absences[] = $absenceA;
         }
 
