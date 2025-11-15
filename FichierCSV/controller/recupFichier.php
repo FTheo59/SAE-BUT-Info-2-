@@ -101,6 +101,8 @@ if (isset($_POST["submition"])) {
                 $selectIdMatiere = $idMatiere["idmatiere"];
             }
 
+
+
             if ($ligne[23] == "Oui") {
                 $controle = true;
             } else {
@@ -182,8 +184,9 @@ if (isset($_POST["submition"])) {
 
                     $idAbs = $sql->fetchColumn();
 
-                    $sql2 = $pdo->prepare("INSERT INTO proofexamine(idproof, approved, blocked, date, comment, idabs) VALUES (null, false, false, now(), null, :idabs) ");
-                    $sql2->bindParam(":idabse", $idAbs, PDO::PARAM_INT);
+                    $sql2 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment, idabs) 
+                                                 VALUES (DEFAULT, null, false, false, now(), null, :idabs) ");
+                    $sql2->bindParam(":idabs", $idAbs, PDO::PARAM_INT);
                     $sql2->execute();
                 }
 
@@ -245,16 +248,11 @@ if (isset($_POST["submition"])) {
                     $idu = $sql2->fetchColumn();
 
 
-                    //Insertion de ProofExamine
-                    $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment)
-                                            VALUES (DEFAULT, :idProof, true, true, now(), null)");
-                    $sql3->bindParam(":idProof", $idu);
-                    $sql3->execute();
-
 
                     //Insertion de l'absence avec le justificatif
                     $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
-                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)");
+                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)
+                                                 RETURNING idabs");
                     $sql4->bindParam(":dateS", $dateStartSQL);
                     $sql4->bindParam(":dateE", $dateEndSQL);
                     $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
@@ -263,6 +261,18 @@ if (isset($_POST["submition"])) {
                     $sql4->bindParam(":typecours", $typeCours, PDO::PARAM_STR);
                     $sql4->bindParam(":controle", $controle, PDO::PARAM_BOOL);
                     $sql4->execute();
+                    $idAbs = $sql4->fetchColumn();
+
+
+                    //Insertion de ProofExamine
+                    $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, comment, idabs)
+                                            VALUES (DEFAULT, :idProof, true, true, now(), 'Approuver le jour même ! ', :idabs)");
+                    $sql3->bindParam(":idProof", $idu);
+                    $sql3->bindParam(":idabs", $idAbs, PDO::PARAM_INT);
+                    $sql3->execute();
+
+
+
                 }
             }
         }
