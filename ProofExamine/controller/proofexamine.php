@@ -1,6 +1,6 @@
 <?php
 require_once "../../init.php";
-include_once "../../modele/Absence.php";
+include_once "../../modele/ProofAValide.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
@@ -18,41 +18,48 @@ try {
     if (isset($_POST["recherche"])) {
         // Case 1: No first name and no last name provided → select all non-blocked absences
         if ($nom == '' && $prenom == '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof, matiere.nommatiere, absence.typecours, absence.controle
-                    FROM matiere
-                    JOIN absence USING (idMatiere)
-                    LEFT JOIN account USING (idUser) 
-                    LEFT JOIN proofexamine USING (idProof)
-                    where blocked is false";
+            $sql = "SELECT Account.fname,Account.lname,proof.datestart as DateS,proof.dateend as dateE,datereturn ,Proof.idProof as id
+                    FROM Proof
+                    Join ProofExamine USING (idProof)
+                    JOIN Absence USING (idProof)
+                    JOIN Account USING (idUser)
+                    where ProofExamine.blocked is false
+                    GROUP BY Proof.idProof, Account.fname, Account.lname,datereturn;";
             $stmt = $pdo->prepare($sql);
         } // Case 2: Only first name provided → filter by first name (case insensitive)
         elseif ($nom == '' && $prenom != '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof, matiere.nommatiere, absence.typecours, absence.controle
-                    FROM matiere
-                    JOIN absence USING (idMatiere) 
-                    LEFT JOIN account USING (idUser) 
-                    LEFT JOIN proofexamine USING (idProof)
-                    WHERE similarity(fname, :prenom) > 0.3 and blocked is false";
+            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+                    FROM Proof
+                    Join ProofExamine USING (idProof)
+                    JOIN Absence USING (idProof)
+                    JOIN Account USING (idUser)
+                    WHERE similarity(fname, :prenom) > 0.3 and blocked is false
+                    GROUP BY Proof.idProof, Account.fname, Account.lname,datereturn;
+                    ";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":prenom", $prenom);
         } // Case 3: Only last name provided → filter by last name (case insensitive)
         elseif ($nom != '' && $prenom == '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof, matiere.nommatiere, absence.typecours, absence.controle
-                    FROM matiere
-                    JOIN absence USING (idMatiere) 
-                    LEFT JOIN account USING (idUser) 
-                    LEFT JOIN proofexamine USING (idProof)
-                    WHERE similarity(lname, :nom) > 0.3 and blocked is false";
+            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+                    FROM Proof
+                    Join ProofExamine USING (idProof)
+                    JOIN Absence USING (idProof)
+                    JOIN Account USING (idUser)
+                    WHERE similarity(lname, :nom) > 0.3 and blocked is false
+                    GROUP BY Proof.idProof, Account.fname, Account.lname,datereturn;
+                    ";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":nom", $nom);
         }         // Case 4: Both first name and last name provided → filter by both (case insensitive)
         else {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved , proofexamine.idProof, matiere.nommatiere, absence.typecours, absence.controle
-                    FROM matiere
-                    JOIN absence USING (idMatiere) 
-                    LEFT JOIN account USING (idUser) 
-                    LEFT JOIN proofexamine USING (idProof)
-                    WHERE similarity(fname, :prenom) > 0.3 AND similarity(lname, :nom) > 0.3 and blocked is false";
+            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+                    FROM Proof
+                    Join ProofExamine USING (idProof)
+                    JOIN Absence USING (idProof)
+                    JOIN Account USING (idUser)
+                    WHERE similarity(fname, :prenom) > 0.3 AND similarity(lname, :nom) > 0.3 and blocked is false
+                    GROUP BY Proof.idProof, Account.fname, Account.lname,datereturn;
+                    ";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(":nom", $nom);
             $stmt->bindParam(":prenom", $prenom);
@@ -64,19 +71,19 @@ try {
 
     } else {
         // Default case: if no search is made, retrieve all unblocked absences that have a proof examined
-        $stmt = $pdo->prepare("
-            SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proofexamine.approved, proofexamine.idProof, matiere.nommatiere, absence.typecours, absence.controle
-            FROM account 
-            join absence USING (idUser)
-            join matiere USING (idMatiere)
-            Join proof using (idproof)
-            JOIN proofexamine using(idproof)
-            where blocked is false
+        $stmt = $pdo->prepare("SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+                    FROM Proof
+                    Join ProofExamine USING (idProof)
+                    JOIN Absence USING (idProof)
+                    JOIN Account USING (idUser)
+                    where ProofExamine.blocked is false
+                    group by Account.fname,Account.lname, proof.dateStart  ,proof.dateEnd, datereturn ,Proof.idProof;
             
         ");
         $stmt->execute();
         $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
 
 
     // Ensure $abss is defined even if no results were returned
@@ -86,16 +93,13 @@ try {
     $absences = [];
     // Convert each database row into an Absence object
     foreach ($abss as $row) {
-        $absenceA = new Absence(
+        $absenceA = new ProofAValide(
             $row['lname'],
             $row['fname'],
-            $row['datestart'],
-            $row['dateend'],
+            $row['dates'],
+            $row['datee'],
             $row['datereturn'],
-            $row['idproof'],
-            $row['nommatiere'],
-            $row['typecours'],
-            $row['controle']
+            $row['id']
         );
 
         $absences[] = $absenceA;

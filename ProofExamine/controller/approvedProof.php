@@ -7,8 +7,7 @@ require "../../InfosBDD.php";
 try {
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
-    $commentApprouve = $_POST['commentApprouver'] ?? "";
-    $commentRefuser = $_POST['commentRefuser'] ?? "";
+    $comment = $_POST['comment'] ?? "";
     $id = $_POST['id2'];
 
     // If the "validation" button was clicked
@@ -29,7 +28,7 @@ try {
                 ");
             // Bind the proof ID parameter to the query
             $stmt->bindParam(":id", $abs);
-            $stmt->bindParam(":comment", $commentApprouve);
+            $stmt->bindParam(":comment", $comment);
             $stmt->execute();
 
         }
@@ -41,7 +40,7 @@ try {
             ");
             // Bind the proof ID parameter to the query
             $stmt->bindParam(":id", $abs);
-            $stmt->bindParam(":comment", $commentRefuser);
+            $stmt->bindParam(":comment", $comment);
             $stmt->execute();
         }
 

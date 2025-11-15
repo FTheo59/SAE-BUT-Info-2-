@@ -35,6 +35,7 @@ try {
             Join proof using (idproof)
             join matiere using(idMatiere)
         WHERE proof.idProof = :id
+        order by absence.datestart;
     ");
     $stmt->bindValue(":id", (int)$id, PDO::PARAM_INT);
     $stmt->execute();
@@ -81,11 +82,9 @@ $comment = ' ';
         </tbody>
     </table>
 
-    <h3>Commentaire d'approuvation : </h3> <br>
-    <textarea id="commentApprouver" name="commentApprouver" placeholder="Commentaire..."></textarea> <br> <br>
+    <h3>Commentaire : </h3> <br>
+    <textarea id="commentApprouver" name="comment" placeholder="Commentaire..."></textarea> <br> <br>
 
-    <h3>Commentaire de refus</h3>
-    <textarea id="commentRefuser" name="commentRefuser" placeholder="Commentaire..."></textarea> <br> <br>
 
     <input type="hidden" name="id2" value="<?= $id ?>">
     <button type="submit" name="validation">Valider</button>
