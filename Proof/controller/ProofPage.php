@@ -68,8 +68,19 @@ try {
             $motif = $motif . " (Effectué en retard)";
         }
 
+        $sql = $pdo->prepare("SELECT idabs FROM absence WHERE datestart >= :dateDebut AND dateend <= :dateFin and idUser = :idUser");
+        $sql->bindParam(":dateDebut", $dateDebut);
+        $sql->bindParam(":dateFin", $dateFin);
+        $sql->bindParam(":idUser", $idUser);
+        $sql->execute();
+        $nb = $sql->fetchAll();
+
+
 
         $dateReturn = calculerDateRetour($dateDebut, $dateFin);
+
+
+
 
         // --- Insertion dans Proof ---
         $req = $pdo->prepare('
@@ -87,13 +98,6 @@ try {
         $req->execute();
         $idProof = $req->fetchColumn();
 
-        // --- Insertion dans ProofExamine ---
-        $req2 = $pdo->prepare('
-            INSERT INTO ProofExamine(idproofexamine, idproof, approved, blocked, date, comment)
-            VALUES (DEFAULT, :idProof, false, false, null, null)
-        ');
-        $req2->bindParam(":idProof", $idProof);
-        $req2->execute();
 
         // --- Mise à jour des absences liées ---
         $req3 = $pdo->prepare('
@@ -101,21 +105,40 @@ try {
             SET idproof = :id, datereturn = :dateReturn
             WHERE datestart >= :dateDebut AND dateend <= :dateFin AND idproof IS NULL
         ');
+        print_r($idProof); '\n';
         $req3->bindParam(":id", $idProof);
+        print_r($dateDebut);
         $req3->bindParam(":dateDebut", $dateDebut);
+        print_r($dateFin);
         $req3->bindParam(":dateFin", $dateFin);
+        print_r($dateReturn);
         $req3->bindParam(":dateReturn", $dateReturn);
-
         $req3->execute();
+
+        foreach ($nb as $value) {
+
+
+
+            // --- Insertion dans ProofExamine ---
+            $req2 = $pdo->prepare('
+            INSERT INTO ProofExamine(idproofexamine, idproof, approved, blocked, date, comment, idabs)
+            VALUES (DEFAULT, :idProof, false, false, null, null, :idAbs)
+        ');
+            $req2->bindParam(":idProof", $idProof);
+            $req2->bindParam(":idAbs", $value['idabs']);
+            $req2->execute();
+        }
+
+
+
 
         header("location: ../../Accueil/controleur/Accueil.php");
         exit();
+
     }
 
 } catch (Exception $e) {
     echo $e->getMessage();
 }
 
-$test = calculerDateRetour('2025-11-07 08:00:00', '2025-11-07 17:00:00');
-echo $test;
 require_once "../Vue/proofpage.php";
