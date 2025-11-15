@@ -168,6 +168,7 @@ if (isset($_POST["submition"])) {
                     $sql = $pdo->prepare("
                         INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
                         VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
+                        RETURNING idabs
                     ");
 
 
@@ -179,6 +180,11 @@ if (isset($_POST["submition"])) {
                     $sql->bindParam(":controle", $controle, PDO::PARAM_BOOL);
                     $sql->execute();
 
+                    $idAbs = $sql->fetchColumn();
+
+                    $sql2 = $pdo->prepare("INSERT INTO proofexamine(idproof, approved, blocked, date, comment, idabs) VALUES (null, false, false, now(), null, :idabs) ");
+                    $sql2->bindParam(":idabse", $idAbs, PDO::PARAM_INT);
+                    $sql2->execute();
                 }
 
                 //Cas ou l'absence est justifié le jour même

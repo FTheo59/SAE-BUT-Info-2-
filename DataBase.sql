@@ -24,17 +24,6 @@ CREATE TABLE Proof
 ALTER TABLE Proof
     ALTER COLUMN fileProof DROP NOT NULL;
 
-
-CREATE TABLE ProofExamine
-(
-    idProofExamine serial primary key,
-    idProof        int references Proof (idProof),
-    approved       boolean,
-    blocked        boolean default false,
-    date           timestamp,
-    comment        text
-);
-
 CREATE TABLE Matiere
 (
     idMatiere  int primary key,
@@ -53,6 +42,20 @@ CREATE TABLE Absence
     typeCours  text                            not null,
     controle   boolean                         not null
 );
+
+
+CREATE TABLE ProofExamine
+(
+    idProofExamine serial primary key,
+    idProof        int references Proof (idProof),
+    approved       boolean,
+    blocked        boolean default false,
+    date           timestamp,
+    comment        text,
+    idAbs          int references Absence (idAbs)
+);
+
+
 --rollback DROP TABLE Account,Proof,ProofExamine,ListAbs,Matiere CASCADE;
 
 CREATE TABLE Student
@@ -103,14 +106,6 @@ WHERE role = 2;
 --rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
 
 
-INSERT INTO Matiere (idMatiere, nomMatiere)
-VALUES (1, 'Probabilités'),
-       (2, 'Analyse'),
-       (3, 'Programmation'),
-       (4, 'Bases de données'),
-       (5, 'Anglais');
-
-
 INSERT INTO Proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
 VALUES (1, '2025-05-01', '2025-05-03', 'Maladie', 'certif_medical.pdf', 'Approuvé'),
        (2, '2025-06-10', '2025-06-12', 'Rendez-vous administratif', 'rdv.pdf', 'À vérifier'),
@@ -129,23 +124,6 @@ VALUES (1, true, false, '2025-05-04 09:00', 'Justificatif accepté'),
        (6, true, false, '2024-09-05', 'Non valide'),
        (7, true, false, '2024-09-05', 'Non valide');
 
-
--- Mirouan
-INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
-VALUES ('2025-05-01', '2025-05-03', -4, 1, '2025-05-04', 1, 'TD', false),
-       ('2025-09-15', '2025-09-16', -4, 4, '2025-09-17', 2, 'TP', false),
-       ('2024-07-05', '2024-09-05', -4, 6, '2024-09-05', 1, 'TP', true),
-       ('2024-05-05', '2024-09-05', -4, 7, '2024-09-05', 1, 'TD', true);
-
--- Theo
-INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
-VALUES ('2025-06-10', '2025-06-12', -5, 2, '2025-06-13', 3, 'CM', false),
-       ('2025-10-02', '2025-10-04', -5, 5, '2025-10-05', 4, 'DS', true);
-
--- Matthis
-INSERT INTO Absence (dateStart, dateEnd, idUser, idProof, dateReturn, idMatiere, typeCours, controle)
-VALUES ('2025-07-05', '2025-07-06', -6, 3, '2025-07-07', 5, 'TD', false),
-       ('2025-09-15', '2025-09-16', -6, NULL, '2025-09-17', 1, 'TP', false);
 
 -- Vérifie qu’on a bien tout
 SELECT 'Accounts', count(*)
@@ -176,10 +154,6 @@ ALTER TABLE Proof
 ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment);
 --roolback ALTER TABLE absence DROP CONSTRAINT unique_absence; ALTER TABLE Proof DROP CONSTRAINT unique_proof;
 
-
-CREATE EXTENSION IF NOT EXISTS pg_trgm;
-
-select * from absence where similarity('Lustremant', 'LUStrémÉment') > 0.32;
 
 --changeset Theo.Lagneau:7
 --Matiere :
@@ -220,6 +194,4 @@ CREATE TABLE HistoriqueFichier (
     dateImport timestamp not null default now()
 );
 --DROP TABLE historiquefichier;
-
-Select idfichier, nomfichier, lname, fname, dateimport FROM historiquefichier Join account using(iduser) where iduser = :idUser
 
