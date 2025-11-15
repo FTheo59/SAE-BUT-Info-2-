@@ -24,6 +24,7 @@ try {
         $sql->execute();
 
 
+
         // SQL query: mark the proof as approved and blocked
         foreach ($SelectAbsence as $abs) {
             $stmt = $pdo->prepare("
@@ -48,6 +49,7 @@ try {
         // Redirect the user back to the proof examination page
         header('Location: ../controller/proofexamine.php' );
         exit();
+
     }
 
 } catch (PDOException $e) {

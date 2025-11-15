@@ -85,7 +85,7 @@ try {
         // --- Insertion dans Proof ---
         $req = $pdo->prepare('
             INSERT INTO Proof (idproof, datestart, dateend, motif, fileproof, comment, creationdate)
-            VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, :comment, now())
+            VALUES (DEFAULT, :dateDebut, :dateFin, :motif, :justificatif, null, now())
             RETURNING idproof
         ');
 
@@ -93,7 +93,6 @@ try {
         $req->bindParam(":dateFin", $dateFin);
         $req->bindParam(":motif", $motif);
         $req->bindParam(":justificatif", $justificatif);
-        $req->bindParam(":comment", $description);
 
         $req->execute();
         $idProof = $req->fetchColumn();
@@ -121,8 +120,7 @@ try {
 
             // --- Insertion dans ProofExamine ---
             $req2 = $pdo->prepare('
-            INSERT INTO ProofExamine(idproofexamine, idproof, approved, blocked, date, comment, idabs)
-            VALUES (DEFAULT, :idProof, false, false, null, null, :idAbs)
+            UPDATE ProofExamine set idproof = :idProof WHERE idproof is null AND idabs = :idAbs
         ');
             $req2->bindParam(":idProof", $idProof);
             $req2->bindParam(":idAbs", $value['idabs']);

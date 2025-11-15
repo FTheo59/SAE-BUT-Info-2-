@@ -16,13 +16,15 @@ CREATE TABLE Proof
     dateEnd      timestamp not null,
     motif        text      not null,
     fileProof    text      not null,
-    comment      text      not null,
+    comment      text      ,
     creationDate timestamp not null default now()
 );
 
 
 ALTER TABLE Proof
     ALTER COLUMN fileProof DROP NOT NULL;
+
+ALTER TABLE Proof ALTER COLUMN comment DROP NOT NULL ;
 
 CREATE TABLE Matiere
 (
