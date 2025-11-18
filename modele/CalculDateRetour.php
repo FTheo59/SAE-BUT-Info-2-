@@ -1,0 +1,41 @@
+<?php
+
+class CalculDateRetour
+{
+    function calculerDateRetour(string $dateDebut, string $dateFin): string
+    {
+        $start = new DateTime($dateDebut);
+        $end = new DateTime($dateFin);
+
+        $dayOfWeek = $end->format('N'); // 1=Lundi ... 7=Dimanche
+        $heureFinJournee = ($dayOfWeek == 4 || $dayOfWeek == 6) ? '12:30:00' : '17:00:00';
+        $finJournee = new DateTime($end->format('Y-m-d') . " $heureFinJournee");
+
+        if ($start->format('Y-m-d') === $end->format('Y-m-d')) {
+            // Même jour : retour = fin de l’absence si avant fin de journée
+
+            if ($end < $finJournee) {
+                $dateRetour = $end;
+            } else {
+                $dateRetour = clone $start;
+                $dateRetour->modify('+1 day');
+                $day = $dateRetour->format('N');
+                if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
+                if ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
+            }
+        } else {
+            // Absence sur plusieurs jours : retour = lendemain matin
+            $dateRetour = clone $end;
+            $dateRetour->modify('+1 day');
+
+            // Ajuster pour week-end
+            $day = $dateRetour->format('N');
+            if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
+            if ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
+
+            $dateRetour->setTime(8, 0, 0); // retour à 08:00
+        }
+
+        return $dateRetour->format('Y-m-d H:i:s');
+    }
+}

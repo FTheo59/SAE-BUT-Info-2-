@@ -19,6 +19,7 @@ function calculerDateRetour(string $dateDebut, string $dateFin): string
             $dateRetour = $end;
         }else{
             $dateRetour = clone $start;
+            $dateRetour->setTime(8,0);
             $dateRetour->modify('+1 day');
             $day = $dateRetour->format('N');
             if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
@@ -27,13 +28,14 @@ function calculerDateRetour(string $dateDebut, string $dateFin): string
     } else {
         // Absence sur plusieurs jours : retour = lendemain matin
         $dateRetour = clone $end;
-        $dateRetour->modify('+1 day');
 
         // Ajuster pour week-end
         $day = $dateRetour->format('N');
-        if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
-        if ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
 
+        if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
+        elseif ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
+
+        if ($dateRetour->format('H:i:s')<$fin)
         $dateRetour->setTime(8, 0, 0); // retour à 08:00
     }
     echo ' . . . ' . $dateRetour->format("D, d M Y H:i:s") . '<br>';
@@ -43,16 +45,76 @@ function calculerDateRetour(string $dateDebut, string $dateFin): string
 
 // Tableau de tests : [dateDebut, dateFin, description]
 $tests = [
-    ["Mon. 2025-11-10 08:00:00", "Mon. 2025-11-10 09:30:00", "Même jour, cours normal"],
-    ["Fri. 2025-11-07 08:00:00", "Fri. 2025-11-07 17:00:00", "Fin un vendredi"],
-    ["Thu. 2025-11-06 08:00:00", "Thu. 2025-11-06 12:30:00", "Jeudi midi, cours fini à 12:30"],
-    ["Tue. 2025-11-04 08:00:00", "Wed. 2025-11-05 17:00:00", "Absence sur plusieurs jours"],
-    ["Sat. 2025-11-08 08:00:00", "Sat. 2025-11-08 17:00:00", "Absence un samedi"],
-    ["Sun. 2025-11-09 08:00:00", "Sun. 2025-11-09 17:00:00", "Absence un dimanche"],
-    ["Thu. 2025-11-06 08:00:00", "Thu. 2025-11-06 17:00:00", "Jeudi fin après 12:30"],
-    ["Fri. 2025-11-07 08:00:00", "Mon. 2025-11-10 17:00:00", "Absence prolongée du vendredi au lundi"],
-    ["Thu. 2025-11-06 08:00:00", "Sun. 2025-11-09 17:00:00", "Absence sur plusieurs jours incluant week-end"],
-    ["Thu. 2025-11-06 09:00:00", "Thu. 2025-11-06 10:30:00", "Absence courte jeudi matin"]
+    // --- Tests matin ---
+    // ------------------- MATIN -------------------
+
+// Lundi matin
+    ["Mon. 2025-11-10 08:00:00", "Mon. 2025-11-10 09:30:00", "Lundi matin 1h30"],
+    ["Mon. 2025-11-10 09:30:00", "Mon. 2025-11-10 12:30:00", "Lundi matin 3h"],
+    ["Mon. 2025-11-10 08:00:00", "Mon. 2025-11-10 12:30:00", "Lundi matin 4h30"],
+
+// Mardi matin
+    ["Tue. 2025-11-11 08:00:00", "Tue. 2025-11-11 09:30:00", "Mardi matin 1h30"],
+    ["Tue. 2025-11-11 09:30:00", "Tue. 2025-11-11 12:30:00", "Mardi matin 3h"],
+    ["Tue. 2025-11-11 11:00:00", "Tue. 2025-11-11 15:30:00", "Mardi matin → après-midi, 4h30"],
+
+// Mercredi matin
+    ["Wed. 2025-11-12 08:00:00", "Wed. 2025-11-12 11:30:00", "Mercredi matin 3h"],
+    ["Wed. 2025-11-12 09:30:00", "Wed. 2025-11-12 14:00:00", "Matin qui déborde en début d'après-midi"],
+
+// Jeudi matin (même si pas de cours normalement)
+    ["Thu. 2025-11-13 08:00:00", "Thu. 2025-11-13 09:30:00", "Jeudi matin 1h30"],
+    ["Thu. 2025-11-13 09:30:00", "Thu. 2025-11-13 12:30:00", "Jeudi matin 3h"],
+
+// Vendredi matin
+    ["Fri. 2025-11-14 08:00:00", "Fri. 2025-11-14 09:30:00", "Vendredi matin 1h30"],
+    ["Fri. 2025-11-14 11:00:00", "Fri. 2025-11-14 15:30:00", "Vendredi matin → après-midi 4h30"],
+
+
+// ------------------- APRÈS-MIDI -------------------
+
+// Lundi après-midi
+    ["Mon. 2025-11-10 14:00:00", "Mon. 2025-11-10 15:30:00", "Lundi après-midi 1h30"],
+    ["Mon. 2025-11-10 14:00:00", "Mon. 2025-11-10 17:00:00", "Lundi après-midi 3h"],
+    ["Mon. 2025-11-10 14:00:00", "Mon. 2025-11-10 18:30:00", "Lundi après-midi 4h30"],
+
+// Mardi après-midi
+    ["Tue. 2025-11-11 15:30:00", "Tue. 2025-11-11 17:00:00", "Mardi après-midi 1h30"],
+    ["Tue. 2025-11-11 14:00:00", "Tue. 2025-11-11 17:00:00", "Mardi après-midi 3h"],
+    ["Tue. 2025-11-11 14:00:00", "Tue. 2025-11-11 18:30:00", "Mardi après-midi 4h30"],
+
+// Mercredi après-midi
+    ["Wed. 2025-11-12 14:00:00", "Wed. 2025-11-12 15:30:00", "Mercredi après-midi 1h30"],
+    ["Wed. 2025-11-12 15:30:00", "Wed. 2025-11-12 18:30:00", "Mercredi après-midi 3h"],
+
+// Jeudi après-midi (exceptionnel)
+    ["Thu. 2025-11-13 14:00:00", "Thu. 2025-11-13 15:30:00", "Jeudi après-midi exceptionnel 1h30"],
+    ["Thu. 2025-11-13 14:00:00", "Thu. 2025-11-13 17:00:00", "Jeudi après-midi exceptionnel 3h"],
+    ["Thu. 2025-11-13 15:30:00", "Thu. 2025-11-13 18:30:00", "Jeudi après-midi exceptionnel 3h"],
+    ["Thu. 2025-11-13 17:00:00", "Thu. 2025-11-13 18:30:00", "Jeudi après-midi 17h exceptionnel"],
+
+// Vendredi après-midi
+    ["Fri. 2025-11-14 14:00:00", "Fri. 2025-11-14 15:30:00", "Vendredi après-midi 1h30"],
+    ["Fri. 2025-11-14 15:30:00", "Fri. 2025-11-14 18:30:00", "Vendredi après-midi 3h"],
+    ["Fri. 2025-11-14 17:00:00", "Fri. 2025-11-14 18:30:00", "Vendredi après-midi début 17h"],
+
+
+// ------------------- MULTI-JOURS -------------------
+
+    ["Mon. 2025-11-10 14:00:00", "Tue. 2025-11-11 14:00:00", "Absence 24h l'après-midi → lendemain"],
+    ["Tue. 2025-11-11 15:30:00", "Thu. 2025-11-13 15:30:00", "Absence sur plusieurs jours"],
+    ["Thu. 2025-11-13 15:30:00", "Fri. 2025-11-14 14:00:00", "Jeudi après-midi → vendredi après-midi"],
+    ["Fri. 2025-11-14 14:00:00", "Mon. 2025-11-17 11:00:00", "Du vendredi après-midi au lundi matin"],
+    ["Wed. 2025-11-12 11:00:00", "Fri. 2025-11-14 17:00:00", "Multi-jours + vendredi fin de journée"],
+
+
+// ------------------- WEEK-END -------------------
+
+    ["Sat. 2025-11-15 08:00:00", "Sat. 2025-11-15 17:00:00", "Absence samedi complet"],
+    ["Sun. 2025-11-16 08:00:00", "Sun. 2025-11-16 17:00:00", "Absence dimanche complet"],
+    ["Sat. 2025-11-15 14:00:00", "Sun. 2025-11-16 17:00:00", "Week-end entier"],
+    ["Sun. 2025-11-16 15:30:00", "Mon. 2025-11-17 14:00:00", "Dimanche après-midi → lundi après-midi"]
+
 ];
 
 // Exécuter chaque test
