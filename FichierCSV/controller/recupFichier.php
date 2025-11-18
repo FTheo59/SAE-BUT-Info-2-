@@ -169,11 +169,15 @@ if (isset($_POST["submition"])) {
                     //Insertion de l'absence dans la base de donnée
                     $sql = $pdo->prepare("
                         INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
-                        VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
+                        VALUES (:dateStart, :dateEnd, :idUser, null, :dateReturn, :idMatiere, :typecours, :controle)
                         RETURNING idabs
                     ");
 
+                    $fr = new CalculDateRetour();
 
+                    $dateReturn = $fr->calculerDateRetour($dateStartSQL, $dateEndSQL);
+
+                    $sql->bindParam(":dateReturn",$dateReturn);
                     $sql->bindParam(":dateStart", $dateStartSQL);
                     $sql->bindParam(":dateEnd", $dateEndSQL);
                     $sql->bindParam(":idUser", $idUser, PDO::PARAM_INT);
@@ -251,8 +255,14 @@ if (isset($_POST["submition"])) {
 
                     //Insertion de l'absence avec le justificatif
                     $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
-                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)
+                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, :dateReturn, :idMatiere, :typecours, :controle)
                                                  RETURNING idabs");
+
+                    $fr = new CalculDateRetour();
+
+                    $dateReturn = $fr->calculerDateRetour($dateStartSQL, $dateEndSQL);
+
+                    $sql4->bindParam(":dateReturn",$dateReturn);
                     $sql4->bindParam(":dateS", $dateStartSQL);
                     $sql4->bindParam(":dateE", $dateEndSQL);
                     $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
