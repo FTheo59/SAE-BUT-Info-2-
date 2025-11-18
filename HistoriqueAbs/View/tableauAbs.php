@@ -41,30 +41,24 @@
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
-                <th>Matiere</th>
-                <th>Cours</th>
-                <th>Controle</th>
                 <th>Approuvation</th>
-                <th>Aucune Modification Possible</th>
-                <th>Commentaire</th>
-                <th>Autoriser le renvoie d'un justificatif</th>
+                <th>Modification Possible</th>
+                <th>Details</th>
             </tr>
             </thead>
             <tbody>
             <?php foreach ($absences as $abs) { ?>
                 <tr>
+                    <td><?php echo $abs->getLname();?> </td>
+                    <td><?php echo $abs->getFname();?> </td>
                     <!-- Affichage des différentes propriétés de l’objet Absence -->
-                    <td><?php echo $abs->getLname(); ?></td>
-                    <td><?php echo $abs->getFname(); ?></td>
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
-                    <td><?php echo $abs->getDateReturn(); ?></td>
-                    <td><?php echo $abs->getMatiere(); ?></td>
-                    <td><?php echo $abs->getCours(); ?></td>
-                    <td><?php if ($abs->getControle() or $abs->getCours() == 'DS'){ echo 'Oui'; } else{echo 'Non'; } ?></td>
+                    <td><?php echo $abs->getDateReturn() ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
                     <td>
                         <?php
+
                         if (empty($abs->getIdProof())) {
                             echo "Pas de justificatif";
                         } elseif ($abs->getApproved() === true) {
@@ -75,16 +69,18 @@
                             echo "En attente";
                         }
                         ?>
-                    <td><?php if($abs->getBlocked()) {echo "Oui";}else{echo "Non";}?></td>
-                    <td><?php if (!empty($abs->getCommentaire())){ echo $abs->getCommentaire(); } else { echo 'Aucun commentaire';} ?></td>
-                    <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
+                    <td><?php if ($abs->getBlocked()) {
+                            echo "Non";
+                        } else {
+                            echo "Oui";
+                        } ?></td>
                     <td>
-                        <?php if ($abs->getApproved() === false) {?>
-                        <a href="../controller/DeleteUpdateProof.php?idProof=<?php echo $abs->getIdProof(); ?>" >
-                            abs
-                        </a>
-                        <?php }?>
+                        <form method="post" action="../controller/detailsAbsences.php">
+                            <input type="hidden" name="id" value="<?= $abs->getIdProof(); ?>">
+                            <button type="submit" name="justification">Details</button>
+                        </form>
                     </td>
+                    <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                 </tr>
             <?php } ?>
             </tbody>

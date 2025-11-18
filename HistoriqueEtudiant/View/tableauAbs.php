@@ -30,6 +30,7 @@
                 <th>Date retour</th>
                 <th>Approuvation</th>
                 <th>Modification Possible</th>
+                <th>Details</th>
             </tr>
             </thead>
             <tbody>
@@ -58,6 +59,12 @@
                         } else {
                             echo "Oui";
                         } ?></td>
+                    <td>
+                        <form method="post" action="../controller/detailsAbsences.php">
+                            <input type="hidden" name="id" value="<?= $abs->getIdProof(); ?>">
+                            <button type="submit" name="justification">Details</button>
+                        </form>
+                    </td>
                     <!-- Colonne prévue pour des actions futures (ex : bouton voir plus) -->
                 </tr>
             <?php } ?>
