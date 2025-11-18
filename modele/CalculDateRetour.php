@@ -18,6 +18,8 @@ class CalculDateRetour
                 $dateRetour = $end;
             } else {
                 $dateRetour = clone $start;
+                $dateRetour->setTime(8, 0, 0); // retour à 08:00
+
                 $dateRetour->modify('+1 day');
                 $day = $dateRetour->format('N');
                 if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi

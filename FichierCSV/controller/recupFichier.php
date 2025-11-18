@@ -3,6 +3,7 @@ require_once "../../init.php";
 include_once "../../modele/Absence.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
+include "../../modele/CalculDateRetour.php";
 
 
 /*
