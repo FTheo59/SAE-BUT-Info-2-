@@ -158,12 +158,3 @@ CREATE TABLE HistoriqueFichier (
     dateImport timestamp not null default now()
 );
 --DROP TABLE historiquefichier;
-
-
-SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,proof.dateEnd as dateE, datereturn ,Proof.idProof as id
-FROM Proof
-         Join ProofExamine USING (idProof)
-         JOIN Absence USING (idProof)
-         JOIN Account USING (idUser)
-where ProofExamine.blocked is false
-group by Account.fname,Account.lname, proof.dateStart  ,proof.dateEnd, datereturn ,Proof.idProof;
