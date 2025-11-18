@@ -106,26 +106,6 @@ FROM Account
 WHERE role = 2;
 --rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
 
-
-INSERT INTO Proof (idProof, dateStart, dateEnd, motif, fileProof, comment)
-VALUES (1, '2025-05-01', '2025-05-03', 'Maladie', 'certif_medical.pdf', 'Approuvé'),
-       (2, '2025-06-10', '2025-06-12', 'Rendez-vous administratif', 'rdv.pdf', 'À vérifier'),
-       (3, '2025-07-05', '2025-07-06', 'Transport', 'billet_train.pdf', 'Refusé'),
-       (4, '2025-09-15', '2025-09-16', 'Autre', 'aucun.pdf', 'En attente'),
-       (5, '2025-10-02', '2025-10-04', 'Maladie', 'certif2.pdf', 'Approuvé'),
-       (6, '2024-07-05', '2024-09-05', 'Autre', '', 'Approuvé'),
-       (7, '2024-01-05', '2024-09-05', 'Autre', '', 'Approuvé');
-
-INSERT INTO ProofExamine (idProof, approved, blocked, date)
-VALUES (1, true, false, '2025-05-04 09:00'),
-       (2, false, true, '2025-06-13 14:00'),
-       (3, false, false, '2025-07-07 10:00'),
-       (4, null, false, '2025-09-17 11:00'),
-       (5, true, true, '2025-10-05 08:30'),
-       (6, true, false, '2024-09-05'),
-       (7, true, false, '2024-09-05');
-
-
 -- Vérifie qu’on a bien tout
 SELECT 'Accounts', count(*)
 FROM Account
@@ -169,23 +149,6 @@ Insert into matiere values
 (54763323, 'INFFIS4-COMMUNICATION INTERNE (T3BUTINFFI-R4.06)'),
 (18571908, 'INFFAS4-DEVELOPPEMENT D’UNE APPLICATION (T3BUTINFFA-S4.A.01)'),
 (82647610, 'INFFAS4-COMPLEMENT WEB (T3BUTINFFA-R4.A.10)');
-
--- Absences de test
-INSERT INTO Absence (datestart, dateend, idUser, idMatiere, typecours, controle)
-VALUES
--- 1h30 → INFFIS4-ANGLAIS, début 08:00 → 09:30
-('2025-11-10 08:00:00','2025-11-10 09:30:00', -6, 24289450, 'CM', false),
--- 3h → INFFIS4-METHODES D’OPTIMISATION, début 09:30 → 12:30
-('2025-11-13 09:30:00','2025-11-13 12:30:00', -6, 68221984, 'TD', false),
--- 1h30 → INFFIS4-ARCHITECTURE LOGICIELLE, début 11:00 → 12:30 (pas 3h car pause)
-('2025-11-10 11:00:00','2025-11-10 12:30:00', -6, 29554182, 'CM', true),
--- 4h30 → INFFIS3-CRYPTOGRAPHIE ET SECURITE, début 08:00 → 12:30 (jeudi ou vendredi)
-('2025-11-07 09:30:00','2025-11-07 12:30:00', -6, 85848113, 'TP', false),
--- 1h30 → INFFIS3-SQL DANS UN LANGAGE DE PROGRAMMATION, début 14:00 → 15:30
-('2025-11-12 14:00:00','2025-11-12 15:30:00', -6, 15144760, 'TD', false),
--- 3h → INFFAS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES, début 15:30 → 18:30 (cas exceptionnel)
-('2025-11-11 15:30:00','2025-11-11 18:30:00', -6, 20609832, 'DS', false);
-
 
 
 CREATE TABLE HistoriqueFichier (

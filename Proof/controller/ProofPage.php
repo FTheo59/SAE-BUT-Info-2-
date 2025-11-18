@@ -104,7 +104,7 @@ try {
             SET idproof = :id, datereturn = :dateReturn
             WHERE datestart >= :dateDebut AND dateend <= :dateFin AND idproof IS NULL
         ');
-        print_r($idProof); '\n';
+        print_r($idProof);
         $req3->bindParam(":id", $idProof);
         print_r($dateDebut);
         $req3->bindParam(":dateDebut", $dateDebut);

@@ -14,7 +14,7 @@ require_once "../../init.php"; ?>
     ?>
 </head>
 <body>
-
+<main>
 <?php
 try {
     include_once "../../modele/Absence.php";
@@ -100,6 +100,7 @@ $comment = ' ';
         });
     });
 </script>
+</main>
 
 <?php
 include_once "../../Accueil/vue/footer.php";

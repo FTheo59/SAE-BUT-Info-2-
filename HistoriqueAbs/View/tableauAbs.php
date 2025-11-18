@@ -16,7 +16,7 @@
 
 
 <div class="displayAbsences">
-    <form method="Post">
+    <form method="Post" class="formu">
         Nom :
         <input type="text" name="nom"
                value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
