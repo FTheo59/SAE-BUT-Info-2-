@@ -170,15 +170,10 @@ if (isset($_POST["submition"])) {
                     //Insertion de l'absence dans la base de donnée
                     $sql = $pdo->prepare("
                         INSERT INTO absence(datestart, dateend, iduser, idproof, datereturn, idmatiere, typecours, controle)  
-                        VALUES (:dateStart, :dateEnd, :idUser, null, :dateReturn, :idMatiere, :typecours, :controle)
+                        VALUES (:dateStart, :dateEnd, :idUser, null, null, :idMatiere, :typecours, :controle)
                         RETURNING idabs
                     ");
 
-                    $fr = new CalculDateRetour();
-
-                    $dateReturn = $fr->calculerDateRetour($dateStartSQL, $dateEndSQL);
-
-                    $sql->bindParam(":dateReturn",$dateReturn);
                     $sql->bindParam(":dateStart", $dateStartSQL);
                     $sql->bindParam(":dateEnd", $dateEndSQL);
                     $sql->bindParam(":idUser", $idUser, PDO::PARAM_INT);
