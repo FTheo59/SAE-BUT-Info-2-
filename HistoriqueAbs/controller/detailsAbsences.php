@@ -25,12 +25,12 @@ require_once "../../init.php"; ?>
         $conn = $pdo->connexion();
 
         $id = $_POST['id'];
-        if (empty($id)) {
+        if (empty($id)){
             echo "id manquant";
         }
 
         $stmt = $conn->prepare("
-        SELECT proofexamine.blocked, absence.idabs,absence.datestart,absence.dateend,absence.datereturn,matiere.nommatiere,absence.typecours,absence.controle,proof.comment,proofexamine.approved
+        SELECT absence.idabs,absence.datestart,absence.dateend,absence.datereturn,matiere.nommatiere,absence.typecours,absence.controle,proof.comment,proofexamine.approved
         FROM proofexamine JOIN absence ON absence.idAbs = proofexamine.idAbs
         RIGHT JOIN proof ON proof.idProof = absence.idProof 
         JOIN matiere ON matiere.idMatiere = absence.idMatiere
@@ -41,7 +41,8 @@ require_once "../../init.php"; ?>
         $res = $stmt->fetchAll();
 
 
-    } catch (PDOException $e) {
+
+    }catch (PDOException $e) {
         echo $e;
     }
     $comment = ' ';
@@ -58,7 +59,7 @@ require_once "../../init.php"; ?>
                 <th>Cours</th>
                 <th>Validé</th>
                 <th>Contrôle</th>
-                <th>Renvoie de justificatif</th>
+                <th>Renvoyer un justificatif pour cette absence</th>
             </tr>
             </thead>
             <tbody>
@@ -69,25 +70,21 @@ require_once "../../init.php"; ?>
                     <td><?= $row["datereturn"]; ?></td>
                     <td><?= $row["nommatiere"]; ?></td>
                     <td><?= $row["typecours"]; ?></td>
-                    <td><?= $row["approved"] ? 'Oui' : 'Non';; ?></td>
+                    <td><?= $row["approved"] ? 'Oui' : 'Non'; ;?></td>
                     <td><?= $row["controle"] ? 'Oui' : 'Non'; ?></td>
-                    <td>
-                        <?php if ($row["blocked"] === false) {?>
-                            <button><a href="DeleteUpdateProof.php?idProof=<?php echo $row['idproof']; ?>" style="color: white;text-decoration: none">
-                                Autoriser
-                                </a></button>
-                        <?php }?>
-                    </td>
+                    <td><button><a href="DeleteUpdateProof.php">abs</a></button></td>
                 </tr>
             <?php } ?>
             </tbody>
         </table>
 
-        <p>Commentaire : <?= $res[0]["comment"]; ?></p>
+        <p>Commentaire : <?= $res[0]["comment"];?></p>
 
-        <button><a href="histAbs.php" style="text-decoration: none;color: white">Retour</a></button>
 
     </form>
+    <button onclick="window.location.href='../controller/histAbs.php'">
+        Retour
+    </button>
 
     <script>
         // Quand on soumet un formulaire, copier la valeur du textarea dans le champ caché correspondant

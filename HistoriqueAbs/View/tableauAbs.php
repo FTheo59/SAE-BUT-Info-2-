@@ -12,10 +12,7 @@
     ?>
 </head>
 <body>
-<main>
-
-
-<div class="displayAbsences">
+<main class="displayAbsences">
     <form method="Post" class="formu">
         Nom :
         <input type="text" name="nom"
@@ -25,9 +22,10 @@
                value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
         <input type="submit" name="recherche" value="Rechercher">
     </form>
-    <p>Voici l'historique des décisions d'absences :</p>
+    <p>Voici l'historique des décisions d'absences avec justificatif/s donnée/s :</p>
 
-    <?php if (empty($absences)) {?>
+
+    <?php if (count($absences) === 0) { ?>
         <h2>Vous n'avez aucune absence</h2>
         <!-- Si aucune absence n’est trouvée -->
     <?php } else { ?>
@@ -37,11 +35,10 @@
             <thead>
             <tr class="premiere">
                 <th>Nom</th>
-                <th>Prénom</th>
+                <th>Prenom</th>
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
-                <th>Approuvation</th>
                 <th>Modification Possible</th>
                 <th>Details</th>
             </tr>
@@ -49,26 +46,13 @@
             <tbody>
             <?php foreach ($absences as $abs) { ?>
                 <tr>
-                    <td><?php echo $abs->getLname();?> </td>
-                    <td><?php echo $abs->getFname();?> </td>
+                    <td><?php echo $abs->getLname(); ?></td>
+                    <td><?php echo $abs->getfname(); ?></td>
                     <!-- Affichage des différentes propriétés de l’objet Absence -->
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn() ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
-                    <td>
-                        <?php
-
-                        if (empty($abs->getIdProof())) {
-                            echo "Pas de justificatif";
-                        } elseif ($abs->getApproved() === true) {
-                            echo "Oui";
-                        } elseif ($abs->getApproved() === false) {
-                            echo "Non";
-                        } else {
-                            echo "En attente";
-                        }
-                        ?>
                     <td><?php if ($abs->getBlocked()) {
                             echo "Non";
                         } else {
@@ -87,7 +71,6 @@
         </table>
     <?php } ?>
 
-</div>
 </main>
 <?php
 include_once "../../Accueil/vue/footer.php";

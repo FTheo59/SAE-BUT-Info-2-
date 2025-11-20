@@ -80,8 +80,9 @@ if (isset($_POST["submition"])) {
                 continue;
             }
             $idUser = $user["iduser"];
+            print_r($idUser);
 
-            //Si l'utilisateur n'esxiste pas aucune requête est éxecuter pour cette ligne
+            //Si l'utilisateur n'esxiste pas aucune requête n'est pas éxecuter pour cette ligne
             if ($idUser == 0) {
                 continue;
             }

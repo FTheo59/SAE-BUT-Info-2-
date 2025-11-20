@@ -80,9 +80,11 @@ require_once "../../init.php"; ?>
 
         <p>Commentaire : <?= $res[0]["comment"];?></p>
 
-        <button><a href="histAbs.php" style="text-decoration: none;color: white">Retour</a></button>
 
     </form>
+    <button onclick="window.location.href='../controller/histAbs.php'">
+        Retour
+    </button>
 
     <script>
         // Quand on soumet un formulaire, copier la valeur du textarea dans le champ caché correspondant
