@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS  Proof, ProofExamine, Absence, Matiere, Account, file, Student, Teacher cascade ;
+DROP TABLE IF EXISTS Proof, ProofExamine, Absence, Matiere, Account, file, Student, Teacher cascade;
 
 --changeset Theo.Lagneau:1
 CREATE TABLE Account
@@ -16,7 +16,7 @@ CREATE TABLE Proof
     dateEnd      timestamp not null,
     motif        text      not null,
     fileProof    text      not null,
-    comment      text      ,
+    comment      text,
     creationDate timestamp not null default now()
 );
 
@@ -24,7 +24,8 @@ CREATE TABLE Proof
 ALTER TABLE Proof
     ALTER COLUMN fileProof DROP NOT NULL;
 
-ALTER TABLE Proof ALTER COLUMN comment DROP NOT NULL ;
+ALTER TABLE Proof
+    ALTER COLUMN comment DROP NOT NULL;
 
 CREATE TABLE Matiere
 (
@@ -61,13 +62,15 @@ CREATE TABLE ProofExamine
 
 CREATE TABLE Student
 (
-    IDE text not null
-) INHERITS (Account);
+    IDE    text not null,
+    idUser int references Account (idUser)
+);
 
 CREATE TABLE Teacher
 (
-    IDT text not null
-) INHERITS (Account);
+    IDT    text not null,
+    idUser int references Account (idUser)
+);
 
 -- Extension trigrammes pour similarity()
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
@@ -95,13 +98,13 @@ ALTER TABLE Account
 
 --changeset Theo.Lagneau:6
 -- Création des tables Student et Teacher héritant de Account + insertion des comptes correspondants
-INSERT INTO Student (idUser, email, fname, lname, role, password, IDE)
-SELECT idUser, email, fname, lname, role, password, 'ETU-' || abs(idUser)
+INSERT INTO Student (IDE, idUser)
+SELECT 'ETU-' || abs(idUser), iduser
 FROM Account
 WHERE role = 3;
 
-INSERT INTO Teacher (idUser, email, fname, lname, role, password, IDT)
-SELECT idUser, email, fname, lname, role, password, 'ENS-' || abs(idUser)
+INSERT INTO Teacher (IDT, idUser)
+SELECT  'ENS-' || abs(idUser), iduser
 FROM Account
 WHERE role = 2;
 --rollback DELETE FROM Student WHERE idUser IN (SELECT idUser FROM Account WHERE role = 3); DELETE FROM Teacher WHERE idUser IN (SELECT idUser FROM Account WHERE role = 2); DROP TABLE IF EXISTS Student, Teacher CASCADE;
@@ -130,31 +133,35 @@ FROM Absence;
 
 --changeset Matthis.Lustremant:5
 ALTER TABLE absence
-ADD CONSTRAINT unique_absence UNIQUE (idabs, datestart, dateend, iduser, idproof);
+    ADD CONSTRAINT unique_absence UNIQUE (idabs, datestart, dateend, iduser, idproof);
 ALTER TABLE Proof
-ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment);
+    ADD CONSTRAINT unique_proof UNIQUE (datestart, dateend, motif, fileproof, comment);
 --roolback ALTER TABLE absence DROP CONSTRAINT unique_absence; ALTER TABLE Proof DROP CONSTRAINT unique_proof;
 
 
 --changeset Theo.Lagneau:7
 --Matiere :
-Insert into matiere values
-(24289450, 'INFFIS4-ANGLAIS (T3BUTINFFI-R4.05)'),
-(68221984, 'INFFIS4-METHODES D’OPTIMISATION (T3BUTINFFI-R4.04)'),
-(29554182, 'INFFIS4-ARCHITECTURE LOGICIELLE (T3BUTINFFI-R4.01)'),
-(85848113, 'INFFIS3-CRYPTOGRAPHIE ET SECURITE (T3BUTINFFI-R3.09)'),
-(15144760, 'INFFIS3-SQL DANS UN LANGAGE DE PROGRAMMATION (T3BUTINFFI-R3.07)'),
-(20609832, 'INFFAS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES (T3BUTINFFA-R4.A.11)'),
-(82765340, 'INFFIS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES (T3BUTINFFI-R4.A.11)'),
-(54763323, 'INFFIS4-COMMUNICATION INTERNE (T3BUTINFFI-R4.06)'),
-(18571908, 'INFFAS4-DEVELOPPEMENT D’UNE APPLICATION (T3BUTINFFA-S4.A.01)'),
-(82647610, 'INFFAS4-COMPLEMENT WEB (T3BUTINFFA-R4.A.10)');
+Insert into matiere
+values (24289450, 'INFFIS4-ANGLAIS (T3BUTINFFI-R4.05)'),
+       (68221984, 'INFFIS4-METHODES D’OPTIMISATION (T3BUTINFFI-R4.04)'),
+       (29554182, 'INFFIS4-ARCHITECTURE LOGICIELLE (T3BUTINFFI-R4.01)'),
+       (85848113, 'INFFIS3-CRYPTOGRAPHIE ET SECURITE (T3BUTINFFI-R3.09)'),
+       (15144760, 'INFFIS3-SQL DANS UN LANGAGE DE PROGRAMMATION (T3BUTINFFI-R3.07)'),
+       (20609832, 'INFFAS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES (T3BUTINFFA-R4.A.11)'),
+       (82765340, 'INFFIS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES (T3BUTINFFI-R4.A.11)'),
+       (54763323, 'INFFIS4-COMMUNICATION INTERNE (T3BUTINFFI-R4.06)'),
+       (18571908, 'INFFAS4-DEVELOPPEMENT D’UNE APPLICATION (T3BUTINFFA-S4.A.01)'),
+       (82647610, 'INFFAS4-COMPLEMENT WEB (T3BUTINFFA-R4.A.10)');
 
 
-CREATE TABLE HistoriqueFichier (
-    idFichier serial primary key,
-    nomFichier text not null,
-    idUser int references Account,
+CREATE TABLE HistoriqueFichier
+(
+    idFichier  serial primary key,
+    nomFichier text      not null,
+    idUser     int references Account,
     dateImport timestamp not null default now()
 );
 --DROP TABLE historiquefichier;
+
+
+

@@ -102,16 +102,13 @@ try {
         $req3 = $pdo->prepare('
             UPDATE absence
             SET idproof = :id, datereturn = :dateReturn
-            WHERE datestart >= :dateDebut AND dateend <= :dateFin AND idproof IS NULL
+            WHERE datestart >= :dateDebut AND dateend <= :dateFin AND idproof IS NULL AND iduser = :idUser
         ');
-        print_r($idProof);
         $req3->bindParam(":id", $idProof);
-        print_r($dateDebut);
         $req3->bindParam(":dateDebut", $dateDebut);
-        print_r($dateFin);
         $req3->bindParam(":dateFin", $dateFin);
-        print_r($dateReturn);
         $req3->bindParam(":dateReturn", $dateReturn);
+        $req3->bindParam(":idUser", $idUser);
         $req3->execute();
 
         foreach ($nb as $value) {

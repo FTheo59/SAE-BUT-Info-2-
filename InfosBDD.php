@@ -8,10 +8,10 @@ class InfosBDD{
 //    private $port = 6543;
 
 
-    private $host="localhost";
-    private $dbname="etu";
-    private $password="";
-    private $user = 'etu';
+    private $host="iutinfo-sgbd.uphf.fr";
+    private $dbname="iutinfo369";
+    private $password="TAbyIrCd";
+    private $user = 'iutinfo369';
     private $port = 5432;
 
     public function getPort(): int
