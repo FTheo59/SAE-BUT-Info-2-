@@ -27,7 +27,7 @@ try {
     $upt->bindParam(":idabs", $idabs);
     $upt->execute();
 
-    $delete1 = $pdo->prepare("DELETE FROM proofexamine WHERE idProof=:idproof");
+    $delete1 = $pdo->prepare("Update proofexamine set idproof=null WHERE idProof=:idproof");
     $delete1->bindParam(":idproof", $idProof);
     $delete1->execute();
 

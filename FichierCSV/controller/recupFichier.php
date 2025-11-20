@@ -3,6 +3,7 @@ require_once "../../init.php";
 include_once "../../modele/Absence.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
+include "../../modele/CalculDateRetour.php";
 
 
 /*
@@ -174,7 +175,6 @@ if (isset($_POST["submition"])) {
                         RETURNING idabs
                     ");
 
-
                     $sql->bindParam(":dateStart", $dateStartSQL);
                     $sql->bindParam(":dateEnd", $dateEndSQL);
                     $sql->bindParam(":idUser", $idUser, PDO::PARAM_INT);
@@ -252,8 +252,14 @@ if (isset($_POST["submition"])) {
 
                     //Insertion de l'absence avec le justificatif
                     $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
-                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, null, :idMatiere, :typecours, :controle)
+                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, :dateReturn, :idMatiere, :typecours, :controle)
                                                  RETURNING idabs");
+
+                    $fr = new CalculDateRetour();
+
+                    $dateReturn = $fr->calculerDateRetour($dateStartSQL, $dateEndSQL);
+
+                    $sql4->bindParam(":dateReturn",$dateReturn);
                     $sql4->bindParam(":dateS", $dateStartSQL);
                     $sql4->bindParam(":dateE", $dateEndSQL);
                     $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
