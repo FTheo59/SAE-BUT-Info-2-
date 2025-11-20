@@ -31,6 +31,7 @@ if (isset($_POST["submition"])) {
 
         if ($fileExtension !== "csv") {
             $erreur = true;
+            $messageErreur = "Le fichier doit être au format CSV.";
         } else {
 
             $handle = fopen($fileTmpPath, "r");
@@ -48,6 +49,7 @@ if (isset($_POST["submition"])) {
 
     } else {
         $erreur = true;
+        $messageErreur = "Le fichier n'as pas pu s'ouvrir.";
     }
 
 
@@ -81,7 +83,6 @@ if (isset($_POST["submition"])) {
                 continue;
             }
             $idUser = $user["iduser"];
-            print_r($idUser);
 
             //Si l'utilisateur n'esxiste pas aucune requête n'est pas éxecuter pour cette ligne
             if ($idUser == 0) {
@@ -286,4 +287,17 @@ if (isset($_POST["submition"])) {
     }
 
 }
+
+if ($erreur): ?>
+    <div class="error-message">
+        <?= isset($messageErreur) ? $messageErreur : "Erreur inconnue." ?>
+    </div>
+<?php endif; ?>
+<?php
 require_once "../controller/HistoriqueFichier.php";
+?>
+
+
+
+
+
