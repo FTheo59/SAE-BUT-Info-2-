@@ -14,6 +14,8 @@ class Absence
     public $cours;
     public $controle;
     public $commentaire;
+    public $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
+
 
 
 
@@ -123,7 +125,13 @@ class Absence
 
     public function getDatestart()
     {
-        return $this->datestart;
+        $date = new DateTime($this->datestart);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     public function setDatestart($datestart)
@@ -133,7 +141,13 @@ class Absence
 
     public function getDateend()
     {
-        return $this->dateend;
+        $date = new DateTime($this->dateend);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     public function setDateend($dateend)
@@ -144,7 +158,13 @@ class Absence
 
     public function getDatereturn()
     {
-        return $this->datereturn;
+        $date = new DateTime($this->datereturn);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     public function setDatereturn($datereturn)

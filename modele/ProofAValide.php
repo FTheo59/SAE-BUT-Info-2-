@@ -10,6 +10,7 @@ class ProofAValide
     public $idproof;
     public $approved;
     public $blocked;
+    public $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
 
 
 
@@ -112,7 +113,13 @@ class ProofAValide
      */
     public function getDatestart()
     {
-        return $this->datestart;
+        $date = new DateTime($this->datestart);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     /**
@@ -128,7 +135,13 @@ class ProofAValide
      */
     public function getDateend()
     {
-        return $this->dateend;
+        $date = new DateTime($this->dateend);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     /**
@@ -144,7 +157,13 @@ class ProofAValide
      */
     public function getDatereturn()
     {
-        return $this->datereturn;
+        $date = new DateTime($this->datereturn);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     /**

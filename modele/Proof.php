@@ -10,6 +10,9 @@ class Proof
     private $comment;
     private $creationDate;
 
+    public $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
+
+
     public function __construct($idProof = null, $dateStart = null, $dateEnd = null, $motif = '', $fileProof = '', $comment = '', $creationDate = null)
     {
         $this->idProof = $idProof;
@@ -29,12 +32,24 @@ class Proof
 
     public function getDateStart()
     {
-        return $this->dateStart;
+        $date = new DateTime($this->datestart);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     public function getDateEnd()
     {
-        return $this->dateEnd;
+        $date = new DateTime($this->dateEnd);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     public function getMotif()
@@ -54,7 +69,13 @@ class Proof
 
     public function getCreationDate()
     {
-        return $this->creationDate;
+        $date = new DateTime($this->creationDate);
+        $day = $date->format('d');
+        $month = $this->months[(int)$date->format('m')];
+        $year = $date->format('Y');
+        $hourMinute = $date->format('H\hi');
+
+        return "$day $month $year $hourMinute";
     }
 
     // --- Setters ---
