@@ -16,6 +16,9 @@ class CalculDateRetour
 
             if ($end < $finJournee) {
                 $dateRetour = clone $end;
+                if ($dateRetour->format('H:i:s') >= '12:30:00' && $dateRetour->format('H:i:s') <= '14:00:00') {
+                    $dateRetour->setTime(14, 0, 0);
+                }
             } else {
                 $dateRetour = clone $start;
                 $dateRetour->setTime(8, 0, 0); // retour à 08:00
@@ -34,10 +37,10 @@ class CalculDateRetour
             $day = $dateRetour->format('N');
             if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
             if ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
-            if ($dateRetour->format('H:i:s') >= '17:00:00') {
+            if ($dateRetour->format('H:i:s') >= '17:00:00' || $dateRetour->format('H:i:s') <= '8:00:00') {
                 $dateRetour->setTime(8,0,0);
             }
-            if ($dateRetour->format('H:i:s') >= '12:30:00' && $dateRetour->format('H:i:s') <= '14:00:00') {
+            else if ($dateRetour->format('H:i:s') >= '12:30:00' && $dateRetour->format('H:i:s') <= '14:00:00') {
                 $dateRetour->setTime(14, 0, 0);
             }
 
