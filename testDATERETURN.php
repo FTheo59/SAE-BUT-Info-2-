@@ -1,47 +1,57 @@
 <?php
-function calculerDateRetour(string $dateDebut, string $dateFin): string
-{
-    $start = new DateTime($dateDebut);
-    $end = new DateTime($dateFin);
 
-    $dayOfWeek = $end->format('N'); // 1=Lundi ... 7=Dimanche
-    $heureFinJournee = ($dayOfWeek == 4 || $dayOfWeek == 6) ? '12:30:00' : '17:00:00';
-    $finJournee = new DateTime($end->format('Y-m-d') . " $heureFinJournee");
+    /*
+        Faire ceci en mode PHPUnit
+     */
+    function calculerDateRetour(string $dateDebut, string $dateFin): DateTime
+    {
+        $start = new DateTime($dateDebut);
+        $end = new DateTime($dateFin);
 
+        $dayOfWeek = $end->format('N'); // 1=Lundi ... 7=Dimanche
+        $heureFinJournee = ($dayOfWeek == 4 || $dayOfWeek == 6) ? '12:30:00' : '17:00:00';
+        $finJournee = new DateTime($end->format('Y-m-d') . " $heureFinJournee");
 
-    $dateRetour = ($end <= $finJournee) ? $end : $finJournee;
-    echo $end->format("D, d M Y H:i:s") . ' .  .  .      ' . $finJournee->format("D, d M Y H:i:s") . '  ';
-    if ($start->format('Y-m-d') === $end->format('Y-m-d')) {
-        // Même jour : retour = fin de l’absence si avant fin de journée
+        if ($start->format('Y-m-d') === $end->format('Y-m-d')) {
+            // Même jour : retour = fin de l’absence si avant fin de journée
 
-        $dateRetour;
-        if ($end < $finJournee) {
-            $dateRetour = $end;
-        }else{
-            $dateRetour = clone $start;
-            $dateRetour->setTime(8,0);
-            $dateRetour->modify('+1 day');
+            if ($end < $finJournee) {
+                $dateRetour = clone $end;
+                if ($dateRetour->format('H:i:s') >= '12:30:00' && $dateRetour->format('H:i:s') <= '14:00:00') {
+                    $dateRetour->setTime(14, 0, 0);
+                }
+            } else {
+                $dateRetour = clone $start;
+                $dateRetour->setTime(8, 0, 0); // retour à 08:00
+
+                $dateRetour->modify('+1 day');
+                $day = $dateRetour->format('N');
+                if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
+                if ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
+            }
+        } else {
+            // Absence sur plusieurs jours : retour = lendemain matin
+            $dateRetour = clone $end;
+
+            if ($dateRetour->format('H:i:s') >= '17:00:00') {
+                $dateRetour->setTime(8,0,0);
+                $dateRetour->modify('+1 day');
+            }
+            else if ($dateRetour->format('H:i:s') >= '12:30:00' && $dateRetour->format('H:i:s') <= '14:00:00') {
+                $dateRetour->setTime(14, 0, 0);
+            }
+            // Ajuster pour week-end
             $day = $dateRetour->format('N');
+
             if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
             if ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
+
+
         }
-    } else {
-        // Absence sur plusieurs jours : retour = lendemain matin
-        $dateRetour = clone $end;
 
-        // Ajuster pour week-end
-        $day = $dateRetour->format('N');
 
-        if ($day == 6) $dateRetour->modify('+2 day'); // samedi → lundi
-        elseif ($day == 7) $dateRetour->modify('+1 day'); // dimanche → lundi
-
-        if ($dateRetour->format('H:i:s')<$fin)
-        $dateRetour->setTime(8, 0, 0); // retour à 08:00
+        return $dateRetour;
     }
-    echo ' . . . ' . $dateRetour->format("D, d M Y H:i:s") . '<br>';
-
-    return $dateRetour->format('D Y-m-d H:i:s');
-}
 
 // Tableau de tests : [dateDebut, dateFin, description]
 $tests = [
@@ -113,7 +123,8 @@ $tests = [
     ["Sat. 2025-11-15 08:00:00", "Sat. 2025-11-15 17:00:00", "Absence samedi complet"],
     ["Sun. 2025-11-16 08:00:00", "Sun. 2025-11-16 17:00:00", "Absence dimanche complet"],
     ["Sat. 2025-11-15 14:00:00", "Sun. 2025-11-16 17:00:00", "Week-end entier"],
-    ["Sun. 2025-11-16 15:30:00", "Mon. 2025-11-17 14:00:00", "Dimanche après-midi → lundi après-midi"]
+    ["Sun. 2025-11-16 15:30:00", "Mon. 2025-11-17 14:00:00", "Dimanche après-midi → lundi après-midi"],
+    ["Sun. 2025-11-16 15:30:00", "Mon. 2025-11-17 12:30:00", "Dimanche après-midi → lundi entre-midi"]
 
 ];
 
@@ -130,10 +141,10 @@ foreach ($tests as $t) {
     $dateRetour = calculerDateRetour($dateDebut, $dateFin);
 
     echo "<tr>
+            <td>{$desc}</td>
             <td>{$dateDebut}</td>
             <td>{$dateFin}</td>
-            <td>{$desc}</td>
-            <td>{$dateRetour}</td>
+            <td>{$dateRetour->format('D Y-m-d H:i:s')}</td>
             <td>{$end->format('N')}</td>
           </tr>";
 }
