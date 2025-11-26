@@ -65,8 +65,7 @@ try {
                     FROM matiere
                     JOIN absence USING(idMatiere)
                     LEFT JOIN account USING(idUser)
-                    LEFT JOIN proofexamine USING(idProof)
-                    WHERE 1=1";
+                    LEFT JOIN proofexamine USING(idProof)";
 
             //le .sql permet de rajouter une ligne dans le requête, dans cet exemple, elle ajoute la condition de la matiere
             if ($matiere && $matiere != 'no_mat') {

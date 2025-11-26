@@ -1,5 +1,5 @@
 <?php
-
+class CalculDateRetour{
 function calculerDateRetour(string $dateDebut, string $dateFin): string
 {
     $start = new DateTime($dateDebut);
@@ -48,4 +48,4 @@ function calculerDateRetour(string $dateDebut, string $dateFin): string
 
 
     return $dateRetour->format('Y-m-d H:i:s');
-}
+}}
