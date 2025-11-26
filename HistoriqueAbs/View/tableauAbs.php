@@ -52,12 +52,12 @@
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn() ?></td>
+                    <?php if ($abs->getBlocked()) { ?>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
-                    <td><?php if ($abs->getBlocked()) {
-                            echo "Non";
-                        } else {
-                            echo "Oui";
-                        } ?></td>
+                    <td style="color: red">Non
+                        <?php } else { ?>
+                    <td style="color: green">Oui
+                        <?php } ?></td>
                     <td>
                         <form method="post" action="../controller/detailsAbsences.php">
                             <input type="hidden" name="id" value="<?= $abs->getIdProof(); ?>">

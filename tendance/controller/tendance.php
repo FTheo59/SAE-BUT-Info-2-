@@ -61,7 +61,7 @@ try {
         } elseif ($role == 1) {
             $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn,
                            proofexamine.approved, proofexamine.blocked, proofexamine.idproof,
-                           matiere.nommatiere, absence.typecours, absence.controle, proofexamine.comment
+                           matiere.nommatiere, absence.typecours, absence.controle
                     FROM matiere
                     JOIN absence USING(idMatiere)
                     LEFT JOIN account USING(idUser)

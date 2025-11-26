@@ -154,7 +154,7 @@ values (24289450, 'INFFIS4-ANGLAIS (T3BUTINFFI-R4.05)'),
        (82647610, 'INFFAS4-COMPLEMENT WEB (T3BUTINFFA-R4.A.10)');
 
 
-CREATE TABLE HistoriqueFichier
+CREATE TABLE IF NOT EXISTS HistoriqueFichier
 (
     idFichier  serial primary key,
     nomFichier text      not null,
@@ -162,6 +162,3 @@ CREATE TABLE HistoriqueFichier
     dateImport timestamp not null default now()
 );
 --DROP TABLE historiquefichier;
-
-
-
