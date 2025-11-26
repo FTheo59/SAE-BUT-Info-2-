@@ -22,6 +22,7 @@ try {
     if ($_SESSION['role'] == 3) {
 
 
+
         // Use the student's own first and last name from the session
         $nom = $_SESSION["lname"];
         $prenom = $_SESSION["fname"];
