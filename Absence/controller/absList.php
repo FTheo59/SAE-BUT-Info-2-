@@ -143,7 +143,7 @@ try {
     }
 } catch (PDOException $e) {
     // Display a secure error message if a PDO exception occurs
-    echo "Erreur PDO : " . htmlspecialchars($e->getMessage());
+    echo "Erreur PDO : " . htmlspecialchars($e->getMessage());;
 }
 
 // Finally, load the view that displays the absence table
