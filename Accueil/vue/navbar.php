@@ -95,7 +95,7 @@ function navbar()
                     <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À valider</a>
-                <a href="../../HistoriqueAbs/controller/histAbsStudent.php" class="button dropbtn">Historique des désisions absences</a>
+                <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique des désisions absences</a>
                 <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance des absences</a>
                 </div>
                 <div class="inContainerR">
