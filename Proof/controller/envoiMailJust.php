@@ -5,7 +5,9 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 //Load Composer's autoloader (created by composer, not included with PHPMailer)
-require 'vendor/autoload.php';
+require '../PHPMailer-master/src/Exception.php';
+require '../PHPMailer-master/src/PHPMailer.php';
+require '../PHPMailer-master/src/SMTP.php';
 
 class Mail
 {
@@ -15,19 +17,20 @@ class Mail
         $mail = new PHPMailer(true);
 
         try {
-            //Server settings
-            $mail->SMTPDebug = SMTP::DEBUG_SERVER;                      //Enable verbose debug output
+            // Configure PHPMailer
+
+            // Set email content
+            //Server settings                   //Enable verbose debug output
             $mail->isSMTP();                                            //Send using SMTP
-            $mail->Host = 'smtp.example.com';                     //Set the SMTP server to send through
+            $mail->Host = 'smtp.gmail.com';                     //Set the SMTP server to send through
             $mail->SMTPAuth = true;                                   //Enable SMTP authentication
-            $mail->Username = 'user@example.com';                     //SMTP username
-            $mail->Password = 'sldkfgjhsldfkgjhsdlfkgjh';                               //SMTP password
+            $mail->Username = 'saebutinfo301@gmail.com'; // Compte de connexion
+            $mail->Password = 'xlfvpzyoyltmcqlz';        // Mot de passe d'application de saebutinfo301
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
             $mail->Port = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
-
             //Recipients
-            $mail->setFrom($_SESSION['email'], 'Sae301');
-            $mail->addAddress($_SESSION['email']);     //Add a recipient
+            $mail->setFrom('saebutinfo301@gmail.com', 'Sae301');
+            $mail->addAddress('EXEMPLEMAIL@gmail.com');     //Add a recipient
             $mail->isHTML(true);//Set email format to HTML
             $mail->CharSet = 'UTF-8';
             $mail->Subject = 'Envoie de justificatif';
@@ -57,7 +60,7 @@ class Mail
             $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
 
             $mail->send();
-            echo 'Message has been sent';
+            header('Location: ../../Accueil/controleur/Accueil.php');
         } catch
         (Exception $e) {
             echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
