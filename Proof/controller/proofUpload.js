@@ -1,8 +1,14 @@
+/**
+ * Ce script gère l'upload de fichiers justificatifs vers Supabase Storage.
+ * Il intercepte la soumission du formulaire, envoie les fichiers à Supabase,
+ * et remplit un champ caché avec les chemins des fichiers avant de soumettre le formulaire au serveur.
+ */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
 const form = document.querySelector('form[data-proof-upload]');
 if (!form) throw new Error('Formulaire with data-proof-upload introuvable.');
 
+// Récupération de la configuration et des données utilisateur depuis les attributs data- du formulaire
 const {
     supabaseUrl = 'https://meqgvgevblssxfgmlern.supabase.co',
     supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1lcWd2Z2V2Ymxzc3hmZ21sZXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MTcwNTAsImV4cCI6MjA3NDI5MzA1MH0.3WVzYc7VYWDS5182uNLiz3sR4OIvCHDKqUAII7HiIDM',
@@ -17,7 +23,7 @@ const fileInput = form.querySelector('#proof');
 const hiddenInput = form.querySelector('#justificatif_input');
 const submitBtn = form.querySelector('input[type="submit"][name="Soumettre"]');
 
-// Container for file list - ensure this exists in HTML or create it dynamically if not found
+// Container pour la liste des fichiers - s'assure qu'il existe ou le crée dynamiquement
 let fileListContainer = document.getElementById('selectedFilesList');
 if (!fileListContainer) {
     fileListContainer = document.createElement('div');
@@ -27,10 +33,11 @@ if (!fileListContainer) {
 
 let selectedFiles = [];
 
+// Écouteur sur le champ de fichier pour gérer la sélection
 fileInput.addEventListener('change', (e) => {
     const newFiles = Array.from(e.target.files);
     newFiles.forEach(file => {
-        // Avoid duplicates
+        // Évite les doublons en vérifiant le nom et la date de modification
         if (!selectedFiles.some(f => f.name === file.name && f.lastModified === file.lastModified)) {
             selectedFiles.push(file);
         }
@@ -39,6 +46,7 @@ fileInput.addEventListener('change', (e) => {
     fileInput.value = ''; // Reset input to allow selecting same file again
 });
 
+// Affiche la liste des fichiers sélectionnés dans l'interface
 function renderFiles() {
     fileListContainer.innerHTML = '';
     selectedFiles.forEach((file, index) => {
@@ -67,10 +75,12 @@ function renderFiles() {
     });
 }
 
+// Gestion de la soumission du formulaire
 form.addEventListener('submit', async (e) => {
-    // allow "Annuler" to work normally
+    // Permet au bouton "Annuler" de fonctionner normalement sans déclencher l'upload
     if (e.submitter && e.submitter.name === 'Annuler') return;
 
+    // Bloque la soumission standard pour gérer l'upload d'abord
     e.preventDefault();
 
     if (selectedFiles.length === 0) {
@@ -87,11 +97,13 @@ form.addEventListener('submit', async (e) => {
     const timestamp = Math.floor(Date.now() / 1000);
 
     try {
+        // Boucle d'upload pour chaque fichier sélectionné
         for (const file of selectedFiles) {
             const safeFileName = file.name.replace(/\s+/g, '-');
-            // Format: prenom.nom/timestamp-nomdufichier
+            // Format du chemin : prenom.nom/timestamp-nomdufichier
             const objectPath = `${prenom}.${nom}/${timestamp}-${safeFileName}`;
 
+            // Upload vers le bucket Supabase
             const { data, error } = await supabase.storage
                 .from(bucket)
                 .upload(objectPath, file, { cacheControl: '3600', upsert: false });
@@ -105,8 +117,10 @@ form.addEventListener('submit', async (e) => {
             uploadedPaths.push(objectPath);
         }
 
-        // Store paths as a comma-separated string
+        // Stocke les chemins des fichiers uploadés (séparés par des virgules) dans l'input caché
         hiddenInput.value = uploadedPaths.join(',');
+
+        // Soumet le formulaire au serveur PHP
         form.submit();
 
     } catch (error) {
