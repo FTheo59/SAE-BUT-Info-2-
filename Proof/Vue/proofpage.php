@@ -68,7 +68,7 @@
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
 
 
-    <input type="submit" value="Soumettre" name="Soumettre" onclick="document.getElementById('mailENVOIE').action='../controller/envoiMailJust.php'">
+    <input type="submit" value="Soumettre" name="Soumettre" onclick="document.getElementById('mailENVOIE').action='../../modele/envoiMailJust.php'">
 
 </form>
 <?php if ($_SESSION["role"] != 3) {?>
