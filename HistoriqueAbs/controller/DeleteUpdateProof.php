@@ -8,36 +8,30 @@ try {
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
-    $idProof = $_GET["idProof"];
-
-    if (isset($_GET['idProof'])) {
-        $idProof = $_GET['idProof']; // Récupère la valeur
-        echo "L'ID reçu est : " . htmlspecialchars($idProof);
-    } else {
-        echo "Aucun idProof reçu.";
+    if (isset($_POST['idProof'])) {
+        $idProof = $_POST['idProof'];
     }
-    // Requête SQL : récupère toutes les absences avec jointures sur les tables account et proofexamine
-    $stmt = $pdo->prepare("SELECT idabs FROM absence join proof USING (idProof) WHERE idproof=:idproof");
-    $stmt->bindParam(":idproof", $idProof);
-    $stmt->execute();
-    $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $idabs = $abss[0]["idabs"];
-    $upt = $pdo->prepare("Update absence SET idProof=null WHERE idabs=:idabs");
-    $upt->bindParam(":idabs", $idabs);
+    if (isset($_POST['idAbs']))
+    {
+        $idAbs = $_POST['idAbs'];
+    }
+
+    $upt = $pdo->prepare("Update absence SET idProof=null WHERE idabs=:idabs and idproof=:idproof");
+    $upt->bindParam(":idabs", $idAbs);
+    $upt->bindParam(":idproof", $idProof);
     $upt->execute();
 
-    $delete1 = $pdo->prepare("Update proofexamine set idproof=null WHERE idProof=:idproof");
+    print_r('passer');
+
+    $delete1 = $pdo->prepare("Update proofexamine set idproof=null WHERE idabs=:idabs and idproof=:idproof");
+    $delete1->bindParam(":idabs", $idAbs);
     $delete1->bindParam(":idproof", $idProof);
     $delete1->execute();
 
-    $delete1 = $pdo->prepare("DELETE FROM proof WHERE idProof=:idproof");
-    $delete1->bindParam(":idproof", $idProof);
-    $delete1->execute();
-
-
+    print_r('passer');
 } catch (PDOException $e) {
     echo $e->getMessage();
 }
 
-include_once "../View/tableauAbs.php";
+header("Location: ../controller/histAbs.php");

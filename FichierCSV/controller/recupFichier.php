@@ -105,8 +105,7 @@ if (isset($_POST["submition"])) {
             }
 
 
-
-            if ($ligne[23] == "Oui") {
+            if ($ligne[23] == "Oui" or $ligne[11] == "DS") {
                 $controle = true;
             } else {
                 $controle = false;
@@ -190,97 +189,6 @@ if (isset($_POST["submition"])) {
                                                  VALUES (DEFAULT, null, false, false, now(), :idabs) ");
                     $sql2->bindParam(":idabs", $idAbs, PDO::PARAM_INT);
                     $sql2->execute();
-                }
-
-                //Cas ou l'absence est justifié le jour même
-            } elseif (trim($ligne[17]) === "Absence justifiée") {
-
-                // Extraction date, heure début et durée
-                $dateStr = trim($ligne[8]);
-                $heureDebut = substr(trim($ligne[9]), 0, strpos($ligne[9], 'H'));
-                $minuteDebut = substr(trim($ligne[9]), strpos($ligne[9], 'H') + 1);
-                $heureDuree = substr(trim($ligne[10]), 0, strpos($ligne[10], 'H'));
-                $minuteDuree = substr(trim($ligne[10]), strpos($ligne[10], 'H') + 1);
-
-                //Date en Timestamp
-                $date = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut");
-                $date->modify("+{$heureDuree} hours");
-                $date->modify("+{$minuteDuree} minutes");
-                $dateFinAbsence = $date->format('d/m/Y H:i');
-
-                //Date en Timestamp
-                $dateStartSQL = DateTime::createFromFormat('d/m/Y H:i', "$dateStr $heureDebut:$minuteDebut")->format('Y-m-d H:i:s');
-                $dateEndSQL = DateTime::createFromFormat('d/m/Y H:i', $dateFinAbsence)->format('Y-m-d H:i:s');
-
-                //Récupération du motif et du commentaire
-                $motif = trim($ligne[18]);
-                $comment = trim($ligne[19]);
-
-
-                //Regarde si le justificatif existe dèja
-                $sql = $pdo->prepare("
-                    SELECT COUNT(*) 
-                    FROM absence join proof using(idproof) join proofexamine using(idproof)
-                    WHERE proof.datestart = :dateS 
-                      AND proof.dateend = :dateE 
-                      AND motif = :motif 
-                      AND iduser = :idUser
-                ");
-                $sql->bindParam(":dateS", $dateStartSQL);
-                $sql->bindParam(":dateE", $dateEndSQL);
-                $sql->bindParam(":motif", $motif);
-                $sql->bindParam(":idUser", $idUser);
-                $sql->execute();
-                $nb = $sql->fetchColumn();
-
-                //Si le justificatif n'existe pas
-                if ($nb == 0) {
-
-                    //Insertion du justificatif
-                    $sql2 = $pdo->prepare("INSERT into proof(idproof, datestart, dateend, motif, fileproof, comment, creationdate)
-                                        values (DEFAULT, :dateS, :dateE, :motif, null, :comment, now())
-                                        returning idproof");
-                    $sql2->bindParam(":dateS", $dateStartSQL);
-                    $sql2->bindParam(":dateE", $dateEndSQL);
-                    $sql2->bindParam(":motif", $motif);
-                    $sql2->bindParam(":comment", $comment);
-                    $sql2->execute();
-
-                    //Recupération de l'idProof
-                    $idu = $sql2->fetchColumn();
-
-
-
-                    //Insertion de l'absence avec le justificatif
-                    $sql4 = $pdo->prepare("INSERT INTO absence(datestart, dateend, idabs, iduser, idproof, datereturn, idmatiere, typecours, controle)
-                                                 VALUES (:dateS, :dateE, DEFAULT, :idUser, :idProof, :dateReturn, :idMatiere, :typecours, :controle)
-                                                 RETURNING idabs");
-
-                    $fr = new CalculDateRetour();
-
-                    $dateReturn = $fr->calculerDateRetour($dateStartSQL, $dateEndSQL);
-
-                    $sql4->bindParam(":dateReturn",$dateReturn);
-                    $sql4->bindParam(":dateS", $dateStartSQL);
-                    $sql4->bindParam(":dateE", $dateEndSQL);
-                    $sql4->bindParam(":idUser", $idUser, PDO::PARAM_INT);
-                    $sql4->bindParam(":idProof", $idu);
-                    $sql4->bindParam(":idMatiere", $selectIdMatiere, PDO::PARAM_INT);
-                    $sql4->bindParam(":typecours", $typeCours, PDO::PARAM_STR);
-                    $sql4->bindParam(":controle", $controle, PDO::PARAM_BOOL);
-                    $sql4->execute();
-                    $idAbs = $sql4->fetchColumn();
-
-
-                    //Insertion de ProofExamine
-                    $sql3 = $pdo->prepare("INSERT INTO proofexamine(idproofexamine, idproof, approved, blocked, date, idabs)
-                                            VALUES (DEFAULT, :idProof, true, true, now(), :idabs)");
-                    $sql3->bindParam(":idProof", $idu);
-                    $sql3->bindParam(":idabs", $idAbs, PDO::PARAM_INT);
-                    $sql3->execute();
-
-
-
                 }
             }
         }

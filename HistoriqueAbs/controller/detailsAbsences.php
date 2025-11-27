@@ -30,7 +30,7 @@ require_once "../../init.php"; ?>
         }
 
         $stmt = $conn->prepare("
-        SELECT absence.idabs,absence.datestart,absence.dateend,absence.datereturn,matiere.nommatiere,absence.typecours,absence.controle,proof.comment,proofexamine.approved
+        SELECT absence.idabs as idAbs,absence.datestart,absence.dateend,absence.datereturn,matiere.nommatiere,absence.typecours,absence.controle,proof.comment,proofexamine.approved, absence.idproof
         FROM proofexamine JOIN absence ON absence.idAbs = proofexamine.idAbs
         RIGHT JOIN proof ON proof.idProof = absence.idProof 
         JOIN matiere ON matiere.idMatiere = absence.idMatiere
@@ -48,7 +48,7 @@ require_once "../../init.php"; ?>
     $comment = ' ';
     ?>
     <h2>Justification d’absence</h2>
-    <form method="post" action="detailsAbsences.php">
+    <form method="post" action="DeleteUpdateProof.php">
         <table>
             <thead>
             <tr>
@@ -64,7 +64,6 @@ require_once "../../init.php"; ?>
             </thead>
             <tbody>
             <?php $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
-
 
             foreach ($res as $row) { ?>
                 <tr>
@@ -99,8 +98,12 @@ require_once "../../init.php"; ?>
                     <?php } else { ?>
                         <td style="background: rgba(255,0,0,0.33)"><?= 'non' ?></td>
                     <?php } ?>
-                    <td><?= $row["controle"] ? 'Oui' : 'Non'; ?></td>
-                    <td><button><a href="DeleteUpdateProof.php">abs</a></button></td>
+                    <td><?= $row["controle"] ? 'Oui' : 'Non'; print_r($row['idabs'])?></td>
+                    <td>
+                        <input type="hidden" name="idProof" value="<?= $row['idproof'] ?>">
+                        <input type="hidden" name="idAbs" value="<?= $row['idabs'] ?>">
+                        <button type="submit">Renvoie</button>
+                    </td>
                 </tr>
             <?php } ?>
             </tbody>
