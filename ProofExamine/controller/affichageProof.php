@@ -1,5 +1,15 @@
 <?php
-require_once "../../init.php"; ?>
+require_once "../../init.php";
+
+include "../../gestionDroits.php";
+
+
+if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
+    header('Location: ../../Accueil/controleur/Accueil.php');
+    exit;
+}
+
+?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/html">
 <head>

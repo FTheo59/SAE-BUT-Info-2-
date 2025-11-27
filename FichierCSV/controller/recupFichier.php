@@ -15,6 +15,13 @@ et de les insérer dans la base de donnée
 
 */
 
+if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
+    header('Location: ../../Accueil/controleur/Accueil.php');
+    exit;
+}
+
+
+
 $pdoc = new InfosBDD();
 $pdo = $pdoc->connexion();
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); // pour voir les erreurs
