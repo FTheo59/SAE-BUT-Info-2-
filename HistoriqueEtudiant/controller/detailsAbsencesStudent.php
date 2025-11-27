@@ -1,5 +1,14 @@
 <?php
-require_once "../../init.php"; ?>
+require_once "../../init.php";
+require_once "../../gestionDroits.php";
+
+
+if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
+    header('Location: ../../Accueil/controleur/Accueil.php');
+    exit;
+}
+
+?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/html">
 <head>
@@ -19,7 +28,7 @@ require_once "../../init.php"; ?>
     try {
         include_once "../../modele/Absence.php";
         include "../../InfosBDD.php";
-        include "../../gestionDroits.php";
+
 
         $pdo = new InfosBDD();
         $conn = $pdo->connexion();
@@ -50,7 +59,7 @@ require_once "../../init.php"; ?>
     $comment = ' ';
     ?>
     <h2>Justification d’absence</h2>
-    <form method="post" action="detailsAbsences.php">
+    <form method="post" action="detailsAbsencesStudent.php">
         <table>
             <thead>
             <tr>
@@ -105,7 +114,7 @@ require_once "../../init.php"; ?>
 
 
     </form>
-    <button onclick="window.location.href='../controller/histAbs.php'">
+    <button onclick="window.location.href='../controller/histAbsStudent.php'">
         Retour
     </button>
 

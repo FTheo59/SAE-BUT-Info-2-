@@ -4,15 +4,17 @@ include_once "../../modele/Absence.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
-$hostDBB = new InfosBDD();
-$host = $hostDBB->getHost();
-$dbname = $hostDBB->getDBname();
-$user = $hostDBB->getUser();
-$password = $hostDBB->getPassword();
+
+if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
+    header('Location: ../../Accueil/controleur/Accueil.php');
+    exit;
+}
+
+
 
 try {
-    $conn = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $hostDBB = new InfosBDD();
+    $conn = $hostDBB->connexion();
 
     // Retrieve form input values (if provided) for first and last name
     $nom = $_POST["nom"] ?? '';
@@ -20,7 +22,6 @@ try {
 
     // If the logged-in user has the "student" role (role = 3)
     if ($_SESSION['role'] == 3) {
-
 
 
         // Use the student's own first and last name from the session
@@ -143,7 +144,7 @@ try {
     }
 } catch (PDOException $e) {
     // Display a secure error message if a PDO exception occurs
-    echo "Erreur PDO : " . htmlspecialchars($e->getMessage());;
+    echo "Erreur PDO : " . htmlspecialchars($e->getMessage());
 }
 
 // Finally, load the view that displays the absence table

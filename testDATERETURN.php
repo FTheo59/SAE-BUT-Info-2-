@@ -1,5 +1,7 @@
 <?php
 
+
+    echo $_SERVER['PHP_SELF'];
     /*
         Faire ceci en mode PHPUnit
      */

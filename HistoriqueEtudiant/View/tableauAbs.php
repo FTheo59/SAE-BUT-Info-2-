@@ -60,7 +60,7 @@
                             echo "Oui";
                         } ?></td>
                     <td>
-                        <form method="post" action="../controller/detailsAbsences.php">
+                        <form method="post" action="../controller/detailsAbsencesStudent.php">
                             <input type="hidden" name="id" value="<?= $abs->getIdProof(); ?>">
                             <button type="submit" name="justification">Details</button>
                         </form>

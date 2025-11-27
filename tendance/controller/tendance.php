@@ -5,11 +5,15 @@ include_once "../../modele/Matiere.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
-$infos = new InfosBDD();
+if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
+    header('Location: ../../Accueil/controleur/Accueil.php');
+    exit;
+}
+
 
 try {
-    $conn = new PDO("pgsql:host={$infos->getHost()};dbname={$infos->getDBname()}", $infos->getUser(), $infos->getPassword());
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $infos = new InfosBDD();
+    $conn = $infos->connexion();
     $stmt_mat = $conn->query("SELECT nommatiere FROM matiere");
     $matieres = [];
     while ($row = $stmt_mat->fetch(PDO::FETCH_ASSOC)) $matieres[] = new Matiere($row['nommatiere']);
