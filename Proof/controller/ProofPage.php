@@ -2,13 +2,6 @@
 require "../../init.php";
 include "../../InfosBDD.php";
 include "../../modele/CalculDateRetour.php";
-include "../../gestionDroits.php";
-
-
-if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['user']['role'])) {
-    header('Location: ../../Accueil/controleur/Accueil.php');
-    exit;
-}
 
 try {
     $pdoc = new InfosBDD();

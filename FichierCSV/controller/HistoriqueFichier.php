@@ -5,20 +5,18 @@ require_once "../../modele/Historique.php";
 require_once "../../InfosBDD.php";
 require_once "../../gestionDroits.php";
 
-
-
-
-if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['user']['role'])) {
-    header('Location: ../../Accueil/controleur/Accueil.php');
-    exit;
-}
+$hostDBB = new InfosBDD();
+$host = $hostDBB->getHost();
+$dbname = $hostDBB->getDBname();
+$user = $hostDBB->getUser();
+$password = $hostDBB->getPassword();
 
 $hist = [];
 $erreur = false;
 
 try {
-    $hostDBB = new InfosBDD();
-    $pdo = $hostDBB->connexion();
+    $pdo = new PDO("pgsql:host=$host;dbname=$dbname", $user, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     // ✅ Vérifie la session avant la requête
     if (!isset($_SESSION["idUser"])) {
