@@ -1,6 +1,6 @@
 <?php
 require_once "../../init.php";
-include "../../gestionDroits.php";
+require_once "../../gestionDroits.php";
 
 
 if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
@@ -28,7 +28,7 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
     try {
         include_once "../../modele/Absence.php";
         include "../../InfosBDD.php";
-        include "../../gestionDroits.php";
+
 
         $pdo = new InfosBDD();
         $conn = $pdo->connexion();
