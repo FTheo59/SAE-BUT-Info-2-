@@ -19,7 +19,7 @@
 <body>
 <main>
 
-<form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data">
+<form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data" id="mailENVOIE">
     <label>Date début :</label>
     <input type="datetime-local" name="dateDebut" required>
 
@@ -68,7 +68,7 @@
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
 
 
-    <input type="submit" value="Soumettre" name="Soumettre">
+    <input type="submit" value="Soumettre" name="Soumettre" onclick="document.getElementById('mailENVOIE').action='../controller/envoiMailJust.php'">
 
 </form>
 <?php if ($_SESSION["role"] != 3) {?>

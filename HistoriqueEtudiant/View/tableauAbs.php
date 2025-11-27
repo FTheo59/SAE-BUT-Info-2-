@@ -41,7 +41,7 @@
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn() ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
-                    <td>
+                    <td >
                         <?php
 
                         if (empty($abs->getIdProof())) {
