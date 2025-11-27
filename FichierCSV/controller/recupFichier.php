@@ -69,8 +69,10 @@ if (isset($_POST["submition"])) {
         $insertHistorique->execute();
 
 
+
         // Pour toutes les lignes du fichier
         for ($i = 1; $i < count($data); $i++) {
+
 
             //Ligne regarder
             $ligne = $data[$i];
@@ -200,7 +202,6 @@ if (isset($_POST["submition"])) {
             }
         }
     }
-
 }
 
 if ($erreur): ?>
