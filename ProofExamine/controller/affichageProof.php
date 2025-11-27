@@ -29,7 +29,6 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
 try {
     include_once "../../modele/Absence.php";
     include "../../InfosBDD.php";
-    include "../../gestionDroits.php";
 
     $pdo = new InfosBDD();
     $conn = $pdo->connexion();

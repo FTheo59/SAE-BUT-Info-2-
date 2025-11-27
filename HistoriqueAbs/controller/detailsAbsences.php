@@ -29,7 +29,6 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
     try {
         include_once "../../modele/Absence.php";
         include "../../InfosBDD.php";
-        include "../../gestionDroits.php";
 
         $pdo = new InfosBDD();
         $conn = $pdo->connexion();
@@ -108,7 +107,7 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
                     <?php } else { ?>
                         <td style="background: rgba(255,0,0,0.33)"><?= 'non' ?></td>
                     <?php } ?>
-                    <td><?= $row["controle"] ? 'Oui' : 'Non'; print_r($row['idabs'])?></td>
+                    <td><?= $row["controle"] ? 'Oui' : 'Non'?></td>
                     <td>
                         <input type="hidden" name="idProof" value="<?= $row['idproof'] ?>">
                         <input type="hidden" name="idAbs" value="<?= $row['idabs'] ?>">

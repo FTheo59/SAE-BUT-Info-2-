@@ -35,7 +35,7 @@ require_once "../../init.php"; ?>
         <input type="submit" name="recherche" value="Rechercher">
     </form>
     <?php } ?>
-    <p>Voici la liste de vos absences :</p>
+    <p>Voici la liste de toutes les absences :</p>
 
 
     <?php if (empty($absences)) { ?>

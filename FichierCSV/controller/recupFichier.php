@@ -152,7 +152,7 @@ if (isset($_POST["submition"])) {
                 $sql = $pdo->prepare("
                     SELECT COUNT(*) 
                     FROM absence
-                    WHERE datestart = :dateS AND dateend = :dateE and iduser = :idUser and idproof is null
+                    WHERE datestart = :dateS AND dateend = :dateE and iduser = :idUser
                 ");
                 $sql->bindParam(":dateS", $dateStartSQL);
                 $sql->bindParam(":dateE", $dateEndSQL);

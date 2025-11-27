@@ -27,7 +27,7 @@ class Historique
     public function setIdHistorique($idHistorique) { $this->idHistorique = $idHistorique; }
 
     public function getDateHistorique() {
-        $date = new DateTime($this->datestart);
+        $date = new DateTime($this->dateHistorique);
         $day = $date->format('d');
         $month = $this->months[(int)$date->format('m')];
         $year = $date->format('Y');

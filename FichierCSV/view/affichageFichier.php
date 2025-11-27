@@ -44,7 +44,7 @@
                     <td><?= htmlspecialchars($row->getLnameFichier()) ?></td>
                     <td><?= htmlspecialchars($row->getFnameFichier()) ?></td>
                     <td><?= htmlspecialchars($row->getNomFichier()) ?></td>
-                    <td><?= htmlspecialchars($row->getDateHistorique()) ?></td>
+                    <td><?= $row->getDateHistorique() ?></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>

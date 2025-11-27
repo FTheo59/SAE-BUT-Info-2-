@@ -103,7 +103,11 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
                         echo "$day $month $year $hourMinute"; ?></td>
                     <td><?= $row["nommatiere"]; ?></td>
                     <td><?= $row["typecours"]; ?></td>
-                    <td><?= $row["approved"] ? 'Oui' : 'Non'; ;?></td>
+                    <?php if ($row["approved"]) { ?>
+                        <td style="background: rgba(140,255,0,0.33);"><?= 'Oui';?></td>
+                    <?php } else { ?>
+                        <td style="background: rgba(255,0,0,0.33)"><?= 'non' ?></td>
+                    <?php } ?>
                     <td><?= $row["controle"] ? 'Oui' : 'Non'; ?></td>
                 </tr>
             <?php } ?>
