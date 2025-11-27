@@ -18,7 +18,8 @@ try {
         $dateFin = str_replace("T", " ", $_POST['dateFin']) . ":00";
         $motif = ($_POST['motif'] === "Autre" && !empty($_POST['autreOption'])) ? $_POST['autreOption'] : $_POST['motif'];
         $description = $_POST['description'];
-        $justificatif = $_FILES['proof']['name'];
+        // Retrieve paths from hidden input
+        $justificatif = isset($_POST['justificatif_path']) ? $_POST['justificatif_path'] : '';
 
         // --- Détecter si justification trop tardive (>2 jours) ---
         $now = new DateTime();

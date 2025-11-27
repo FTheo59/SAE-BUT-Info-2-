@@ -19,7 +19,10 @@
 <body>
 <main>
 
-<form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data">
+<form method="post" action="../controller/ProofPage.php" enctype="multipart/form-data" 
+      data-proof-upload 
+      data-prenom="<?php echo $_SESSION['fname']; ?>" 
+      data-nom="<?php echo $_SESSION['lname']; ?>">
     <label>Date début :</label>
     <input type="datetime-local" name="dateDebut" required>
 
@@ -62,7 +65,8 @@
 
 
     <label>Justificatif :</label><p style="color: red; font-size: 11px">*pdf seulement compris, convertis ton image en pdf :<a href="https://www.freepdfconvert.com/fr">ici</a></p>
-    <input type="file" name="proof" id="proof"><br>
+    <input type="file" name="proof[]" id="proof" multiple><br>
+    <input type="hidden" name="justificatif_path" id="justificatif_input">
 
     <label for="description">Description :</label><br>
     <textarea name="description" id="description" placeholder="Obligatoire si 'Autre'"></textarea>
@@ -71,6 +75,7 @@
     <input type="submit" value="Soumettre" name="Soumettre">
 
 </form>
+<script type="module" src="../controller/proofUpload.js"></script>
 <?php if ($_SESSION["role"] != 3) {?>
     <a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
 <?php }?>
