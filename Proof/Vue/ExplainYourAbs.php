@@ -14,6 +14,9 @@
 <body>
 
 <main class="containermain">
+    <h1><a href="../controller/ProofPage.php">Revenir en arrière.</a></h1>
+
+
     <h1>Comment justifier une absence</h1>
     <p>Voici la procédure à suivre pour justifier correctement une absence conformément au règlement intérieur de l’IUT.</p>
 

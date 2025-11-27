@@ -70,6 +70,10 @@
 
     <input type="submit" value="Soumettre" name="Soumettre">
 
+    <p class="security-msg">
+        <a href="../Vue/ExplainYourAbs.php">Comment faire son absence</a>
+    </p>
+
 </form>
 <?php if ($_SESSION["role"] != 3) {?>
     <a href="../../Absence/controller/absList.php"><button name="Annuler">Annuler</button></a>
