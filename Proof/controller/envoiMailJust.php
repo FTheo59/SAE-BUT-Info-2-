@@ -1,91 +1,71 @@
 <?php
-require_once '../../modele/AccountM.php';
-require_once '../PHPMailer-master/src/Exception.php';
-require_once '../PHPMailer-master/src/PHPMailer.php';
-require_once '../PHPMailer-master/src/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-class AccountC
-{
+//Load Composer's autoloader (created by composer, not included with PHPMailer)
+require 'vendor/autoload.php';
 
-    public function handleForgotPassword()
+class Mail
+{
+    public function envoie()
     {
-        $this->sendResetEmail($_SESSION['email']);
-    }
+        //Create an instance; passing `true` enables exceptions
+        $mail = new PHPMailer(true);
 
-private
-function generateRandomPassword()
-{
-    return mt_rand(100000, 999999);
-}
+        try {
+            //Server settings
+            $mail->SMTPDebug = SMTP::DEBUG_SERVER;                      //Enable verbose debug output
+            $mail->isSMTP();                                            //Send using SMTP
+            $mail->Host = 'smtp.example.com';                     //Set the SMTP server to send through
+            $mail->SMTPAuth = true;                                   //Enable SMTP authentication
+            $mail->Username = 'user@example.com';                     //SMTP username
+            $mail->Password = 'sldkfgjhsldfkgjhsdlfkgjh';                               //SMTP password
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
+            $mail->Port = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
 
-private
-function sendResetEmail($email)
-{
-    $mail = new PHPMailer(true);
+            //Recipients
+            $mail->setFrom($_SESSION['email'], 'Sae301');
+            $mail->addAddress($_SESSION['email']);     //Add a recipient
+            $mail->isHTML(true);//Set email format to HTML
+            $mail->CharSet = 'UTF-8';
+            $mail->Subject = 'Envoie de justificatif';
+            $mail->Body = '
+        
+        <style>
+            .mdp{
+                color: darkgrey;
+                background: darkgrey;
+                width: fit-content;
+                padding: 2px;
+                border-radius: 5px;
+            }
+    
+            .mdp:hover{
+                color: black;
+                background: white;
+            }
+        </style>
+    <body>
+        <p>Bonjour, vous avez envoyé un justification. Elle a bien été envoyé avec succès.
+        </p>
+        <p>Cordialement,</p>
+        <p>Stage UPHF</p>
+    </body>
+        ';
+            $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
 
-    try {
-        // Configure PHPMailer
-        $mail->isSMTP();
-        $mail->SMTPAuth = true;
-        $mail->Host = 'smtp.gmail.com';
-        $mail->Username = 'ndontsendanything@gmail.com';
-        $mail->Password = 'mxolqonpixsfvhkg';
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port = 465;
-
-        // Set email content
-        $mail->setFrom($email, 'Sae301');
-        $mail->addAddress($email, 'Sae301');
-        $mail->isHTML(true);
-        $mail->CharSet = 'UTF-8';
-        $mail->Subject = "Envoie de justificatif";
-        $mail->Body = $this->getEmailBody();
-
-        return $mail->send();
-    } catch (Exception $e) {
-        return false;
-    }
-}
-
-private
-function getEmailBody()
-{
-    // Email body HTML content
-    return "
-    <style>
-        .mdp{
-            color: darkgrey;
-            background: darkgrey;
-            width: fit-content;
-            padding: 2px;
-            border-radius: 5px;
+            $mail->send();
+            echo 'Message has been sent';
+        } catch
+        (Exception $e) {
+            echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
         }
-
-        .mdp:hover{
-            color: black;
-            background: white;
-        }
-    </style>
-<body>
-    <p>Bonjour, votre justificatif a été envoyé avec succès!<br>Date d'envoie : " . now() . "</p>
-
-    <p>Cordialement,</p>
-    <p>Stage UPHF</p>
-</body>
-";
+    }
 }
 
-private
-function setMessage($message, $type)
-{
-    setcookie("popupmsg", $message, time() + 3, "/");
-    setcookie("popuptype", $type, time() + 3, "/");
-}
-}
+$controller = new Mail();
+$controller->envoie();
 
-// Usage
-$controller = new AccountC();
-$controller->handleForgotPassword();
+?>
