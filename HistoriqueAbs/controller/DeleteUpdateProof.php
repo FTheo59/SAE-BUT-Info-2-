@@ -30,7 +30,7 @@ try {
 
     print_r('passer');
 
-    $delete1 = $pdo->prepare("Update proofexamine set idproof=null WHERE idabs=:idabs and idproof=:idproof");
+    $delete1 = $pdo->prepare("Update proofexamine set idproof=null, blocked= false WHERE idabs=:idabs and idproof=:idproof");
     $delete1->bindParam(":idabs", $idAbs);
     $delete1->bindParam(":idproof", $idProof);
     $delete1->execute();
