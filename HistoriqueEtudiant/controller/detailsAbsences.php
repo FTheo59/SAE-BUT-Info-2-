@@ -1,14 +1,5 @@
 <?php
-require_once "../../init.php";
-include "../../gestionDroits.php";
-
-
-if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['user']['role'])) {
-    header('Location: ../../Accueil/controleur/Accueil.php');
-    exit;
-}
-
-?>
+require_once "../../init.php"; ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/html">
 <head>
@@ -59,7 +50,7 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
     $comment = ' ';
     ?>
     <h2>Justification d’absence</h2>
-    <form method="post" action="detailsAbsencesStudent.php">
+    <form method="post" action="detailsAbsences.php">
         <table>
             <thead>
             <tr>
@@ -114,7 +105,7 @@ if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SE
 
 
     </form>
-    <button onclick="window.location.href='histAbsStudent.php'">
+    <button onclick="window.location.href='../controller/histAbs.php'">
         Retour
     </button>
 
