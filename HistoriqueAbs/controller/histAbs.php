@@ -4,7 +4,7 @@ include_once "../../modele/ProofAValide.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
-if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['user']['role'])) {
+if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
     header('Location: ../../Accueil/controleur/Accueil.php');
     exit;
 }
