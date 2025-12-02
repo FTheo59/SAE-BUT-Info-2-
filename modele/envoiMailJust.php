@@ -24,11 +24,18 @@ class Mail
             $mail->Port = 465;
             //Recipients
             $mail->setFrom('saebutinfo301@gmail.com', 'Sae301');
-            $mail->addAddress($mailS);
+            $mail->addAddress('oliviermirouan59@gmail.com');
             $mail->isHTML(true);
             $mail->CharSet = 'UTF-8';
             $mail->Subject = 'Envoie de justificatif';
             $mail->Body = $message;
+            $mail -> SMTPOptions = array(
+                'ssl' => array(
+                    'verify_peer' => false,
+                    'verify_peer_name' => false,
+                    'allow_self_signed' => true
+                )
+            );
 
             $mail->send();
             header('Location: ../Accueil/controleur/Accueil.php');

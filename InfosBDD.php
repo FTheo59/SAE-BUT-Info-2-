@@ -1,18 +1,18 @@
 <?php
 
 class InfosBDD{
-    private $host="aws-1-eu-west-3.pooler.supabase.com";
-    private $dbname="postgres";
-    private $user="postgres.meqgvgevblssxfgmlern";
-    private $password="mW2iIAfjVXiKjk9v";
-    private $port = 6543;
+//    private $host="aws-1-eu-west-3.pooler.supabase.com";
+//    private $dbname="postgres";
+//    private $user="postgres.meqgvgevblssxfgmlern";
+//    private $password="mW2iIAfjVXiKjk9v";
+//    private $port = 6543;
 
 
-//    private $host="iutinfo-sgbd.uphf.fr";
-//    private $dbname="iutinfo369";
-//    private $password="TAbyIrCd";
-//    private $user = 'iutinfo369';
-//    private $port = 5432;
+    private $host="iutinfo-sgbd.uphf.fr";
+    private $dbname="iutinfo369";
+    private $password="TAbyIrCd";
+    private $user = 'iutinfo369';
+    private $port = 5432;
 
     public function getPort(): int
     {
