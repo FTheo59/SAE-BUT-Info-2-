@@ -29,26 +29,36 @@
 <?php else: ?>
     <h2>Historique de vos fichiers importés</h2>
     <div class="scrollable-table">
-        <table border="1" cellpadding="8" cellspacing="0">
-            <thead>
-            <tr>
-                <th>Nom</th>
-                <th>Prénom</th>
-                <th>Nom du fichier</th>
-                <th>Date d’import</th>
-            </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($hist as $row): ?>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
                 <tr>
-                    <td><?= htmlspecialchars($row->getLnameFichier()) ?></td>
-                    <td><?= htmlspecialchars($row->getFnameFichier()) ?></td>
-                    <td><?= htmlspecialchars($row->getNomFichier()) ?></td>
-                    <td><?= $row->getDateHistorique() ?></td>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Nom du fichier</th>
+                    <th>Date d’import</th>
+                    <th>Details</th>
                 </tr>
-            <?php endforeach; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                <?php foreach ($hist as $row){?>
+                    <tr>
+                        <td><?= htmlspecialchars($row->getLnameFichier()) ?></td>
+                        <td><?= htmlspecialchars($row->getFnameFichier()) ?></td>
+                        <td><?= htmlspecialchars($row->getNomFichier()) ?></td>
+                        <td><?= $row->getDateHistorique() ?></td>
+
+                        <td>
+                            <form action="../controller/DetailsHistorique.php" method="post">
+                                <input type="hidden" name="DateImport" value="<?= $row->getDateHistorique() ?>">
+                                <input type="hidden" name="idFichier" value="<?= $row->getIdHistorique() ?>">
+                                <button type="submit" name="Détails" value="Détails">Détails</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                <?php } ?>
+                </tbody>
+            </table>
     </div>
 <?php endif; ?>
 

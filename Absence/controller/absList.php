@@ -54,6 +54,7 @@ try {
                         FROM absence  join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
+                        where datereturn is not null
                         ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
             }
@@ -64,7 +65,7 @@ try {
                         FROM absence  join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
-                        WHERE similarity(fname,:prenom) > 0.3
+                        WHERE similarity(fname,:prenom) > 0.3 and datereturn is not null
                         ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":prenom", $prenom);
@@ -76,7 +77,7 @@ try {
                         FROM absence  join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
-                        WHERE similarity(lname,:nom) > 0.3
+                        WHERE similarity(lname,:nom) > 0.3 and datereturn is not null
                         ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
@@ -87,7 +88,7 @@ try {
                         FROM absence join matiere USING (idMatiere)
                         LEFT JOIN account USING (idUser) 
                         LEFT JOIN proofexamine USING (idProof)
-                        WHERE similarity(fname,:prenom) > 0.3 AND similarity(lname,:nom) > 0.3
+                        WHERE similarity(fname,:prenom) > 0.3 AND similarity(lname,:nom) > 0.3 and datereturn is not null
                         ORDER BY datestart, dateend desc";
                 $stmt = $conn->prepare($sql);
                 $stmt->bindParam(":nom", $nom);
@@ -106,6 +107,7 @@ try {
                 FROM absence  join matiere USING (idMatiere)
                 LEFT JOIN account USING (idUser) 
                 LEFT JOIN proofexamine USING (idProof)
+                where datereturn is not null
                 ORDER BY datestart, dateend desc
             ");
             $stmt->execute();
