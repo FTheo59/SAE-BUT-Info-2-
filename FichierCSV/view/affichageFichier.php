@@ -13,7 +13,7 @@
     ?>
 </head>
 <body>
-
+<main>
 <div class="import-section">
     <form method="post" action="../controller/recupFichier.php" enctype="multipart/form-data">
         <label>Veuillez insérer un fichier CSV :</label>
@@ -51,7 +51,7 @@
         </table>
     </div>
 <?php endif; ?>
-
+</main>
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();
