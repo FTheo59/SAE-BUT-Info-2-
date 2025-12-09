@@ -162,3 +162,9 @@ CREATE TABLE IF NOT EXISTS HistoriqueFichier
     dateImport timestamp not null default now()
 );
 --DROP TABLE historiquefichier;
+
+SELECT a.email
+FROM Absence ab
+         JOIN Account a ON a.idUser = ab.idUser
+WHERE ab.idAbs = :id
+LIMIT 1;

@@ -88,8 +88,8 @@ try {
 
 
 
-        header("location: ../../Accueil/controleur/Accueil.php");
-        exit();
+        //header("location: ../../Accueil/controleur/Accueil.php");
+        //exit();
 
     }
 
