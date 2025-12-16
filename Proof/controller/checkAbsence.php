@@ -30,6 +30,8 @@ try {
     
     $count = $sql->fetchColumn();
 
+    file_put_contents('debug_absence.log', date('Y-m-d H:i:s') . " - User: $idUser, Start: $dateDebut, End: $dateFin, Count: $count\n", FILE_APPEND);
+
     echo json_encode(['exists' => $count > 0]);
 
 } catch (Exception $e) {
