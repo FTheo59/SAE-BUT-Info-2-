@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.13.xsd">
+
+    <!-- Theo.Lagneau:1 - création des tables principales -->
+
+    <changeSet id="1" author="Theo.Lagneau">
+        <createTable tableName="account">
+            <column name="iduser" type="serial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="email" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="fname" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="lname" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="account"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="2" author="Theo.Lagneau">
+        <createTable tableName="proof">
+            <column name="idproof" type="serial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="datestart" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dateend" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="motif" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="fileproof" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="text"/>
+            <column name="creationdate" type="timestamp" defaultValueComputed="NOW()">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="proof"/>
+        </rollback>
+    </changeSet>
+
+    <!-- ALTER TABLE Proof: rendre fileProof et comment NULLABLE -->
+    <changeSet id="3" author="Theo.Lagneau">
+        <dropNotNullConstraint tableName="proof"
+                               columnName="fileproof"
+                               columnDataType="text"/>
+        <dropNotNullConstraint tableName="proof"
+                               columnName="comment"
+                               columnDataType="text"/>
+        <rollback>
+            <addNotNullConstraint tableName="proof"
+                                  columnName="fileproof"
+                                  columnDataType="text"/>
+            <addNotNullConstraint tableName="proof"
+                                  columnName="comment"
+                                  columnDataType="text"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="4" author="Theo.Lagneau">
+        <createTable tableName="matiere">
+            <column name="idmatiere" type="int">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nommatiere" type="text">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="matiere"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="5" author="Theo.Lagneau">
+        <createTable tableName="absence">
+            <column name="datestart" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="dateend" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="idabs" type="serial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="iduser" type="int">
+                <constraints nullable="false"
+                             foreignKeyName="fk_absence_account"
+                             referencedTableName="account"
+                             referencedColumnNames="iduser"/>
+            </column>
+            <column name="idproof" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_absence_proof"
+                             referencedTableName="proof"
+                             referencedColumnNames="idproof"/>
+            </column>
+            <column name="datereturn" type="timestamp"/>
+            <column name="idmatiere" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_absence_matiere"
+                             referencedTableName="matiere"
+                             referencedColumnNames="idmatiere"/>
+            </column>
+            <column name="typecours" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="controle" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="absence"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="6" author="Theo.Lagneau">
+        <createTable tableName="proofexamine">
+            <column name="idproofexamine" type="serial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="idproof" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_proofexamine_proof"
+                             referencedTableName="proof"
+                             referencedColumnNames="idproof"/>
+            </column>
+            <column name="approved" type="boolean"/>
+            <column name="blocked" type="boolean" defaultValueBoolean="false"/>
+            <column name="date" type="timestamp"/>
+            <column name="idabs" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_proofexamine_absence"
+                             referencedTableName="absence"
+                             referencedColumnNames="idabs"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="proofexamine"/>
+        </rollback>
+    </changeSet>
+
+    <!-- Student et Teacher -->
+    <changeSet id="7" author="Theo.Lagneau">
+        <createTable tableName="student">
+            <column name="ide" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="iduser" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_student_account"
+                             referencedTableName="account"
+                             referencedColumnNames="iduser"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="student"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="8" author="Theo.Lagneau">
+        <createTable tableName="teacher">
+            <column name="idt" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="iduser" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_teacher_account"
+                             referencedTableName="account"
+                             referencedColumnNames="iduser"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="teacher"/>
+        </rollback>
+    </changeSet>
+
+    <!-- Extension pg_trgm (en SQL brut, spécifique PostgreSQL) -->
+    <changeSet id="9" author="Theo.Lagneau" dbms="postgresql">
+        <sql>CREATE EXTENSION IF NOT EXISTS pg_trgm;</sql>
+        <rollback>
+            <sql>DROP EXTENSION IF EXISTS pg_trgm;</sql>
+        </rollback>
+    </changeSet>
+
+    <!-- Theo.Lagneau:2 - insertion des comptes initiaux -->
+    <changeSet id="10" author="Theo.Lagneau" context="data">
+        <insert tableName="account">
+            <column name="iduser" valueNumeric="-4"/>
+            <column name="email" value="mirouan.olivier@uphf.fr"/>
+            <column name="fname" value="Mirouan"/>
+            <column name="lname" value="Olivier"/>
+            <column name="role" valueNumeric="3"/>
+        </insert>
+        <insert tableName="account">
+            <column name="iduser" valueNumeric="-5"/>
+            <column name="email" value="theo.lagneau@uphf.fr"/>
+            <column name="fname" value="Theo"/>
+            <column name="lname" value="Lagneau"/>
+            <column name="role" valueNumeric="3"/>
+        </insert>
+        <insert tableName="account">
+            <column name="iduser" valueNumeric="-6"/>
+            <column name="email" value="matthis.lustremant@uphf.fr"/>
+            <column name="fname" value="Matthis"/>
+            <column name="lname" value="Lustremant"/>
+            <column name="role" valueNumeric="3"/>
+        </insert>
+        <insert tableName="account">
+            <column name="iduser" valueNumeric="-1"/>
+            <column name="email" value="delphine.milice@uphf.fr"/>
+            <column name="fname" value="Delphine"/>
+            <column name="lname" value="Milice"/>
+            <column name="role" valueNumeric="0"/>
+        </insert>
+        <insert tableName="account">
+            <column name="iduser" valueNumeric="-3"/>
+            <column name="email" value="fabrice.messagen@uphf.fr"/>
+            <column name="fname" value="Fabrice"/>
+            <column name="lname" value="Messager"/>
+            <column name="role" valueNumeric="2"/>
+        </insert>
+        <insert tableName="account">
+            <column name="iduser" valueNumeric="-2"/>
+            <column name="email" value="christelle.roze@uphf.fr"/>
+            <column name="fname" value="Christelle"/>
+            <column name="lname" value="Roze"/>
+            <column name="role" valueNumeric="1"/>
+        </insert>
+        <rollback>
+            <delete tableName="account">
+                <where>iduser &lt; 0</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+    <!-- Theo.Lagneau:3 - ajout du mot de passe -->
+    <changeSet id="11" author="Theo.Lagneau">
+        <addColumn tableName="account">
+            <column name="password" type="text"/>
+        </addColumn>
+        <rollback>
+            <dropColumn tableName="account" columnName="password"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="12" author="Theo.Lagneau">
+        <update tableName="account">
+            <column name="password"
+                    value="$2y$10$n8ym02/4/NOYYX7jKsnl8.DlxjEF2bHNbA2GNQdwZs9ZjdWf2Ya/G"/>
+            <where>iduser &lt; 0</where>
+        </update>
+        <addNotNullConstraint tableName="account"
+                              columnName="password"
+                              columnDataType="text"/>
+        <rollback>
+            <dropNotNullConstraint tableName="account"
+                                   columnName="password"
+                                   columnDataType="text"/>
+            <update tableName="account">
+                <column name="password" valueComputed="NULL"/>
+                <where>iduser &lt; 0</where>
+            </update>
+        </rollback>
+    </changeSet>
+
+    <!-- Theo.Lagneau:6 - remplissage Student / Teacher depuis Account -->
+    <changeSet id="13" author="Theo.Lagneau">
+        <sql>
+            INSERT INTO student (ide, iduser)
+            SELECT 'ETU-' || abs(iduser), iduser
+            FROM account
+            WHERE role = 3;
+        </sql>
+        <sql>
+            INSERT INTO teacher (idt, iduser)
+            SELECT 'ENS-' || abs(iduser), iduser
+            FROM account
+            WHERE role = 2;
+        </sql>
+        <rollback>
+            <delete tableName="student"/>
+            <delete tableName="teacher"/>
+        </rollback>
+    </changeSet>
+
+    <!-- Matthis.Lustremant:5 - contraintes d'unicité -->
+    <changeSet id="14" author="Matthis.Lustremant">
+        <addUniqueConstraint tableName="absence"
+                             columnNames="idabs, datestart, dateend, iduser, idproof"
+                             constraintName="unique_absence"/>
+        <addUniqueConstraint tableName="proof"
+                             columnNames="datestart, dateend, motif, fileproof, comment"
+                             constraintName="unique_proof"/>
+        <rollback>
+            <dropUniqueConstraint tableName="absence"
+                                  constraintName="unique_absence"/>
+            <dropUniqueConstraint tableName="proof"
+                                  constraintName="unique_proof"/>
+        </rollback>
+    </changeSet>
+
+    <!-- Theo.Lagneau:7 - insert des matières -->
+    <changeSet id="15" author="Theo.Lagneau">
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="24289450"/>
+            <column name="nommatiere" value="INFFIS4-ANGLAIS (T3BUTINFFI-R4.05)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="68221984"/>
+            <column name="nommatiere" value="INFFIS4-METHODES D’OPTIMISATION (T3BUTINFFI-R4.04)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="29554182"/>
+            <column name="nommatiere" value="INFFIS4-ARCHITECTURE LOGICIELLE (T3BUTINFFI-R4.01)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="85848113"/>
+            <column name="nommatiere" value="INFFIS3-CRYPTOGRAPHIE ET SECURITE (T3BUTINFFI-R3.09)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="15144760"/>
+            <column name="nommatiere" value="INFFIS3-SQL DANS UN LANGAGE DE PROGRAMMATION (T3BUTINFFI-R3.07)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="20609832"/>
+            <column name="nommatiere" value="INFFAS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES (T3BUTINFFA-R4.A.11)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="82765340"/>
+            <column name="nommatiere" value="INFFIS4-DEVELOPPEMENT POUR APPLICATIONS MOBILES (T3BUTINFFI-R4.A.11)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="54763323"/>
+            <column name="nommatiere" value="INFFIS4-COMMUNICATION INTERNE (T3BUTINFFI-R4.06)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="18571908"/>
+            <column name="nommatiere" value="INFFAS4-DEVELOPPEMENT D’UNE APPLICATION (T3BUTINFFA-S4.A.01)"/>
+        </insert>
+        <insert tableName="matiere">
+            <column name="idmatiere" valueNumeric="82647610"/>
+            <column name="nommatiere" value="INFFAS4-COMPLEMENT WEB (T3BUTINFFA-R4.A.10)"/>
+        </insert>
+        <rollback>
+            <delete tableName="matiere"/>
+        </rollback>
+    </changeSet>
+
+    <!-- HistoriqueFichier -->
+    <changeSet id="16" author="Theo.Lagneau">
+        <createTable tableName="historiquefichier">
+            <column name="idfichier" type="serial">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="nomfichier" type="text">
+                <constraints nullable="false"/>
+            </column>
+            <column name="iduser" type="int">
+                <constraints nullable="true"
+                             foreignKeyName="fk_historiquefichier_account"
+                             referencedTableName="account"
+                             referencedColumnNames="iduser"/>
+            </column>
+            <column name="dateimport" type="timestamp" defaultValueComputed="NOW()">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <rollback>
+            <dropTable tableName="historiquefichier"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
