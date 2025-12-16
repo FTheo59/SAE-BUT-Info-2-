@@ -120,6 +120,13 @@ form.addEventListener('submit', async (e) => {
         // Stocke les chemins des fichiers uploadés (séparés par des virgules) dans l'input caché
         hiddenInput.value = uploadedPaths.join(',');
 
+        // Ajoute un champ caché pour simuler le clic sur le bouton "Soumettre"
+        const hiddenSubmit = document.createElement('input');
+        hiddenSubmit.type = 'hidden';
+        hiddenSubmit.name = 'Soumettre';
+        hiddenSubmit.value = 'Soumettre';
+        form.appendChild(hiddenSubmit);
+
         // Soumet le formulaire au serveur PHP
         form.submit();
 
