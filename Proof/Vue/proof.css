@@ -1,0 +1,62 @@
+/* === Styles du formulaire de justification === */
+
+form {
+    width: 50%;
+    margin: 40px auto;
+    padding: 20px 30px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+}
+
+form input[type="datetime-local"],
+form select,
+form textarea,
+form input[type="file"] {
+    width: 100%;
+    margin: 8px 0 15px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form label,
+form span {
+    font-weight: bold;
+}
+
+form input[type="submit"] {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    margin: 10px 5px 0 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+form input[type="submit"]:hover {
+    background: #0056b3;
+}
+
+form input[name="Annuler"] {
+    background: #dc3545;
+}
+
+form input[name="Annuler"]:hover {
+    background: #b02a37;
+}
+
+form br {
+    line-height: 1.5;
+}
