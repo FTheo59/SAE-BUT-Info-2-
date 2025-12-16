@@ -1,3 +1,4 @@
+
 <?php
 function navbar()
 {
@@ -55,7 +56,7 @@ function navbar()
                     <img src="../../image/uphfnoirfond.png" class="logo" alt="Logo Stage UPHF">
                 </a>
                 <a href="../../Absence/controller/absList.php" class="button dropbtn">Justifier mes absences</a>
-                <a href="../../HistoriqueEtudiant/controller/histAbsStudent.php" class="button dropbtn">Absences justifiées</a>
+                <a href="../../HistoriqueEtudiant/controller/histAbs.php" class="button dropbtn">Absences justifiées</a>
                 <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance des absences</a>
                 </div>
                 <div class="inContainerR">
@@ -97,6 +98,7 @@ function navbar()
                 <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À valider</a>
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique des désisions absences</a>
                 <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance des absences</a>
+                <a href="../../ListeEtudiants/controller/listeEtudiants.php" class="button dropbtn">Liste des étudiants</a>
                 </div>
                 <div class="inContainerR">
                 <a href="../../Connexion/controller/deconn.php" class="button dropbtn">Deconnexion</a>
