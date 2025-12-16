@@ -19,6 +19,7 @@ function checkAuthorization($page, $role): bool
             'approvedProof.php' => array('administrateur', 'responsable'),
             'proofexamine.php' => array('administrateur', 'responsable'),
             'tendance.php' => array('administrateur', 'responsable', 'enseignant', 'etudiant','secrétariat'),
+            'DetailsHistorique.php' => array('secrétariat'),
         );
 
         $roleName = array_search($role, $roles); // Find the role name corresponding to the value

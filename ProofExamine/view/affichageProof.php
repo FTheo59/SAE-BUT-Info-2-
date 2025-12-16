@@ -33,7 +33,7 @@
             <?php foreach ($res as $row) { ?>
                 <tr>
                     <td>
-                        <input type="checkbox" name="idabsSelect[]" value="<?= $row['idabs'] ?>">
+                        <input type="checkbox" checked="checked" name="idabsSelect[]" value="<?= $row['idabs'] ?>">
                         <input type="hidden" name="idabsAll[]" value="<?= $row['idabs'] ?>">
 
                     </td>
