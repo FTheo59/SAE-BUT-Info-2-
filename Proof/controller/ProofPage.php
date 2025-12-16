@@ -39,6 +39,11 @@ try {
         $sql->execute();
         $nb = $sql->fetchAll();
 
+        if (count($nb) == 0) {
+            header("location: ../Vue/proofpage.php?error=no_absence_found");
+            exit();
+        }
+
         $fr = new CalculDateRetour();
 
         $dateReturn = $fr->calculerDateRetour($dateDebut, $dateFin);
