@@ -10,17 +10,19 @@ class ProofAValide
     public $idproof;
     public $approved;
     public $blocked;
+    public $motif;
     public $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
 
 
 
-    public function __construct($lname, $fname, $datestart, $dateend, $datereturn, $idProof)
+    public function __construct($lname, $fname, $datestart, $dateend, $datereturn, $motif, $idProof)
     {
         $this->lname = $lname;
         $this->fname = $fname;
         $this->datestart = $datestart;
         $this->dateend = $dateend;
         $this->datereturn = $datereturn;
+        $this->motif = $motif;
         $this->idproof = $idProof;
     }
 
@@ -172,6 +174,22 @@ class ProofAValide
     public function setDatereturn($datereturn)
     {
         $this->datereturn = $datereturn;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getMotif()
+    {
+        return $this->motif;
+    }
+
+    /**
+     * @param mixed $motif
+     */
+    public function setMotif($motif)
+    {
+        $this->motif = $motif;
     }
 
 
