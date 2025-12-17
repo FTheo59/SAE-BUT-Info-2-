@@ -77,7 +77,7 @@ try {
 
     } else {
         // Default case: if no search is made, retrieve all unblocked absences that have a proof examined
-        $stmt = $pdo->prepare("SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+        $stmt = $pdo->prepare("SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn, motif ,Proof.idProof as id
                     FROM Proof
                     Join ProofExamine USING (idProof)
                     JOIN Absence USING (idProof)
@@ -105,6 +105,7 @@ try {
             $row['dates'],
             $row['datee'],
             $row['datereturn'],
+            $row['motif'],
             $row['id']
         );
 

@@ -20,11 +20,6 @@ try {
     $hostDBB = new InfosBDD();
     $pdo = $hostDBB->connexion();
 
-    // ✅ Vérifie la session avant la requête
-    if (!isset($_SESSION["idUser"])) {
-        throw new Exception("Aucun utilisateur connecté !");
-    }
-
     $stmt = $pdo->prepare("
         SELECT idfichier, nomfichier, lname, fname, dateimport 
         FROM historiquefichier 

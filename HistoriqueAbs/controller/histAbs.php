@@ -18,7 +18,7 @@ try {
     // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
 
     // Préparation d’une requête SQL filtrée selon le nom et le prénom
-    $stmt = $pdo->prepare("SELECT account.lname, account.fname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+    $stmt = $pdo->prepare("SELECT account.lname, account.fname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn , proof.motif, Proof.idProof as id
                     FROM Proof
                     Join ProofExamine USING (idProof)
                     JOIN Absence USING (idProof)
@@ -39,6 +39,7 @@ try {
                 $row['dates'],
                 $row['datee'],
                 $row['datereturn'],
+                $row['motif'],
                 $row['id']
             );
             $absences[] = $absenceA;

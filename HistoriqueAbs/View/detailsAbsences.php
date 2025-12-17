@@ -14,7 +14,7 @@
 <body>
 <main>
 
-<h2>Justification d’absence</h2>
+<h2>Justification d’absence de <?php echo $_POST['lname'].' '.$_POST['fname'] ?></h2>
 <form method="post" action="../controller/DeleteUpdateProof.php">
     <table>
         <thead>
@@ -26,7 +26,7 @@
             <th>Cours</th>
             <th>Validé</th>
             <th>Contrôle</th>
-            <th>Renvoyer un justificatif pour cette absence</th>
+            <th>Renvoyer un justificatif</th>
         </tr>
         </thead>
         <tbody>

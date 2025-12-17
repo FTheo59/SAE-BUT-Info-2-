@@ -15,6 +15,9 @@
 <main>
 
     <h2>Détails des absences ajoutées <?php echo $nomFichier ?></h2>
+        <?php if (empty($row)) { ?>
+            <p >Aucune absence ajouté !</p>
+        <?php } else {?>
         <table>
             <thead>
             <tr>
@@ -59,6 +62,7 @@
         </table>
 
 
+        <?php } ?>
 
     <button onclick="window.location.href='../controller/HistoriqueFichier.php'">
         Retour
@@ -73,6 +77,7 @@
             });
         });
     </script>
+
 </main>
 
 <?php

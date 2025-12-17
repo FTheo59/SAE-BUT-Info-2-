@@ -28,6 +28,7 @@
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
+                <th>Motif</th>
                 <th>Approuvation</th>
                 <th>Modification Possible</th>
                 <th>Details</th>
@@ -40,6 +41,7 @@
                     <td><?php echo $abs->getDateStart(); ?></td>
                     <td><?php echo $abs->getDateEnd(); ?></td>
                     <td><?php echo $abs->getDateReturn() ?></td>
+                    <td><?php echo $abs->getMotif() ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
                     <td>
                         <?php

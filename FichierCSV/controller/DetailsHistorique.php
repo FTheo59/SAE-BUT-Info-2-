@@ -36,7 +36,12 @@ try {
             "décembre" => "12", "decembre" => "12"
         ];
 
-        preg_match('/(\d{1,2}) (\w+) (\d{4}) (\d{1,2})h(\d{2})/', $dateStr, $matches);
+        preg_match(
+            '/(\d{1,2}) ([\p{L}]+) (\d{4}) (\d{1,2})h(\d{2})/u',
+            $dateStr,
+            $matches
+        );
+
 
         if (!$matches) {
             die("Format de date invalide : $dateStr");

@@ -46,6 +46,7 @@ if ($_SESSION["role"] != 3) {
                 <th>Date début</th>
                 <th>Date fin</th>
                 <th>Date retour</th>
+                <th>Motif</th>
                 <th>Justifier</th>
             </tr>
             </thead>
@@ -57,6 +58,7 @@ if ($_SESSION["role"] != 3) {
                     <td><?php echo $abs->getDatestart(); ?></td>
                     <td><?php echo $abs->getDateend(); ?></td>
                     <td><?php echo $abs->getDatereturn(); ?></td>
+                    <td><?php echo $abs->getMotif(); ?></td>
                     <td>
                         <form method="post" action="../controller/affichageProof.php">
                             <input type="hidden" name="id" value="<?= $abs->getIdProof(); ?>">
