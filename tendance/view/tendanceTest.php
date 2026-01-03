@@ -137,12 +137,15 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
                     <a href="../controller/tendance.php" style="text-decoration: none;">
                         <input type="button" value="Réinitialiser le filtre" style="margin-left: 10px;">
                     </a>
+                    <a href="../controller/tendance.php" style="text-decoration: none;"> <input type="button" value="Enlever le camembert" style="margin-left: 10px;"/></a>
                 </form>
+
+                <div class="chart-section">
+                    <div id="chartContainer" style="height: 400px; width: 100%;"></div>
+                </div>
             </div>
 
-            <div class="chart-section">
-                <div id="chartContainer" style="height: 400px; width: 100%;"></div>
-            </div>
+
 
         </div>
         <?php if (empty($absencesM)) { ?>
