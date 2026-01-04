@@ -122,14 +122,14 @@ async function loadProofFiles(filePaths) {
  */
 function createFileGroup(type, files) {
     const group = document.createElement('div');
-    group.className = 'file-group';
+    group.className = 'file-group collapsed';
 
     // Header du groupe (cliquable pour dérouler)
     const header = document.createElement('div');
     header.className = 'group-header';
     header.innerHTML = `
         <span class="group-title">${getGroupLabel(type)} (${files.length})</span>
-        <span class="group-toggle">▼</span>
+        <span class="group-toggle">▶</span>
     `;
     header.onclick = () => {
         group.classList.toggle('collapsed');
