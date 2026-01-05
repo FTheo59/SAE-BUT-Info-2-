@@ -76,13 +76,10 @@ try {
 
             // --- Logic for Administration (Role 1) ---
         } elseif ($role == 1) {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn,
-                           proofexamine.approved, proofexamine.blocked, proofexamine.idproof,
-                           matiere.nommatiere, absence.typecours, absence.controle
-                    FROM matiere
-                    JOIN absence USING(idMatiere)
-                    LEFT JOIN account USING(idUser)
-                    LEFT JOIN proofexamine USING(idProof)
+            $sql = "SELECT a.lname, a.fname, datestart, dateend, datereturn, nommatiere, typecours, controle, idproof
+                    FROM Absence
+                    JOIN Matiere USING(idMatiere)
+                    JOIN Account a USING(idUser)
                     WHERE 1=1"; // Added WHERE 1=1 to make appending AND clauses easier
 
             if ($matiere && $matiere != 'no_mat') {

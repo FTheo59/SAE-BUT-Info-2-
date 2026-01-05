@@ -29,7 +29,6 @@ try {
         $semestre = $_POST['semestres'] ?? 'no_sem';
         $nom = $_POST['nom'] ?? '';
         $prenom = $_POST['prenom'] ?? '';
-        $mois = $_POST['mois'] ?? 'nomonth';
         $moisMap = ['jan' => 1, 'fev' => 2, 'mar' => 3, 'avr' => 4, 'mai' => 5, 'juin' => 6, 'juil' => 7, 'sep' => 9, 'oct' => 10, 'nov' => 11, 'dec' => 12];
         $mois = $moisMap[$_POST['mois']] ?? null;
         $bind_params = [];
@@ -63,13 +62,11 @@ try {
 
             // Administration
         } elseif ($role == 1) {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn,
-                           proofexamine.approved, proofexamine.blocked, proofexamine.idproof,
-                           matiere.nommatiere, absence.typecours, absence.controle
-                    FROM matiere
-                    JOIN absence USING(idMatiere)
-                    LEFT JOIN account USING(idUser)
-                    LEFT JOIN proofexamine USING(idProof)";
+            $sql = "SELECT a.lname, a.fname, datestart, dateend, datereturn, nommatiere, typecours, controle, idproof
+                    FROM Absence
+                    JOIN Matiere USING(idMatiere)
+                    JOIN Account a USING(idUser)
+                    WHERE 1=1";
 
             //le .sql permet de rajouter une ligne dans le requête, dans cet exemple, elle ajoute la condition de la matiere
             if ($matiere && $matiere != 'no_mat') {
