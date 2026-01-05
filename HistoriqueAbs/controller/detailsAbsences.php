@@ -32,7 +32,14 @@ try {
     $stmt->execute();
     $res = $stmt->fetchAll();
 
-
+    // Récupérer le chemin des fichiers justificatifs
+    $stmtProof = $conn->prepare("
+        SELECT fileProof FROM Proof WHERE idProof = :id
+    ");
+    $stmtProof->bindValue(":id", (int)$id, PDO::PARAM_INT);
+    $stmtProof->execute();
+    $proofData = $stmtProof->fetch(PDO::FETCH_ASSOC);
+    $fileProof = $proofData['fileproof'] ?? '';
 
 }catch (PDOException $e) {
     echo $e;

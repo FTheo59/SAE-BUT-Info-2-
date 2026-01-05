@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
+    <link rel="stylesheet" href="../../ProofExamine/view/proofExamine.css">
     <title>GAE - Liste des absences</title>
     <?php
     include_once "../../Accueil/vue/navbar.php";
@@ -88,7 +89,7 @@
 <button onclick="window.location.href='../controller/histAbs.php'">
     Retour
 </button>
-    <script type="module" src="../../ProofExamine/controller/proofViewer.js""></script>
+    <script type="module" src="../../ProofExamine/controller/proofViewer.js"></script>
 </main>
 
 <?php
