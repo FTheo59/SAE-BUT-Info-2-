@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
+    <link rel="stylesheet" href="../../ProofExamine/view/proofExamine.css">
     <title>GAE - Liste des absences</title>
     <?php
     include_once "../../Accueil/vue/navbar.php";
@@ -14,7 +15,14 @@
 <body>
 <main>
 
-    <h2>Justification d’absence</h2>
+    <h2>Justification d'absence</h2>
+
+    <!-- Section d'affichage du justificatif -->
+    <div id="proofFilesContainer">
+        <p class="loading">Chargement des justificatifs...</p>
+    </div>
+    <div id="proofFilePaths" data-files="<?= htmlspecialchars($fileProof ?? '') ?>"></div>
+
     <form method="post" action="approvedProof.php">
 
         <table>
@@ -33,7 +41,7 @@
             <?php foreach ($res as $row) { ?>
                 <tr>
                     <td>
-                        <input type="checkbox" checked="checked" name="idabsSelect[]" value="<?= $row['idabs'] ?>">
+                        <input type="checkbox" name="idabsSelect[]" value="<?= $row['idabs'] ?>">
                         <input type="hidden" name="idabsAll[]" value="<?= $row['idabs'] ?>">
 
                     </td>
@@ -57,15 +65,7 @@
 
     </form>
 
-    <script>
-        // Quand on soumet un formulaire, copier la valeur du textarea dans le champ caché correspondant
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', () => {
-                const comment = document.getElementById('comment').value;
-                form.querySelector('input[name="comment"]').value = comment;
-            });
-        });
-    </script>
+    <script type="module" src="proofViewer.js"></script>
 </main>
 
 <?php

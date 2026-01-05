@@ -1,0 +1,248 @@
+/* === Styles pour l'examen des justificatifs === */
+
+/* Conteneur des fichiers justificatifs */
+#proofFilesContainer {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+#proofFilesContainer h3 {
+    margin: 0 0 15px 0;
+    color: #1a405f;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Groupe de fichiers */
+.file-group {
+    margin-bottom: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: white;
+    overflow: hidden;
+}
+
+.file-group:last-of-type {
+    margin-bottom: 20px;
+}
+
+/* Header du groupe (cliquable) */
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.2s;
+}
+
+.group-header:hover {
+    opacity: 0.9;
+}
+
+.group-title {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.group-toggle {
+    font-size: 12px;
+    transition: transform 0.2s;
+}
+
+/* Groupe replié */
+.file-group.collapsed .group-content {
+    display: none;
+}
+
+/* Contenu du groupe */
+.group-content {
+    padding: 10px;
+}
+
+/* Élément de fichier */
+.file-item {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.file-item:last-child {
+    margin-bottom: 0;
+}
+
+/* En-tête du fichier */
+.file-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: white;
+    border-bottom: 1px solid #e9ecef;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.file-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+    word-break: break-word;
+    flex: 1;
+    min-width: 150px;
+}
+
+.file-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Boutons */
+.toggle-btn,
+.download-btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+    border: none;
+}
+
+.toggle-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.toggle-btn:hover {
+    background: #5a6268;
+}
+
+.download-btn {
+    background: #28a745;
+    color: white;
+}
+
+.download-btn:hover {
+    background: #218838;
+}
+
+/* Bouton télécharger tout */
+.download-all-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 15px;
+}
+
+.download-all-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(17, 153, 142, 0.4);
+}
+
+.download-all-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Prévisualisation */
+.file-preview {
+    padding: 15px;
+    background: #fff;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Viewer PDF */
+.pdf-frame {
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 4px;
+}
+
+/* Viewer d'image */
+.proof-image {
+    max-width: 100%;
+    max-height: 500px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.proof-image:hover {
+    transform: scale(1.02);
+}
+
+/* Message fichier autre */
+.other-file {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    margin: 0;
+}
+
+/* Messages */
+.loading {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+    font-style: italic;
+}
+
+.no-files {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .file-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .file-buttons {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .pdf-frame {
+        height: 350px;
+    }
+
+    .proof-image {
+        max-height: 300px;
+    }
+
+    .group-header {
+        padding: 10px 12px;
+    }
+
+    .group-title {
+        font-size: 14px;
+    }
+}
