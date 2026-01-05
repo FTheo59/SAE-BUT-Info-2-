@@ -13,11 +13,14 @@
 </head>
 <body>
 <main>
-    <script type="module" src="../../ProofExamine/controller/proofViewer.js""></script>
-
 
     <h2>Justification d’absence de <?php echo $_POST['lname'].' '.$_POST['fname'] ?></h2>
-<form method="post" action="../controller/DeleteUpdateProof.php">
+    <!-- Section d'affichage du justificatif -->
+    <div id="proofFilesContainer">
+        <p class="loading">Chargement des justificatifs...</p>
+    </div>
+    <div id="proofFilePaths" data-files="<?= htmlspecialchars($fileProof ?? '') ?>"></div>
+    <form method="post" action="../controller/DeleteUpdateProof.php">
     <table>
         <thead>
         <tr>
@@ -85,8 +88,7 @@
 <button onclick="window.location.href='../controller/histAbs.php'">
     Retour
 </button>
-
-
+    <script type="module" src="../../ProofExamine/controller/proofViewer.js""></script>
 </main>
 
 <?php
