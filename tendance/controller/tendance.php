@@ -22,7 +22,7 @@ try {
     $absencesM = [];
     $stmt = null;
 
-    if (isset($_POST['recherche']) || $_SERVER['REQUEST_METHOD'] === 'GET') {
+    if (isset($_POST['recherche']) || $_SERVER['REQUEST_METHOD'] === 'POST') {
         $role = $_SESSION['role'];
         $idUser = $_SESSION['idUser'] ?? null;
         $matiere = $_POST['matieres'] ?? 'no_mat';

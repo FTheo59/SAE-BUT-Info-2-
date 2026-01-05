@@ -13,8 +13,10 @@
 </head>
 <body>
 <main>
+    <script type="module" src="../../ProofExamine/controller/proofViewer.js""></script>
 
-<h2>Justification d’absence de <?php echo $_POST['lname'].' '.$_POST['fname'] ?></h2>
+
+    <h2>Justification d’absence de <?php echo $_POST['lname'].' '.$_POST['fname'] ?></h2>
 <form method="post" action="../controller/DeleteUpdateProof.php">
     <table>
         <thead>
@@ -84,15 +86,7 @@
     Retour
 </button>
 
-<script>
-    // Quand on soumet un formulaire, copier la valeur du textarea dans le champ caché correspondant
-    document.querySelectorAll('form').forEach(form => {
-        form.addEventListener('submit', () => {
-            const comment = document.getElementById('comment').value;
-            form.querySelector('input[name="comment"]').value = comment;
-        });
-    });
-</script>
+
 </main>
 
 <?php
