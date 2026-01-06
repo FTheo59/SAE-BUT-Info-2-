@@ -158,13 +158,25 @@ class Absence
 
     public function getDatereturn()
     {
-        $date = new DateTime($this->datereturn);
-        $day = $date->format('d');
-        $month = $this->months[(int)$date->format('m')];
-        $year = $date->format('Y');
-        $hourMinute = $date->format('H\hi');
+        if (empty($this->datereturn)) {
+            return "Non défini"; // Or simply return null;
+        }
 
-        return "$day $month $year $hourMinute";
+        try {
+            $date = new DateTime($this->datereturn);
+            $day = $date->format('d');
+
+            // Check if month index exists to avoid offset errors
+            $monthNum = (int)$date->format('m');
+            $month = isset($this->months[$monthNum]) ? $this->months[$monthNum] : '';
+
+            $year = $date->format('Y');
+            $hourMinute = $date->format('H\hi');
+
+            return "$day $month $year $hourMinute";
+        } catch (Exception $e) {
+            return "Erreur de date";
+        }
     }
 
     public function setDatereturn($datereturn)
