@@ -19,6 +19,7 @@ function checkAuthorization($page, $role): bool
             'approvedProof.php' => array('administrateur', 'responsable'),
             'proofexamine.php' => array('administrateur', 'responsable'),
             'tendance.php' => array('administrateur', 'responsable', 'enseignant', 'etudiant','secrétariat'),
+            'tendanceTest.php' => array('administrateur', 'responsable', 'enseignant', 'etudiant','secrétariat'),
             'DetailsHistorique.php' => array('secrétariat'),
         );
 

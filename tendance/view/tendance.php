@@ -96,7 +96,11 @@ require_once "../../init.php"; ?>
             <a href="../controller/tendance.php" style="text-decoration: none;">
                 <input type="button" value="Réinitialiser le filtre" style="margin-left: 10px;">
             </a>
+
+            <a href="../controller/tendanceTest.php" style="text-decoration: none;"> <input type="button" value="Afficher le camembert" style="margin-left: 10px;"> </a>
         </form>
+
+
         <?php if (empty($absencesM)) { ?>
             <h2>Vous n'avez aucune absence</h2>
         <?php } else { ?>
@@ -134,7 +138,6 @@ require_once "../../init.php"; ?>
                 </tbody>
             </table>
         <?php } ?>
-
     </div>
 </main>
 <?php
