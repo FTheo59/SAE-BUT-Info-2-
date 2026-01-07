@@ -1,0 +1,72 @@
+[2026-01-05 17:24:01] [INFO] Appel de envoyerConfirmationDepot() pour: matthis.lustremant@uphf.fr
+[2026-01-05 17:24:01] [INFO] === TENTATIVE D'ENVOI DE MAIL ===
+[2026-01-05 17:24:01] [INFO] Destinataire: matthis.lustremant@uphf.fr
+[2026-01-05 17:24:01] [INFO] Sujet: Confirmation de dépôt de justificatif
+[2026-01-05 17:24:01] [INFO] Host SMTP: mail.spacemail.com:465
+[2026-01-05 17:24:01] [INFO] Username: contact@nrght.eu
+[2026-01-05 17:24:01] [INFO] Configuration SMTP terminée, tentative de connexion...
+[2026-01-05 17:24:01] [INFO] Envoi du mail en cours...
+[2026-01-05 17:24:02] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 220 SpaceMail.com Mail Node
+[2026-01-05 17:24:02] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: EHLO localhost.localdomain
+[2026-01-05 17:24:02] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 250-mail.spacemail.com
+250-PIPELINING
+250-SIZE 81788928
+250-ETRN
+250-AUTH PLAIN LOGIN
+250-ENHANCEDSTATUSCODES
+250-8BITMIME
+250-SMTPUTF8
+250 CHUNKING
+[2026-01-05 17:24:02] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: AUTH LOGIN
+[2026-01-05 17:24:02] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 334 VXNlcm5hbWU6
+[2026-01-05 17:24:02] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: [credentials hidden]
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: [credentials hidden]
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 235 2.7.0 Authentication successful
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: MAIL FROM:<contact@nrght.eu>
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 250 2.1.0 Ok
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: RCPT TO:<matthis.lustremant@uphf.fr>
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 250 2.1.5 Ok
+[2026-01-05 17:24:03] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: DATA
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 354 End data with <CR><LF>.<CR><LF>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: Date: Mon, 5 Jan 2026 17:24:01 +0000
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: To: matthis.lustremant@uphf.fr
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: From: GAE - UPHF <contact@nrght.eu>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: Subject: =?UTF-8?Q?Confirmation_de_d=C3=A9p=C3=B4t_de_justificatif?=
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: Message-ID: <B8B8WQvf9gEpqUgcdzHKX5l5G8jVXWOQ0ks3WIx0c@localhost.localdomain>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: X-Mailer: PHPMailer 7.0.1 (https://github.com/PHPMailer/PHPMailer)
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: MIME-Version: 1.0
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: Content-Type: text/html; charset=UTF-8
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333; line-height: 1.6;">
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:             <div style="background-color: #f8f9fa; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <h2 style="color: #0056b3; margin-top: 0;">Confirmation de dépôt</h2>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <p>Bonjour,</p>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <p>Nous vous confirmons la bonne réception de votre <strong>justificatif d'absence</strong>.</p>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <p>Celui-ci a été transmis au service concerné et sera traité dans les meilleurs délais. Vous n'avez aucune autre action à effectuer pour le moment.</p>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <p style="font-size: 0.9em; color: #666;">
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                     Cordialement,<br>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                     <strong>L'équipe GAE - UPHF</strong>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 </p>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 <div style="font-size: 0.8em; color: #999; margin-top: 20px; text-align: center;">
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                     Ceci est un message automatique, merci de ne pas y répondre.
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:                 </div>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:             </div>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:         </div>
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER:
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: .
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 250 2.0.0 Ok: queued as 4dlLkX0jM0z6tl8
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 1] CLIENT -> SERVER: QUIT
+[2026-01-05 17:24:04] [DEBUG] [SMTP DEBUG 2] SERVER -> CLIENT: 221 2.0.0 Bye
+[2026-01-05 17:24:04] [INFO] SUCCÈS: Mail envoyé avec succès à matthis.lustremant@uphf.fr
+[2026-01-05 17:24:04] [INFO] === FIN ENVOI (SUCCÈS) ===
+
