@@ -2,6 +2,7 @@
 require "../../init.php";
 include "../../InfosBDD.php";
 include "../../modele/CalculDateRetour.php";
+include "../../modele/Mail.php";
 
 try {
     $pdoc = new InfosBDD();
@@ -86,7 +87,9 @@ try {
             $req2->execute();
         }
 
-
+        // Envoi de l'email de confirmation à l'étudiant
+        $mailSender = new Mail();
+        $mailSender->envoyerConfirmationDepot($email);
 
 
         header("location: ../../Accueil/controleur/Accueil.php");
