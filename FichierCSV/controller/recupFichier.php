@@ -98,17 +98,19 @@ if (isset($_POST["submition"])) {
                 continue;
             }
 
+
+
             $recupIdMatiere = $pdo->prepare("SELECT count(*) as nb, idmatiere FROM matiere WHERE idmatiere = :idMatiere group by idmatiere");
             $recupIdMatiere->bindParam(":idMatiere", $ligne[13]);
             $recupIdMatiere->execute();
             $idMatiere = $recupIdMatiere->fetch(PDO::FETCH_ASSOC);
 
-            if ($idMatiere["nb"] == 0) {
+            if ($idMatiere === false) {
                 $insertNewMatiere = $pdo->prepare("INSERT INTO matiere(idmatiere, nommatiere) VALUES (:idMatiere, :nommatiere) returning idmatiere");
                 $insertNewMatiere->bindParam(":idMatiere", $ligne[13]);
                 $insertNewMatiere->bindParam(":nommatiere", $ligne[12]);
                 $insertNewMatiere->execute();
-                $idMatiere = $pdo->lastInsertId();
+                $idMatiere = $insertNewMatiere->fetch(PDO::FETCH_ASSOC);
             } else {
                 $selectIdMatiere = $idMatiere["idmatiere"];
             }
