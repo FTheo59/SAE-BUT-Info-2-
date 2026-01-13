@@ -1,0 +1,61 @@
+# Lien vers le diagramme : https://mermaid.live/edit#pako:eNqVVE2PmzAQ_StojhUbAYWF5bbqh3roSlWPFRfHDIm12KbGtNmi_PfaQBJiyHbrC-Pn8cx7Mx56oLJEyIHWpG0_MrJThBfCM6tkCqlmUnhfv4_II6WyE9orICzAu7szxjtjPG5bFBRHnyeiGSp81WfazH2s0Sgpq08HwpmYHL9Z5NVQX1irpWI_O_zM6N5knpzOQSfOhRj9B5lnIf0I2sWEjj1Wdi2qC6jxoD3khNUOVgnC0cHqa2wIqGTtujWGwG-pyhE-OsSmyiyJkbnqIRjj2GrCG68k2lpK3zpEUf5D6AQOHbgVRaHulFjc4WPDHZX6pUFTY9Ve8K2UtUel0JeiOOpPb6d_YxIh-dWBE258Pf3_qXx7IQcKXGpWuY-D1ejmsDg1dFGsBqcKiR01m2RVy3w2bknC-ejc1jv0gTQG_YWlA29rSZ_n6LX-tVe5Snc5lkvO1Xiy7OniYH02r5gx3shT347gw06xEnKtOvSBozIjbLYwkChA79FMKuTGLIl6LqAQ9k5DxA8p-emakt1uD3lF6tbsusammX6QZ1SZF4Hqg_2ZQB4G8RAE8h4OkMfJ5n0UJWl8HyZxmiXhvQ8vkKfhJo2yJIuj7CFJgjQ7-vBnSBtssjR-MCsKkiyLkyDyAUtmCvk0_aPt5_gXhRW8DQ
+
+classDiagram
+    direction LR
+    Account "1" -- "*" Absence
+    Matiere "1" -- "*" Absence
+    Absence "1" -- "1" proofExamine
+    Proof "1" -- "*" Absence
+    HistoriqueFichier "*" -- "1" Account
+
+    class Account {
+        int4 iduser
+        text email
+        text fname
+        text lname
+        int4 role
+        text password
+    }
+
+    class Absence {
+        int4 idabsence
+        timestamp datestart
+        timestamp dateend
+        int4 iduser
+        int4 idproof
+        timestamp datereturn
+        int4 idmatiere
+        text typecours
+        bool controle
+    }
+
+    class Matiere {
+        int4 idmatiere
+        text nommatiere
+    }
+
+    class Proof {
+        int4 idproof
+        timestamp datestart
+        timestamp dateend
+        text motif
+        text fileproof
+        text comment
+        timestamp creationdate
+    }
+
+    class proofExamine {
+        int4 idproofexamine
+        int4 idproof
+        bool approved
+        bool blocked
+        timestamp date
+        int4 idabs
+    }
+
+    class HistoriqueFichier {
+        int4 idfichier
+        text nomfichier
+        int4 iduser
+        timestamp dateimport
+    }
