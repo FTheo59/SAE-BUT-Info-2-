@@ -17,13 +17,8 @@ function renderChart(points) {
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('ajaxForm');
 
-    if (typeof initialChartData !== 'undefined') {
-        renderChart(initialChartData);
-    }
-
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-
+    // Fonction pour envoyer le formulaire en AJAX
+    function submitForm() {
         const xhr = new XMLHttpRequest();
         const formData = new FormData(form);
         formData.append('recherche', '1');
@@ -36,30 +31,30 @@ document.addEventListener('DOMContentLoaded', function() {
                 try {
                     const data = JSON.parse(xhr.responseText);
 
-                    // --- ÉTAPE 4 : ÉVALUATION (Graphique) ---
+                    // Mise à jour du graphique
                     const chartSection = document.querySelector('.chart-section');
                     if (chartSection) {
                         if (data.dataPoints && data.dataPoints.length > 0) {
-                            chartSection.style.display = 'flex'; // On l'affiche
+                            chartSection.style.display = 'flex';
                             renderChart(data.dataPoints);
                         } else {
-                            chartSection.style.display = 'none'; // On le cache si vide
+                            chartSection.style.display = 'none';
                         }
                     }
 
-                    // --- ÉTAPE 5 : MISE EN ŒUVRE (Tableau) ---
+                    // Mise à jour du tableau
                     const tbody = document.getElementById('table-body');
                     if (tbody) {
                         tbody.innerHTML = '';
                         data.absences.forEach(abs => {
                             const row = `<tr>
-                        <td>${abs.lname}</td>
-                        <td>${abs.fname}</td>
-                        <td>${abs.dateStart}</td>
-                        <td>${abs.matiere}</td>
-                        <td>${abs.cours}</td>
-                        <td>${abs.controle}</td>
-                    </tr>`;
+                                <td>${abs.lname}</td>
+                                <td>${abs.fname}</td>
+                                <td>${abs.dateStart}</td>
+                                <td>${abs.matiere}</td>
+                                <td>${abs.cours}</td>
+                                <td>${abs.controle}</td>
+                            </tr>`;
                             tbody.insertAdjacentHTML('beforeend', row);
                         });
                     }
@@ -68,7 +63,23 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         };
-
         xhr.send(formData);
+    }
+
+    // Écouter les changements sur tous les inputs et selects
+    form.querySelectorAll('input, select').forEach(element => {
+        // 'input' pour le texte (réaction immédiate), 'change' pour les selects/radios
+        element.addEventListener('input', submitForm);
     });
+
+    // Empêcher le rechargement de la page si on appuie sur Entrée
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm();
+    });
+
+    // Chargement initial
+    if (typeof initialChartData !== 'undefined') {
+        renderChart(initialChartData);
+    }
 });
