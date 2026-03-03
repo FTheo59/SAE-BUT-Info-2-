@@ -56,5 +56,40 @@
 include_once "../vue/footer.php";
 echo footer();
 ?>
+
+<?php if (isset($_GET['login']) && $_GET['login'] == 'success') : ?>
+<?php endif; ?>
+<script>
+    window.onload = function() {
+        const div = document.createElement("div");
+        div.innerHTML = `
+            <div style="position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,0.2);z-index:9999;">
+                ✅ Connexion réussie !
+            </div>
+        `;
+        document.body.appendChild(div);
+
+        setTimeout(() => {
+            div.remove();
+        }, 3000);
+    };
+</script>
+<?php if (isset($_GET['logout']) && $_GET['logout'] == 'success') : ?>
+    <script>
+        window.onload = function() {
+            const div = document.createElement("div");
+            div.innerHTML = `
+            <div style="position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,0.2);z-index:9999;">
+                ✅ Déconnexion réussie !
+            </div>
+        `;
+            document.body.appendChild(div);
+
+            setTimeout(() => {
+                div.remove();
+            }, 3000);
+        };
+    </script>
+<?php endif; ?>
 </body>
 </html>
