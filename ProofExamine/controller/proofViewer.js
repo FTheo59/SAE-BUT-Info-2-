@@ -255,16 +255,5 @@ async function downloadAllAsZip() {
 }
 
 
-document.getElementById('Valider').addEventListener("click", (event) => {
-    const div = document.createElement("div");
-    div.innerHTML = `
-            <div style="position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,0.2);z-index:9999;">
-                ✅ Justificaction/s prise/s en compte !
-            </div>
-        `;
-    document.body.appendChild(div);
 
-    setTimeout(() => {
-        div.remove();
-    }, 3000);
-});
+
