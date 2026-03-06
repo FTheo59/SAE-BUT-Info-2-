@@ -72,21 +72,23 @@
     </div>
 </main>
 
-<script>
-
-    document.getElementById("valider").onclick = function(){const div = document.createElement("div");
-        div.innerHTML = `
-            <div style="position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,0.2);z-index:9999;">
+<?php if (isset($_GET['proof']) && $_GET['proof'] == 'success') : ?>
+    <script>
+        window.onload = function() {
+            const div = document.createElement("div");
+            div.innerHTML = `
+         <div style="position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,0.2);z-index:9999;">
                 ✅ Validation validée !
             </div>
-        `;
-        document.body.appendChild(div);
+    `;
+            document.body.appendChild(div);
 
-        setTimeout(() => {
-            div.remove();
-        }, 3000);
-    };
-</script>
+            setTimeout(() => {
+                div.remove();
+            }, 3000);
+        };
+    </script>
+<?php endif; ?>
 
 <?php
 include_once "../../Accueil/vue/footer.php";
