@@ -87,12 +87,9 @@ try {
             $req2->execute();
         }
 
-        // Envoi de l'email de confirmation à l'étudiant
-        $mailSender = new Mail();
-        $mailSender->envoyerConfirmationDepot($email);
 
 
-        header("location: ../../Accueil/controleur/Accueil.php");
+        header("location: ../../Accueil/controleur/Accueil.php?proof=success");
         exit();
 
     }
