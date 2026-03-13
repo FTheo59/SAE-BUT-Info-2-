@@ -152,7 +152,6 @@ echo navbar();
         .btn-filter.loading .btn-text { display: none; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ── Student list ────────────────────────────────────────────── */
         .student-list {
             flex: 1;
             overflow-y: auto;

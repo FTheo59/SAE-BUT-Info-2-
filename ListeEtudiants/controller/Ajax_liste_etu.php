@@ -32,9 +32,7 @@ try {
     );
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    /* ------------------------------------------------------------------ */
-    /*  ACTION : get_students                                               */
-    /* ------------------------------------------------------------------ */
+    /*  ACTION : get_students  */
     if ($action === 'get_students') {
 
         $interval = $intervalMap[$rangeFilter] ?? '100 YEAR';
@@ -82,9 +80,7 @@ try {
         exit;
     }
 
-    /* ------------------------------------------------------------------ */
-    /*  ACTION : get_student_stats                                          */
-    /* ------------------------------------------------------------------ */
+    /*  ACTION : get_student_stats  */
     if ($action === 'get_student_stats') {
 
         $idStudent = isset($_GET['idStudent']) ? (int)$_GET['idStudent'] : 0;
