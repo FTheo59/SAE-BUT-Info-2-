@@ -560,8 +560,25 @@ echo footer();
             .replace(/'/g,'&#39;');
     }
 
-    /* ── Init : auto-load on page open ──────────────────────────── */
+    /* ── Debounce helper ─────────────────────────────────────────── */
+    function debounce(fn, delay) {
+        let timer;
+        return (...args) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => fn(...args), delay);
+        };
+    }
+
+    const debouncedLoad = debounce(loadStudents, 350);
+
+    /* ── Init : auto-load on page open + live filters ───────────── */
     document.getElementById('btnFilter').addEventListener('click', loadStudents);
+
+    document.getElementById('nom').addEventListener('input', debouncedLoad);
+    document.getElementById('prenom').addEventListener('input', debouncedLoad);
+    document.getElementById('min_absences').addEventListener('input', debouncedLoad);
+    document.getElementById('range_filter').addEventListener('change', loadStudents);
+
     loadStudents();
 </script>
 </body>
