@@ -1,5 +1,4 @@
 <?php
-
 require "../../init.php";
 include "../../InfosBDD.php";
 require_once "../../modele/Proof.php";
@@ -17,3 +16,4 @@ try {
 } catch (Exception $e) {
     echo $e->getMessage();
 }
+?>
