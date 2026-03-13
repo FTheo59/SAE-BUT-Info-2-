@@ -569,14 +569,12 @@ echo footer();
         };
     }
 
-    const debouncedLoad = debounce(loadStudents, 350);
-
     /* ── Init : auto-load on page open + live filters ───────────── */
     document.getElementById('btnFilter').addEventListener('click', loadStudents);
 
-    document.getElementById('nom').addEventListener('input', debouncedLoad);
-    document.getElementById('prenom').addEventListener('input', debouncedLoad);
-    document.getElementById('min_absences').addEventListener('input', debouncedLoad);
+    document.getElementById('nom').addEventListener('input', loadStudents);
+    document.getElementById('prenom').addEventListener('input', loadStudents);
+    document.getElementById('min_absences').addEventListener('input', loadStudents);
     document.getElementById('range_filter').addEventListener('change', loadStudents);
 
     loadStudents();
