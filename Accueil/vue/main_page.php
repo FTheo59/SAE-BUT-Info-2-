@@ -21,6 +21,7 @@
     include_once "../vue/navbar.php";
     echo navbar();
     ?>
+
 </head>
 
 <body>

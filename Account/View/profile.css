@@ -1,5 +1,7 @@
+/* Modification du conteneur principal */
 .user-profile {
-    width: 80%;
+    width: 90%; /* On augmente un peu la largeur sur mobile */
+    max-width: 800px; /* Mais on limite sur grand écran */
     margin: 40px auto;
     background-color: #f7f7f7;
     padding: 20px;
@@ -7,18 +9,23 @@
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     display: flex;
+    flex-wrap: wrap; /* Permet le passage à la ligne */
+    justify-content: center; /* Centre les éléments si empilés */
+    align-items: center;
+}
+
+/* Ajustement de la photo pour qu'elle soit responsive */
+.profile-picture {
+    width: 150px; /* Un peu plus petit pour mieux s'adapter */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 100%;
+    border: solid 1px #ddd;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .profile-header {
     padding: 20px;
-}
-
-.profile-picture {
-    width: 200px;
-    height: 200px;
-    border-radius:100% ;
-    border: solid 1px #ddd;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .profile-info {
@@ -130,3 +137,36 @@ input[readonly] {
     margin-left: 20px; ;
 }
 
+@media only screen and (max-width: 768px) {
+    .user-profile {
+        flex-direction: column; /* Empile la photo et les infos */
+        text-align: center;     /* Centre le texte pour un meilleur look mobile */
+        width: 95%;
+        padding: 15px;
+    }
+
+    .profile-header {
+        padding: 10px;
+    }
+
+    .infs {
+        margin-left: 0; /* On enlève la marge gauche qui décentrerait les infos */
+        margin-top: 15px;
+    }
+
+    /* Ajustement des inputs sur mobile */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    input[type='tel'],
+    textarea {
+        width: 100%; /* Prend toute la largeur disponible */
+        margin: 8px 0; /* Enlève les marges horizontales pour éviter le débordement */
+        box-sizing: border-box; /* Crucial pour inclure le padding dans la largeur */
+    }
+
+    .modifier {
+        width: 100%; /* Le bouton de modification prend toute la largeur sur mobile */
+    }
+}

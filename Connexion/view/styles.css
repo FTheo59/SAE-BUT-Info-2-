@@ -1,15 +1,51 @@
+/* Modification du conteneur pour être flexible */
 .containerLogin {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    display: flex;
+    flex-wrap: wrap; /* Permet d'empiler les éléments sur mobile */
+    justify-content: center;
+    align-items: stretch;
+    max-width: 900px;
+    margin: 50px auto; /* Centre horizontalement avec de l'espace en haut/bas */
+    padding: 20px;
+    gap: 0; /* On colle les deux boites */
+}
+
+/* On enlève le position absolute qui casse le scroll sur petit écran */
+@media (min-width: 769px) {
+    .containerLogin {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+    }
 }
 
 .login-box {
     background-color: #f5f9fc;
     padding: 30px;
-    max-width: 500px;
-    flex: 1;
+    flex: 1 1 350px; /* S'adapte, mais minimum 350px */
+    border-radius: 4px 0 0 4px; /* Arrondi à gauche uniquement sur Desktop */
+}
+
+.side-panel {
+    background-color: #0081a1;
+    color: white;
+    padding: 30px;
+    flex: 1 1 250px;
+    border-radius: 0 4px 4px 0; /* Arrondi à droite uniquement sur Desktop */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Ajustement des inputs pour qu'ils ne débordent jamais */
+input[type="email"], input[type="password"] {
+    width: 100%; /* Change 95.5% en 100% pour plus de sécurité */
+    box-sizing: border-box; /* Crucial pour que le padding ne dépasse pas */
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
     border-radius: 4px;
 }
 
@@ -77,15 +113,6 @@ button:hover {
     margin-top: 20px;
     color: #555;
 }
-
-.side-panel {
-    background-color: #0081a1;
-    color: white;
-    padding: 30px;
-    border-radius: 4px;
-    min-width: 250px;
-}
-
 .side-panel ul {
     list-style-type: none;
     padding: 0;
@@ -104,3 +131,30 @@ button:hover {
     color: red;
 }
 
+@media only screen and (max-width: 768px) {
+    .containerLogin {
+        flex-direction: column; /* Empile le formulaire et le panneau bleu */
+        margin: 20px auto;
+        transform: none;
+        position: static;
+    }
+
+    .login-box, .side-panel {
+        flex: none;
+        width: 100%;
+        border-radius: 0; /* On retire les arrondis spécifiques */
+    }
+
+    .login-box {
+        border-radius: 8px 8px 0 0; /* Arrondi en haut seulement */
+    }
+
+    .side-panel {
+        border-radius: 0 0 8px 8px; /* Arrondi en bas seulement */
+        text-align: center;
+    }
+
+    .side-panel ul li {
+        margin-bottom: 20px;
+    }
+}
