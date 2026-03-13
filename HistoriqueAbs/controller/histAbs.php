@@ -4,55 +4,89 @@ include_once "../../modele/ProofAValide.php";
 include "../../InfosBDD.php";
 include "../../gestionDroits.php";
 
-if (!isset($_SESSION['idUser']) || !checkAuthorization(basename($_SERVER["PHP_SELF"]), $_SESSION['role'])) {
-    header('Location: ../../Accueil/controleur/Accueil.php');
-    exit;
-}
 
 try {
-
     $pdoc = new InfosBDD();
     $pdo = $pdoc->connexion();
 
+    // Check if the 'nom' (lasxt name) field was submitted via POST
+    $nom = $_POST["nom"] ?? "";
+    // Check if the 'prenom' (first name) field was submitted via POST
+    $prenom = $_POST["prenom"] ?? "";
 
-    // Si aucun nom ni prénom n’est saisi, on récupère toutes les absences
+    // If the search button was clicked
+    if (isset($_POST["recherche"])) {
+        // Case 1: No first name and no last name provided → select all non-blocked absences
+        if ($nom == '' && $prenom == '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
+                                     FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof) 
+                    where proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+        } // Case 2: Only first name provided → filter by first name (case insensitive)
+        elseif ($nom == '' && $prenom != '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
+                                     FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                    WHERE similarity(fname, :prenom) > 0.3 and proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(":prenom", $prenom);
+        } // Case 3: Only last name provided → filter by last name (case insensitive)
+        elseif ($nom != '' && $prenom == '') {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
+                                     FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                    WHERE similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(":nom", $nom);
+        }  // Case 4: Both first name and last name provided → filter by both (case insensitive)
+        else {
+            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
+                                     FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                    WHERE similarity(fname, :prenom) > 0.3 and similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(":nom", $nom);
+            $stmt->bindParam(":prenom", $prenom);
+        }
 
-    // Préparation d’une requête SQL filtrée selon le nom et le prénom
-    $stmt = $pdo->prepare("SELECT account.lname, account.fname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn , proof.motif, Proof.idProof as id
-                    FROM Proof
-                    Join ProofExamine USING (idProof)
-                    JOIN Absence USING (idProof)
-                    JOIN Account USING (idUser)
-                    where ProofExamine.blocked is true
-                    group by Account.fname,Account.lname, proof.dateStart  ,proof.dateEnd, datereturn ,Proof.idProof;");
-    $stmt->execute();
-    $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    $absences = [];
-    // Création d’un tableau d’objets Absence à partir des résultats de la requête
-    foreach ($abss as $row) {
+        // Execute the prepared query and fetch all results
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        if ($row['id'] != null) {
-            // Instanciation d’un objet Absence avec les données de la BDD
+    } else {
+        // Default case: if no search is made, retrieve all unblocked absences that have a proof examined
+        $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
+                                     FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
+                                     where proofexamine.blocked is true");
+        $stmt->execute();
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    if (count($abss) != 0) {
+
+        // Ensure $abss is defined even if no results were found
+        $abss = $abss ?? [];
+
+        // Convert the fetched associative arrays into Absence objects
+        $absences = [];
+        foreach ($abss as $row) {
             $absenceA = new ProofAValide(
                 $row['lname'],
                 $row['fname'],
-                $row['dates'],
-                $row['datee'],
+                $row['datestart'],
+                $row['dateend'],
                 $row['datereturn'],
                 $row['motif'],
-                $row['id']
+                $row['idproof']
+
             );
             $absences[] = $absenceA;
-            $absenceA->setBlocked(true);
-            $absenceA->setApproved(true);
         }
-    }
-    // Compte le nombre d’absences trouvées (non utilisé ici, mais potentiellement utile)
-    $noffers = count($absences);
 
-    $conn = null;
-    $stmt = null;
-    $abss = null;
+        $noffers = count($absences);
+        $conn = null;
+        $stmt = null;
+        $abss = null;
+    }else{
+        $absences = [];
+    }
 
 } catch (PDOException $e) {
     echo $e->getMessage();
