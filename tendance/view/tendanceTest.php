@@ -76,6 +76,7 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
                     <div class="form-buttons">
                         <input type="submit" name="recherche" value="Rechercher" class="btn-search">
                         <a href="../controller/tendanceTest.php"><input type="button" value="Réinitialiser" class="btn-reset"></a>
+                        <div>* Modifier une table ou recherchez pour commencez </div>
                     </div>
                 </form>
             </div>
@@ -104,6 +105,12 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
                             <td><?= $abs->getControle() ? 'Oui' : 'Non' ?></td>
                         </tr>
                     <?php endforeach; ?>
+                <?php else : ?>
+                    <tr>
+                        <td colspan="6" style="text-align:center; padding:20px; color:#666;">
+                            Aucune absence ne correspond à ces filtres.
+                        </td>
+                    </tr>
                 <?php endif; ?>
                 </tbody>
             </table>
