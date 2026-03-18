@@ -145,9 +145,10 @@ require_once "../../init.php"; ?>
             <table border="1" cellpadding="8" cellspacing="0" class="tab-absences">
                 <thead>
                 <tr class="premiere">
+                    <th class="col_phone">Nom Prenom Date</th>
                     <th class="col_ordi">Nom</th>
                     <th class="col_ordi">Prénom</th>
-                    <th>Début</th>
+                    <th class="col_ordi">Début</th>
                     <th class="col_tablet">Fin</th> <th class="col_ordi">Retour</th>
                     <th class="col_ordi">Matière</th>
                     <th class="col_ordi">Cours</th>
@@ -157,10 +158,11 @@ require_once "../../init.php"; ?>
                 <tbody>
                 <?php foreach ($absencesM as $abs) : ?>
                     <tr>
+                        <td class="col_phone"><?php echo htmlspecialchars($abs->getLname()." ".$abs->getFname()." ".$abs->getDateStart()); ?></td>
                         <td class="col_ordi"><?php echo htmlspecialchars($abs->getLname()); ?></td>
                         <td class="col_ordi"><?php echo htmlspecialchars($abs->getFname()); ?></td>
 
-                        <td><?php echo $abs->getDateStart(); ?></td>
+                        <td class="col_ordi"><?php echo $abs->getDateStart(); ?></td>
 
                         <td class="col_tablet"><?php echo $abs->getDateEnd(); ?></td>
 
