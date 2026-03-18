@@ -51,6 +51,7 @@ button, a {
     margin: 0;
     display: flex;
 
+
     .button {
         margin: 0 25px 0 25px;
     }}
@@ -263,6 +264,7 @@ footer {
     color: #333;
 }
 
+
 @media only screen and (max-width: 875px) {
     .container {
         justify-content: space-between;
@@ -278,17 +280,18 @@ footer {
         flex-direction: column;
         position: absolute;
         top: 100%; /* Se place juste sous la navbar */
-        left: 0;
-        width: 100%;
+        width: 50%;
         background-color: #f8f8f8;
         border-bottom: #818181 solid 2px;
         padding: 15px 0;
         z-index: 100;
+        border-radius: 5px;
         box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     }
 
     .inContainerR.active {
         display: flex;
+        right: 0;
     }
 
     .inContainerR .button {

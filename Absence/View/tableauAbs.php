@@ -13,11 +13,6 @@ require_once "../../init.php"; ?>
     echo navbar();
     ?>
 </head>
-
-
-
-
-
 <body>
 <main>
 
