@@ -14,7 +14,7 @@ class AccountM {
     }
 
     public function getUserByEmail($email) {
-        $query = "SELECT * FROM account WHERE email LIKE :email";
+        $query = "SELECT * FROM account WHERE LOWER(email) LIKE LOWER(:email)";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':email', $email);
         $stmt->execute();

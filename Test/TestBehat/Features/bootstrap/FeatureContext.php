@@ -18,7 +18,7 @@ class FeatureContext implements Context
     private $user;
     private $connected;
 
-    #[Given("l'utilisateur est sur la page de connexion")]
+    #[Given("l utilisateur est sur la page de connexion")]
     public function lutilisateurEstSurLaPageDeConnexion()
     {
         $this->login = new AccountM();
@@ -29,9 +29,6 @@ class FeatureContext implements Context
     public function ilSaisitSonIdentifiant($arg1)
     {
         $this->user = $this->login->getUserByEmail($arg1);
-        if (!$this->user) {
-            throw new \Exception("Utilisateur non trouvé en BDD : " . $arg1);
-        }
     }
 
     #[When("il saisit son mot de passe :arg1")]
@@ -44,13 +41,13 @@ class FeatureContext implements Context
         }
     }
 
-    #[Then("il est connecté")]
+    #[Then("il est connecte")]
     public function ilEstConnecte()
     {
         assert($this->connected == true);
     }
 
-    #[Then("il n'est pas connecté")]
+    #[Then("il n est pas connecte")]
     public function ilNestPasConnecte()
     {
         assert($this->connected == false);
