@@ -13,15 +13,13 @@
 </head>
 <body>
 <main class="displayAbsences">
-    <form method="Post" class="formu">
-        Nom :
-        <input type="text" name="nom"
-               value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
-        <br>Prénom :
-        <input type="text" name="prenom"
-               value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
-        <input type="submit" name="recherche" value="Rechercher">
-    </form>
+    <div class="displayAbsences">
+        <form method="Post" class="formu">
+            Nom :
+            <input type="text" id="nom" name="nom">
+            Prénom :
+            <input type="text" id="prenom" name="prenom">
+        </form>
     <p>Voici l'historique des décisions d'absences avec justificatif/s donnée/s :</p>
 
 
@@ -43,7 +41,7 @@
                 <th>Details</th>
             </tr>
             </thead>
-            <tbody>
+            <tbody id="resultats">
             <?php foreach ($absences as $abs) { ?>
                 <tr>
                     <td><?php echo $abs->getLname(); ?></td>
@@ -73,5 +71,34 @@
 include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
+
+<script>
+    let timer;
+
+    document.getElementById("nom").addEventListener("keyup", rechercher);
+    document.getElementById("prenom").addEventListener("keyup", rechercher);
+
+    function rechercher() {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            let nom = document.getElementById("nom").value;
+            let prenom = document.getElementById("prenom").value;
+
+            fetch("../controller/AjaxRecherche.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "nom=" + encodeURIComponent(nom) + "&prenom=" + encodeURIComponent(prenom)
+            })
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById("resultats").innerHTML = data;
+                });
+
+        }, 300);
+    }
+</script>
 </body>
 </html>
