@@ -75,7 +75,7 @@ include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
 
-<script src="Test.js"></script>
+<script src="../controller/Test.js"></script>
 </body>
 
 </html>
