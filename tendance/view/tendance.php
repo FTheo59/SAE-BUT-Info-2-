@@ -149,7 +149,8 @@ require_once "../../init.php"; ?>
                     <th class="col_ordi">Nom</th>
                     <th class="col_ordi">Prénom</th>
                     <th class="col_ordi">Début</th>
-                    <th class="col_tablet">Fin</th> <th class="col_ordi">Retour</th>
+                    <th class="col_tablet">Fin</th>
+                    <th class="col_ordi">Retour</th>
                     <th class="col_ordi">Matière</th>
                     <th class="col_ordi">Cours</th>
                     <th class="col_ordi">Contrôle</th>
