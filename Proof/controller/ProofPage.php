@@ -2,7 +2,6 @@
 require "../../init.php";
 include "../../InfosBDD.php";
 include "../../modele/CalculDateRetour.php";
-include "../../modele/Mail.php";
 
 try {
     $pdoc = new InfosBDD();
@@ -39,6 +38,11 @@ try {
         $sql->bindParam(":idUser", $idUser);
         $sql->execute();
         $nb = $sql->fetchAll();
+
+        if (count($nb) == 0) {
+            header("location: ../Vue/proofpage.php?error=no_absence_found");
+            exit();
+        }
 
         $fr = new CalculDateRetour();
 
@@ -87,9 +91,7 @@ try {
             $req2->execute();
         }
 
-        // Envoi de l'email de confirmation à l'étudiant
-        $mailSender = new Mail();
-        $mailSender->envoyerConfirmationDepot($email);
+
 
 
         header("location: ../../Accueil/controleur/Accueil.php");

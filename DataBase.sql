@@ -162,3 +162,13 @@ CREATE TABLE IF NOT EXISTS HistoriqueFichier
     dateImport timestamp not null default now()
 );
 --DROP TABLE historiquefichier;
+
+SELECT account.lname, account.fname,
+       proof.dateStart as dateS,
+       proof.dateEnd as dateE,
+       datereturn,
+       proof.motif,
+       proof.idProof as id
+From absence join proof using (idproof)
+             join account using (idUser)
+where Proof.idProof is not null

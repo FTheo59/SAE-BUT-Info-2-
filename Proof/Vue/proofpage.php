@@ -33,6 +33,11 @@
                 if(this.value && dateDebut.value && this.value <= dateDebut.value){
                     this.setCustomValidity('La date de fin doit être supérieure à la date de début.');
                 }"><br>
+        <div id="absenceStatus" style="margin-bottom: 10px; font-weight: bold;"></div>
+
+        <?php if (isset($_GET['error']) && $_GET['error'] == 'no_absence_found'): ?>
+            <p style="color: red;">Aucune absence trouvée pour les dates sélectionnées.</p>
+        <?php endif; ?>
 
         <label>Motif :</label>
         <select name="motif" id="motif" required onchange="gererAutreMotif()">
