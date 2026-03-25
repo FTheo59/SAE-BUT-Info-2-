@@ -46,6 +46,48 @@ fileInput.addEventListener('change', (e) => {
     fileInput.value = ''; // Reset input to allow selecting same file again
 });
 
+// Dynamic Absence Check
+const dateDebutInput = form.querySelector('input[name="dateDebut"]');
+const dateFinInput = form.querySelector('input[name="dateFin"]');
+const statusDiv = document.getElementById('absenceStatus');
+
+async function checkAbsenceDynamic() {
+    const dateDebut = dateDebutInput.value;
+    const dateFin = dateFinInput.value;
+
+    if (!dateDebut || !dateFin) {
+        statusDiv.textContent = '';
+        return;
+    }
+
+    try {
+        const formData = new FormData();
+        formData.append('dateDebut', dateDebut);
+        formData.append('dateFin', dateFin);
+
+        const response = await fetch('../controller/checkAbsence.php', {
+            method: 'POST',
+            body: formData
+        });
+        const result = await response.json();
+
+        if (result.exists) {
+            statusDiv.textContent = 'Absence correspondante trouvée.';
+            statusDiv.style.color = 'green';
+            if (submitBtn) submitBtn.disabled = false;
+        } else {
+            statusDiv.textContent = 'Aucune absence trouvée pour ces dates.';
+            statusDiv.style.color = 'red';
+            if (submitBtn) submitBtn.disabled = true;
+        }
+    } catch (error) {
+        console.error('Error checking absence:', error);
+    }
+}
+
+dateDebutInput.addEventListener('change', checkAbsenceDynamic);
+dateFinInput.addEventListener('change', checkAbsenceDynamic);
+
 // Affiche la liste des fichiers sélectionnés dans l'interface
 function renderFiles() {
     fileListContainer.innerHTML = '';
@@ -88,15 +130,44 @@ form.addEventListener('submit', async (e) => {
         return;
     }
 
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.value = 'Upload en cours...';
+    // Vérification de la longueur des noms de fichiers
+    for (const file of selectedFiles) {
+        if (file.name.length > 100) {
+            alert(`Le nom du fichier "${file.name}" est trop long (max 100 caractères). Veuillez le renommer.`);
+            return;
+        }
     }
 
-    const uploadedPaths = [];
-    const timestamp = Math.floor(Date.now() / 1000);
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.value = 'Vérification...';
+    }
 
     try {
+        // Vérifier si une absence existe pour ces dates
+        const formData = new FormData(form);
+        const response = await fetch('../controller/checkAbsence.php', {
+            method: 'POST',
+            body: formData
+        });
+        const result = await response.json();
+
+        if (!result.exists) {
+            alert('Aucune absence trouvée pour les dates sélectionnées.');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.value = 'Soumettre';
+            }
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.value = 'Upload en cours...';
+        }
+
+        const uploadedPaths = [];
+        const timestamp = Math.floor(Date.now() / 1000);
+
         // Boucle d'upload pour chaque fichier sélectionné
         for (const file of selectedFiles) {
             const safeFileName = file.name.replace(/\s+/g, '-');
