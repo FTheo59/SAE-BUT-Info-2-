@@ -57,12 +57,12 @@ function navbar()
             $userLinks = '
                 <a href="../../Absence/controller/absList.php" class="button dropbtn">Justifier mes absences</a>
                 <a href="../../HistoriqueEtudiant/controller/histAbsStudent.php" class="button dropbtn">Absences justifiées</a>
-                <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance des absences</a>';
+                <a href="../../tendance/controller/tendanceTest.php" class="button dropbtn">Tendance des absences</a>';
         } elseif ($_SESSION['role'] == 1) {
             $userLinks = '
                 <a href="../../ProofExamine/controller/proofexamine.php" class="button dropbtn">À valider</a>
                 <a href="../../HistoriqueAbs/controller/histAbs.php" class="button dropbtn">Historique</a>
-                <a href="../../tendance/controller/tendance.php" class="button dropbtn">Tendance</a>
+                <a href="../../tendance/controller/tendanceTest.php" class="button dropbtn">Tendance</a>
                 <a href="../../ListeEtudiants/controller/listeEtudiants.php" class="button dropbtn">Étudiants</a>';
         } elseif ($_SESSION['role'] == 0) {
             $userLinks = '

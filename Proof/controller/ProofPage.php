@@ -2,7 +2,6 @@
 require "../../init.php";
 include "../../InfosBDD.php";
 include "../../modele/CalculDateRetour.php";
-include "../../modele/Mail.php";
 
 try {
     $pdoc = new InfosBDD();
@@ -39,6 +38,11 @@ try {
         $sql->bindParam(":idUser", $idUser);
         $sql->execute();
         $nb = $sql->fetchAll();
+
+        if (count($nb) == 0) {
+            header("location: ../Vue/proofpage.php?error=no_absence_found");
+            exit();
+        }
 
         $fr = new CalculDateRetour();
 
@@ -86,6 +90,7 @@ try {
             $req2->bindParam(":idAbs", $value['idabs']);
             $req2->execute();
         }
+
 
 
 

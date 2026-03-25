@@ -33,6 +33,11 @@
                 if(this.value && dateDebut.value && this.value <= dateDebut.value){
                     this.setCustomValidity('La date de fin doit être supérieure à la date de début.');
                 }"><br>
+        <div id="absenceStatus" style="margin-bottom: 10px; font-weight: bold;"></div>
+
+        <?php if (isset($_GET['error']) && $_GET['error'] == 'no_absence_found'): ?>
+            <p style="color: red;">Aucune absence trouvée pour les dates sélectionnées.</p>
+        <?php endif; ?>
 
         <label>Motif :</label>
         <select name="motif" id="motif" required onchange="gererAutreMotif()">
@@ -44,24 +49,7 @@
         </select><br>
 
         <div id="autreMotifZone"></div>
-        <script>
-            function gererAutreMotif() {
-                const select = document.getElementById("motif");
-                const zone = document.getElementById("autreMotifZone");
 
-                // Si "Autre" est sélectionné
-                if (select.value === "Autre") {
-                    zone.innerHTML = `
-            <label>Précisez le motif :</label>
-            <input type="text" name="autreOption" required placeholder="Entrez le motif ici">
-            <br> <br>
-        `;
-                } else {
-                    // Supprimer le champ si on change d’option
-                    zone.innerHTML = "";
-                }
-            }
-        </script>
 
 
         <label>Justificatif :</label><p style="color: red; font-size: 11px">*pdf seulement compris, convertis ton image en pdf :<a href="https://www.freepdfconvert.com/fr">ici</a></p>

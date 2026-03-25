@@ -24,7 +24,7 @@ try {
     if (isset($_POST["recherche"])) {
         // Case 1: No first name and no last name provided → select all non-blocked absences
         if ($nom == '' && $prenom == '') {
-            $sql = "SELECT Account.fname,Account.lname,proof.datestart as DateS,proof.dateend as dateE,datereturn ,Proof.idProof as id
+            $sql = "SELECT Account.fname,Account.lname,proof.datestart as DateS,proof.dateend as dateE,datereturn, motif ,Proof.idProof as id
                     FROM Proof
                     Join ProofExamine USING (idProof)
                     JOIN Absence USING (idProof)
@@ -34,7 +34,7 @@ try {
             $stmt = $pdo->prepare($sql);
         } // Case 2: Only first name provided → filter by first name (case insensitive)
         elseif ($nom == '' && $prenom != '') {
-            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn, motif ,Proof.idProof as id
                     FROM Proof
                     Join ProofExamine USING (idProof)
                     JOIN Absence USING (idProof)
@@ -46,7 +46,7 @@ try {
             $stmt->bindParam(":prenom", $prenom);
         } // Case 3: Only last name provided → filter by last name (case insensitive)
         elseif ($nom != '' && $prenom == '') {
-            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn, motif ,Proof.idProof as id
                     FROM Proof
                     Join ProofExamine USING (idProof)
                     JOIN Absence USING (idProof)
@@ -58,7 +58,7 @@ try {
             $stmt->bindParam(":nom", $nom);
         }         // Case 4: Both first name and last name provided → filter by both (case insensitive)
         else {
-            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn ,Proof.idProof as id
+            $sql = "SELECT Account.fname,Account.lname, proof.dateStart as dateS  ,Proof.dateEnd as dateE , datereturn, motif ,Proof.idProof as id
                     FROM Proof
                     Join ProofExamine USING (idProof)
                     JOIN Absence USING (idProof)
