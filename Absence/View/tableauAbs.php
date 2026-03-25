@@ -20,6 +20,9 @@ require_once "../../init.php"; ?>
         .col_phone {
             display: table-cell !important;
         }
+        table{
+            font-size: 80%;
+        }
 
         /* --- 2. CONFIGURATION TABLETTE (ENTRE 600px ET 800px UNIQUEMENT) --- */
         @media screen and (min-width: 600px) and (max-width: 1100px) {

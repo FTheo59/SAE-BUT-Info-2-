@@ -20,6 +20,9 @@
         .col_phone {
             display: table-cell !important;
         }
+        table{
+            font-size: 80%;
+        }
 
         /* --- 2. TABLETTE (600px à 1100px) --- */
         @media screen and (min-width: 600px) and (max-width: 1100px) {
