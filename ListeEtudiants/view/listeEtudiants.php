@@ -349,13 +349,152 @@ echo navbar();
             z-index: 999;
         }
         .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Mobile top bar (cachée par défaut) */
+        .mobile-topbar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+        .mobile-topbar-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        /* Bouton hamburger */
+        .btn-hamburger {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 36px; height: 36px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            padding: 8px;
+            transition: background var(--transition);
+        }
+        .btn-hamburger:hover { background: var(--border); }
+        .btn-hamburger span {
+            display: block;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .3s ease;
+        }
+        .btn-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .btn-hamburger.open span:nth-child(2) { opacity: 0; }
+        .btn-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* Overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 299;
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+        .sidebar-overlay.visible { opacity: 1; }
+
+        /* Bouton fermer dans le drawer */
+        .sidebar-close {
+            display: none;
+            position: absolute;
+            top: 14px; right: 14px;
+            width: 32px; height: 32px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 1.1rem;
+            transition: background var(--transition), color var(--transition);
+        }
+        .sidebar-close:hover { background: var(--border); color: var(--text); }
+
+        /* ── Tablette (≤ 1024px) ── */
+        @media (max-width: 1024px) {
+            main { padding: 16px; gap: 14px; }
+            .sidebar { width: 240px; height: calc(100vh - 100px); padding: 16px; }
+            .content { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+            .stat-card .count { font-size: 2.2rem; }
+        }
+
+        /* ── Mobile (≤ 768px) ── */
+        @media (max-width: 768px) {
+            .mobile-topbar { display: flex; }
+            .sidebar-overlay { display: block; }
+            .sidebar-close { display: flex; }
+
+            main { padding: 12px; flex-direction: column; gap: 12px; }
+
+            .sidebar {
+                position: fixed;
+                top: 0; left: 0;
+                height: 100dvh;
+                width: min(300px, 85vw);
+                border-radius: 0 var(--radius) var(--radius) 0;
+                border-left: none;
+                z-index: 300;
+                transform: translateX(-105%);
+                padding-top: 60px;
+                transition: transform .3s cubic-bezier(.4,0,.2,1);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+                box-shadow: 4px 0 32px rgba(0,0,0,.5);
+            }
+
+            .content { width: 100%; padding: 16px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .stat-card .count { font-size: 2rem; }
+            .student-header h2 { font-size: 1.1rem; }
+            .student-header .big-avatar { width: 42px; height: 42px; font-size: 1rem; }
+            .toast { bottom: 16px; right: 16px; left: 16px; }
+        }
+
+        /* ── Petit mobile (≤ 420px) ── */
+        @media (max-width: 420px) {
+            .stat-card { padding: 14px 10px; }
+            .stat-card .count { font-size: 1.7rem; }
+            .stat-card h4 { font-size: .65rem; }
+            .content { padding: 12px; }
+        }
+
+        /* ── Paysage mobile ── */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
+        }
     </style>
 </head>
 <body>
+<!-- Barre mobile sticky -->
+<div class="mobile-topbar" id="mobileTopbar">
+    <span class="mobile-topbar-title">Tendances Absences</span>
+    <button class="btn-hamburger" id="btnHamburger" aria-label="Ouvrir les filtres" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+</div>
 
+<!-- Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 <main>
     <!-- ── Sidebar ─────────────────────────────────────────────────────── -->
     <aside class="sidebar">
+        <button class="sidebar-close" id="btnCloseSidebar" aria-label="Fermer">✕</button>
         <span class="sidebar-title">Recherche</span>
 
         <form id="filterForm" class="search-form" onsubmit="return false;">
@@ -407,6 +546,35 @@ echo footer();
 ?>
 
 <script>
+    /* ── Drawer / Hamburger ── */
+    const sidebar         = document.getElementById('sidebar');
+    const overlay         = document.getElementById('sidebarOverlay');
+    const btnHamburger    = document.getElementById('btnHamburger');
+    const btnCloseSidebar = document.getElementById('btnCloseSidebar');
+
+    function openSidebar() {
+        sidebar.classList.add('open');
+        overlay.classList.add('visible');
+        btnHamburger.classList.add('open');
+        btnHamburger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('visible');
+        btnHamburger.classList.remove('open');
+        btnHamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    btnHamburger.addEventListener('click', () =>
+        sidebar.classList.contains('open') ? closeSidebar() : openSidebar()
+    );
+    btnCloseSidebar.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeSidebar();
+    });
     const AJAX_URL   = '../controller/Ajax_liste_etu.php';
     let activeId     = null;
     let currentFilters = {};
@@ -481,6 +649,7 @@ echo footer();
         document.querySelectorAll('.student-link').forEach(l => l.classList.remove('active'));
         el.classList.add('active');
         activeId = id;
+        if (window.innerWidth <= 768) closeSidebar(); // ferme le drawer sur mobile
 
         loadStats(id);
     }
