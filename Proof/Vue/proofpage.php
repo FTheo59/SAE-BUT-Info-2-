@@ -49,9 +49,7 @@
         </select><br>
 
         <div id="autreMotifZone"></div>
-        <script src="test.js">
 
-        </script>
 
 
         <label>Justificatif :</label><p style="color: red; font-size: 11px">*pdf seulement compris, convertis ton image en pdf :<a href="https://www.freepdfconvert.com/fr">ici</a></p>
