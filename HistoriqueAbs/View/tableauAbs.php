@@ -20,7 +20,7 @@
         <br>Prénom :
         <input type="text" name="prenom"
                value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
-        <input type="submit" name="recherche" value="Rechercher">
+        <button type="button" id="resetBtn">Réinitialiser</button>
     </form>
     <p>Voici l'historique des décisions d'absences avec justificatif/s donnée/s :</p>
 
