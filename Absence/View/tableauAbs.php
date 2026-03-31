@@ -109,7 +109,9 @@ require_once "../../init.php"; ?>
                     </td>
 
                     <td class="col_phone">
-                        <button type="button">Details</button>
+                        <a href="../controller/detail.php?dateStart=<?= urlencode($abs->getDateStart()) ?>&fname=<?= urlencode($abs->getFname()) ?>&lname=<?= urlencode($abs->getLname()) ?>">
+                            <button type="button">Détails</button>
+                        </a>
                     </td>
                 </tr>
             <?php endforeach; ?>
