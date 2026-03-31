@@ -4,7 +4,7 @@ function renderChart(points) {
     chart = new CanvasJS.Chart("chartContainer", {
         animationEnabled: true,
         theme: "light2",
-        title: { text: "Distribution des Absences" },
+        title: {text: "Distribution des Absences"},
         data: [{
             type: "pie",
             indexLabel: "{label}: #percent%",
@@ -14,7 +14,7 @@ function renderChart(points) {
     chart.render();
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('ajaxForm');
 
     // Fonction pour envoyer le formulaire en AJAX
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
         xhr.open('POST', form.action, true);
         xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
 
-        xhr.onreadystatechange = function() {
+        xhr.onreadystatechange = function () {
             if (xhr.readyState === 4 && xhr.status === 200) {
                 try {
                     const data = JSON.parse(xhr.responseText);
@@ -45,18 +45,31 @@ document.addEventListener('DOMContentLoaded', function() {
                     // Mise à jour du tableau
                     const tbody = document.getElementById('table-body');
                     if (tbody) {
-                        tbody.innerHTML = '';
-                        data.absences.forEach(abs => {
-                            const row = `<tr>
-                                <td>${abs.lname}</td>
-                                <td>${abs.fname}</td>
-                                <td>${abs.dateStart}</td>
-                                <td>${abs.matiere}</td>
-                                <td>${abs.cours}</td>
-                                <td>${abs.controle}</td>
-                            </tr>`;
-                            tbody.insertAdjacentHTML('beforeend', row);
-                        });
+                        tbody.innerHTML = ''; // On vide le tableau[cite: 5]
+
+                        if (data.absences && data.absences.length > 0) {
+                            // S'il y a des résultats, on les affiche[cite: 5]
+                            data.absences.forEach(abs => {
+                                const row = `<tr>
+                                                        <td>${abs.lname}</td>
+                                                        <td>${abs.fname}</td>
+                                                        <td>${abs.dateStart}</td>
+                                                        <td>${abs.matiere}</td>
+                                                        <td>${abs.cours}</td>
+                                                        <td>${abs.controle}</td>
+                                                    </tr>`;
+                                tbody.insertAdjacentHTML('beforeend', row);
+                            });
+                        } else {
+                            // SI AUCUN RÉSULTAT : On affiche le message d'erreur[cite: 3, 12]
+                            const emptyRow = `<tr>
+                                                        <td colspan="6" style="text-align:center; padding:20px; color:#666;">
+                                                            Aucune absence ne correspond à ces filtres.
+                                                        </td>
+                                                    </tr>`;
+                            tbody.innerHTML = emptyRow;
+                        }
+
                     }
                 } catch (e) {
                     console.error("Erreur lors du filtrage :", e);
@@ -73,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Empêcher le rechargement de la page si on appuie sur Entrée
-    form.addEventListener('submit', function(e) {
+    form.addEventListener('submit', function (e) {
         e.preventDefault();
         submitForm();
     });

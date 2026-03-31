@@ -56,40 +56,28 @@ require_once "../../init.php"; ?>
 </head>
 <body>
 <main>
+    <div class="displayAbsences">
+        <?php if ($_SESSION["role"] != 3): ?>
+            <form method="Post" class="formu" id="searchForm">
+                Nom : <input type="text" name="nom" id="nom" value="<?= htmlspecialchars($nom) ?>">
+                Prénom : <input type="text" name="prenom" id="prenom" value="<?= htmlspecialchars($prenom) ?>">
+                <button type="button" id="resetBtn">Réinitialiser</button>
+                <input type="hidden" name="recherche" value="true">
+            </form>
+        <?php endif; ?>
 
-<?php
-    if ($_SESSION["role"] != 3) {
-?>
-<div class="displayAbsences">
-    <form method="Post" class="formu">
-        Nom :
-        <input type="text" name="nom"
-               value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
-        <br>Prénom :
-        <input type="text" name="prenom"
-               value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
-        <input type="submit" name="recherche" value="Rechercher">
-    </form>
-    <?php } ?>
-    <p>Voici la liste de toutes les absences :</p>
+        <p>Voici la liste de toutes les absences :</p>
 
-
-    <?php if (empty($absences)) { ?>
-        <h2>Vous n'avez aucune absence</h2>
-
-
-    <?php } else {
-        if ($_SESSION["role"] == 3) {
-            echo '<a href="../../Proof/controller/ProofPage.php">
-                <button
-                        id="justification">
-                    Ajouter des justificatifs
-                </button></a>';
-        }
-
+        <div id="absencesResult">
+            <?php if (empty($absences)): ?>
+                <h2>Vous n'avez aucune absence</h2>
+            <?php else: ?>
+                <?php if ($_SESSION["role"] == 3): ?>
+                    <a href="../../Proof/controller/ProofPage.php"><button id="justification">Ajouter des justificatifs</button></a>
+                <?php endif; ?>
         ?>
 
-
+<!-- A regarder avec le ajax -->
     <div class="scrollable-table">
         <table>
             <thead>
@@ -130,10 +118,40 @@ require_once "../../init.php"; ?>
     </div>
 </div>
 
+                <div class="scrollable-table">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Nom</th><th>Prénom</th><th>Date début</th><th>Date fin</th>
+                            <?php if ($_SESSION["role"] != 3): ?><th>Date retour</th><?php endif; ?>
+                            <th>Matiere</th><th>Cours</th><th>Controle</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ($absences as $abs): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($abs->getLname()); ?></td>
+                                <td><?= htmlspecialchars($abs->getFname()); ?></td>
+                                <td><?= $abs->getDateStart(); ?></td>
+                                <td><?= $abs->getDateEnd(); ?></td>
+                                <?php if ($_SESSION["role"] != 3): ?><td><?= $abs->getDateReturn(); ?></td><?php endif; ?>
+                                <td><?= htmlspecialchars($abs->getMatiere()); ?></td>
+                                <td><?= htmlspecialchars($abs->getCours()); ?></td>
+                                <td><?= $abs->getControle() ? 'Oui' : 'Non'; ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
 </main>
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
+
+<script src="../controller/absenceRecherche.js"></script>
 </body>
 </html>
