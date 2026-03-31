@@ -1,14 +1,18 @@
 let chart;
 
 function renderChart(points) {
+    const container = document.getElementById("chartContainer");
+    if (!container) return;
+
     chart = new CanvasJS.Chart("chartContainer", {
         animationEnabled: true,
         theme: "light2",
-        title: { text: "Distribution des Absences" },
+        title: { text: "Distribution des Absences par Matière" },
         data: [{
             type: "pie",
             indexLabel: "{label}: #percent%",
-            dataPoints: points.length > 0 ? points : [{label: "Aucune donnée", y: 1}]
+            toolTipContent: "<b>{label}</b>: {y} absence(s)",
+            dataPoints: points
         }]
     });
     chart.render();
@@ -16,70 +20,55 @@ function renderChart(points) {
 
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('ajaxForm');
+    if (!form) return;
 
-    // Fonction pour envoyer le formulaire en AJAX
     function submitForm() {
-        const xhr = new XMLHttpRequest();
         const formData = new FormData(form);
         formData.append('recherche', '1');
 
-        xhr.open('POST', form.action, true);
-        xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
-
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4 && xhr.status === 200) {
-                try {
-                    const data = JSON.parse(xhr.responseText);
-
-                    // Mise à jour du graphique
-                    const chartSection = document.querySelector('.chart-section');
-                    if (chartSection) {
-                        if (data.dataPoints && data.dataPoints.length > 0) {
-                            chartSection.style.display = 'flex';
-                            renderChart(data.dataPoints);
-                        } else {
-                            chartSection.style.display = 'none';
-                        }
-                    }
-
-                    // Mise à jour du tableau
-                    const tbody = document.getElementById('table-body');
-                    if (tbody) {
-                        tbody.innerHTML = '';
-                        data.absences.forEach(abs => {
-                            const row = `<tr>
-                                <td>${abs.lname}</td>
-                                <td>${abs.fname}</td>
-                                <td>${abs.dateStart}</td>
-                                <td>${abs.matiere}</td>
-                                <td>${abs.cours}</td>
-                                <td>${abs.controle}</td>
-                            </tr>`;
-                            tbody.insertAdjacentHTML('beforeend', row);
-                        });
-                    }
-                } catch (e) {
-                    console.error("Erreur lors du filtrage :", e);
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+            .then(response => response.json())
+            .then(data => {
+                const chartSection = document.getElementById('chartSection');
+                if (data.dataPoints && data.dataPoints.length > 0) {
+                    chartSection.style.display = 'flex';
+                    renderChart(data.dataPoints);
+                } else {
+                    chartSection.style.display = 'none';
                 }
-            }
-        };
-        xhr.send(formData);
+
+                const tbody = document.getElementById('table-body');
+                tbody.innerHTML = '';
+                if (data.absences.length > 0) {
+                    data.absences.forEach(abs => {
+                        tbody.insertAdjacentHTML('beforeend', `
+                        <tr>
+                            <td>${abs.lname}</td>
+                            <td>${abs.fname}</td>
+                            <td>${abs.dateStart}</td>
+                            <td>${abs.matiere}</td>
+                            <td>${abs.cours}</td>
+                            <td>${abs.controle}</td>
+                        </tr>`);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Aucun résultat.</td></tr>';
+                }
+            })
+            .catch(error => console.error("Erreur AJAX :", error));
     }
 
-    // Écouter les changements sur tous les inputs et selects
-    form.querySelectorAll('input, select').forEach(element => {
-        // 'input' pour le texte (réaction immédiate), 'change' pour les selects/radios
-        element.addEventListener('input', submitForm);
+    form.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('change', submitForm);
     });
 
-    // Empêcher le rechargement de la page si on appuie sur Entrée
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        submitForm();
-    });
+    form.addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
 
-    // Chargement initial
-    if (typeof initialChartData !== 'undefined') {
+    if (typeof initialChartData !== 'undefined' && initialChartData.length > 0) {
         renderChart(initialChartData);
     }
 });

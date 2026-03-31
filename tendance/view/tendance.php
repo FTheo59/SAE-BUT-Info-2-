@@ -12,47 +12,6 @@ require_once "../../init.php"; ?>
     include_once "../../Accueil/vue/navbar.php";
     echo navbar();
     ?>
-    <style>
-        /* --- 1. CONFIGURATION PAR DÉFAUT (MOBILE < 600px) --- */
-        .col_ordi, .col_tablet {
-            display: none !important;
-        }
-        .col_phone {
-            display: table-cell !important;
-        }
-        table{
-            font-size: 80%;
-        }
-
-        /* --- 2. CONFIGURATION TABLETTE (ENTRE 600px ET 800px UNIQUEMENT) --- */
-        @media screen and (min-width: 600px) and (max-width: 1100px) {
-            .col_tablet {
-                display: table-cell !important; /* Elle s'affiche ici */
-            }
-            .col_ordi {
-                display: none !important;      /* Mais pas encore l'ordi */
-            }
-            .col_phone {
-                display: table-cell !important; /* On peut garder Infos ou le cacher */
-            }
-        }
-
-        /* --- 3. CONFIGURATION ORDINATEUR (> 801px) --- */
-        @media screen and (min-width: 1101px) {
-            .col_ordi {
-                display: table-cell !important;
-            }
-            .col_tablet {
-                display: none !important; /* Elle disparaît sur grand écran comme demandé */
-            }
-            .col_phone {
-                display: none !important;
-            }
-        }
-
-        /* Propreté du tableau */
-        .tab-absences { width: 100%; border-collapse: collapse; }
-    </style>
 </head>
 <body>
 <main>
@@ -145,43 +104,37 @@ require_once "../../init.php"; ?>
         <?php if (empty($absencesM)) { ?>
             <h2>Vous n'avez aucune absence</h2>
         <?php } else { ?>
-            <table border="1" cellpadding="8" cellspacing="0" class="tab-absences">
+            <table border="1" cellpadding="8" cellspacing="0">
                 <thead>
                 <tr class="premiere">
-                    <th class="col_phone">Nom Prenom Date</th>
-                    <th class="col_ordi">Nom</th>
-                    <th class="col_ordi">Prénom</th>
-                    <th class="col_ordi">Début</th>
-                    <th class="col_tablet">Fin</th>
-                    <th class="col_ordi">Retour</th>
-                    <th class="col_ordi">Matière</th>
-                    <th class="col_ordi">Cours</th>
-                    <th class="col_ordi">Contrôle</th>
-                    <th class="col_phone">Infos</th> </tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Date retour</th>
+                    <th>Matiere</th>
+                    <th>Cours</th>
+                    <th>Controle</th>
+                </tr>
                 </thead>
                 <tbody>
-                <?php foreach ($absencesM as $abs) : ?>
+                <?php foreach ($absencesM as $abs) { ?>
                     <tr>
-                        <td class="col_phone"><?php echo htmlspecialchars($abs->getLname()." ".$abs->getFname()." ".$abs->getDateStart()); ?></td>
-                        <td class="col_ordi"><?php echo htmlspecialchars($abs->getLname()); ?></td>
-                        <td class="col_ordi"><?php echo htmlspecialchars($abs->getFname()); ?></td>
+                        <td><?php echo $abs->getLname(); ?> </td>
+                        <td><?php echo $abs->getFname(); ?> </td>
+                        <td><?php echo $abs->getDateStart(); ?></td>
+                        <td><?php echo $abs->getDateEnd(); ?></td>
+                        <td><?php echo $abs->getDateReturn(); ?></td>
+                        <td><?php echo $abs->getMatiere(); ?></td>
+                        <td><?php echo $abs->getCours(); ?></td>
+                        <td><?php if ($abs->getControle()) {
+                                echo 'Oui';
+                            } else {
+                                echo 'Non';
+                            } ?></td>
 
-                        <td class="col_ordi"><?php echo $abs->getDateStart(); ?></td>
-
-                        <td class="col_tablet"><?php echo $abs->getDateEnd(); ?></td>
-
-                        <td class="col_ordi"><?php echo $abs->getDateReturn(); ?></td>
-                        <td class="col_ordi"><?php echo $abs->getMatiere(); ?></td>
-                        <td class="col_ordi"><?php echo $abs->getCours(); ?></td>
-                        <td class="col_ordi">
-                            <?php echo $abs->getControle() ? 'Oui' : 'Non'; ?>
-                        </td>
-
-                        <td class="col_phone">
-                            <button type="button">Details</button>
-                        </td>
                     </tr>
-                <?php endforeach; ?>
+                <?php } ?>
                 </tbody>
             </table>
         <?php } ?>
