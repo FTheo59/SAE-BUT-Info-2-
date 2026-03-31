@@ -7,7 +7,7 @@ function renderChart(points) {
         title: { text: "Répartition des Absences" },
         data: [{
             type: "pie",
-            startAngle: 240,
+            startAngle: 0,
             yValueFormatString: "##0",
             indexLabel: "{label} (#percent%)",
             dataPoints: points.length > 0 ? points : [{ label: "Aucune donnée", y: 1 }]
