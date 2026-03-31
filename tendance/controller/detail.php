@@ -38,33 +38,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['dateStart'], $_GET['fna
         $idUser = $_SESSION['idUser'];
 
         if ($role == 3) {
-            $sql = "SELECT a.lname, a.fname, ab.datestart, ab.dateend, ab.datereturn,
-                           m.nommatiere, ab.typecours, ab.controle, ab.idproof,
-                           pe.approved, pe.blocked, p.comment
-                    FROM Absence ab
-                    JOIN proofexamine pe USING (idabs)
-                    JOIN proof p ON ab.idproof = p.idproof
+            $sql = "SELECT ac.lname, ac.fname, a.datestart, a.dateend, a.datereturn,
+                           m.nommatiere, a.typecours, a.controle
+                    FROM Absence a
                     JOIN Matiere m USING (idmatiere)
-                    JOIN Account a USING (iduser)
-                    WHERE a.iduser = :idUser
-                      AND ab.datestart = :dateStart";
+                    JOIN Account ac USING (iduser)
+                    WHERE ac.iduser = :idUser
+                      AND a.datestart = :dateStart";
 
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':idUser',    $idUser);
             $stmt->bindParam(':dateStart', $dateStart);
 
         } else {
-            $sql = "SELECT a.lname, a.fname, ab.datestart, ab.dateend, ab.datereturn,
-                           m.nommatiere, ab.typecours, ab.controle, ab.idproof,
-                           pe.approved, pe.blocked, p.comment
-                    FROM Absence ab
-                    JOIN proofexamine pe USING (idabs)
-                    JOIN proof p ON ab.idproof = p.idproof
+            $sql = "SELECT ac.lname, ac.fname, a.datestart, a.dateend, a.datereturn,
+                           m.nommatiere, a.typecours, a.controle, a.idproof
+                    FROM Absence a
                     JOIN Matiere m USING (idmatiere)
-                    JOIN Account a USING (iduser)
-                    WHERE ab.datestart = :dateStart
-                      AND a.fname = :fname
-                      AND a.lname = :lname";
+                    JOIN Account ac USING (iduser)
+                    WHERE a.datestart = :dateStart
+                      AND ac.fname = :fname
+                      AND ac.lname = :lname";
 
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':dateStart', $dateStart);

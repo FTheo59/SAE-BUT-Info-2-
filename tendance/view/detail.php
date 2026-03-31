@@ -169,8 +169,6 @@ require_once "../../init.php"; ?>
                     </span>
                 </div>
 
-
-
                 <?php if (!empty($absence->getCommentaire())): ?>
                 <div class="detail-item detail-full">
                     <label>Commentaire</label>
