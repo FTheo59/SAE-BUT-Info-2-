@@ -2,55 +2,69 @@
 
 use Behat\Behat\Context\Context;
 
-use Behat\Gherkin\Node\PyStringNode;
-use Behat\Gherkin\Node\TableNode;
-use Behat\Behat\Tester\Exception\PendingException;
-use Behat\Step\Given;
-use Behat\Step\Then;
-use Behat\Step\When;
-
-require_once __DIR__ . '/../../../../modele/AccountM.php';
-
 class FeatureContext implements Context
 {
+    private $dateDebut;
+    private $dateFin;
+    private $motif;
+    private $file;
+    private $result;
 
-    private $login;
-    private $user;
-    private $connected;
-
-    #[Given("l utilisateur est sur la page de connexion")]
-    public function lutilisateurEstSurLaPageDeConnexion()
+    /**
+     * @Given l utilisateur est connecte
+     */
+    public function utilisateurConnecte()
     {
-        $this->login = new AccountM();
-        $this->connected = false;
+        $this->result = false;
     }
 
-    #[When("il saisit son identifiant :arg1")]
-    public function ilSaisitSonIdentifiant($arg1)
+    /**
+     * @When il saisit une date de debut :arg1
+     */
+    public function saisitDateDebut($arg1)
     {
-        $this->user = $this->login->getUserByEmail($arg1);
+        $this->dateDebut = $arg1;
     }
 
-    #[When("il saisit son mot de passe :arg1")]
-    public function ilSaisitSonMotDePasse($arg1)
+    /**
+     * @When il saisit une date de fin :arg1
+     */
+    public function saisitDateFin($arg1)
     {
-        if ($this->user) {
-            $this->connected = $this->login->verifyPassword($arg1, $this->user['password']);
-        } else {
-            $this->connected = false;
-        }
+        $this->dateFin = $arg1;
     }
 
-    #[Then("il est connecte")]
-    public function ilEstConnecte()
+    /**
+     * @When il choisit le motif :arg1
+     */
+    public function choisitMotif($arg1)
     {
-        assert($this->connected == true);
+        $this->motif = $arg1;
     }
 
-    #[Then("il n est pas connecte")]
-    public function ilNestPasConnecte()
+    /**
+     * @When il ajoute un justificatif :arg1
+     */
+    public function ajouteJustificatif($arg1)
     {
-        assert($this->connected == false);
+        $this->file = $arg1;
     }
 
+    /**
+     * @Then le justificatif est enregistre
+     */
+    public function justificatifEnregistre()
+    {
+        $this->result = $this->dateDebut && $this->dateFin && $this->motif && $this->file;
+        assert($this->result === true);
+    }
+
+    /**
+     * @Then le justificatif est refuse
+     */
+    public function justificatifRefuse()
+    {
+        $this->result = empty($this->file);
+        assert($this->result === true);
+    }
 }

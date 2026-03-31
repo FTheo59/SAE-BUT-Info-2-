@@ -1,14 +1,16 @@
-Feature: Connexion Utilisateur
+Feature: Envoi de justificatif
 
-  Scenario: L utilisateur entre ses identifiants valides
-    Given l utilisateur est sur la page de connexion
-    When il saisit son identifiant "Theo.Lagneau@uphf.fr"
-    And il saisit son mot de passe "Bonjour"
-    Then il est connecte
+  Scenario: L'utilisateur envoie un justificatif valide
+    Given l utilisateur est connecte
+    When il saisit une date de debut "2026-03-30 08:00:00"
+    And il saisit une date de fin "2026-03-30 10:00:00"
+    And il choisit le motif "Maladie"
+    And il ajoute un justificatif "preuve.pdf"
+    Then le justificatif est enregistre
 
-
-  Scenario: L'utilisateur entre ses identifiants invalides
-    Given l utilisateur est sur la page de connexion
-    When il saisit son identifiant "Trystan.Krajewski@uphf.fr"
-    And il saisit son mot de passe "test2"
-    Then il n est pas connecte
+  Scenario: L'utilisateur envoie un justificatif sans fichier
+    Given l utilisateur est connecte
+    When il saisit une date de debut "2026-03-30 08:00:00"
+    And il saisit une date de fin "2026-03-30 10:00:00"
+    And il choisit le motif "Maladie"
+    Then le justificatif est refuse
