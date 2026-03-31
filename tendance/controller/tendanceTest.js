@@ -31,10 +31,8 @@ document.addEventListener('DOMContentLoaded', function () {
         })
             .then(response => response.json())
             .then(data => {
-                // 1. Mettre à jour le graphique
                 renderChart(data.dataPoints);
 
-                // 2. Mettre à jour le tableau avec les classes RESPONSIVES
                 tbody.innerHTML = '';
                 if (data.absences && data.absences.length > 0) {
                     data.absences.forEach(abs => {
@@ -47,8 +45,12 @@ document.addEventListener('DOMContentLoaded', function () {
                         <td class="col_ordi">${abs.matiere}</td>
                         <td class="col_ordi">${abs.cours}</td>
                         <td class="col_ordi">${abs.controle}</td>
-                        <td class="col_phone"><button type="button">Détails</button></td>
-                    </tr>`;
+                        <td class="col_phone">
+                            <a href="../controller/detail.php?dateStart=${encodeURIComponent(abs.dateStart)}&fname=${encodeURIComponent(abs.fname)}&lname=${encodeURIComponent(abs.lname)}">
+                                <button type="button">Détails</button>
+                            </a>
+                        </td>                    
+                        </tr>`;
                         tbody.insertAdjacentHTML('beforeend', row);
                     });
                 } else {
@@ -58,7 +60,6 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(error => console.error('Erreur AJAX:', error));
     }
 
-    // Écouter les changements pour filtrage en temps réel
     form.querySelectorAll('input, select').forEach(el => {
         el.addEventListener('input', updateTableAndChart);
     });
@@ -68,7 +69,6 @@ document.addEventListener('DOMContentLoaded', function () {
         updateTableAndChart();
     });
 
-    // Affichage initial
     renderChart(initialChartData);
-    updateTableAndChart(); // Pour remplir le tableau au chargement
+    updateTableAndChart();
 });

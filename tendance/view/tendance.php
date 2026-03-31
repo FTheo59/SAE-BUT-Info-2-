@@ -160,12 +160,11 @@ require_once "../../init.php"; ?>
                     <th class="col_phone">Infos</th> </tr>
                 </thead>
                 <tbody>
-                <?php foreach ($absencesM as $abs) : ?>
+                <?php foreach ($absencesM as $abs) :?>
                     <tr>
                         <td class="col_phone"><?php echo htmlspecialchars($abs->getLname()." ".$abs->getFname()." ".$abs->getDateStart()); ?></td>
                         <td class="col_ordi"><?php echo htmlspecialchars($abs->getLname()); ?></td>
                         <td class="col_ordi"><?php echo htmlspecialchars($abs->getFname()); ?></td>
-
                         <td class="col_ordi"><?php echo $abs->getDateStart(); ?></td>
 
                         <td class="col_tablet"><?php echo $abs->getDateEnd(); ?></td>
@@ -178,7 +177,9 @@ require_once "../../init.php"; ?>
                         </td>
 
                         <td class="col_phone">
-                            <button type="button">Details</button>
+                            <a href="../controller/detail.php?datestart=<?= urlencode($abs->datestart) ?>&fname=<?= urlencode($abs->getFname()) ?>&lname=<?= urlencode($abs->getLname()) ?>">
+                                Détails
+                            </a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
