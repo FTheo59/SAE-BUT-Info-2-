@@ -112,7 +112,7 @@ require_once "../../init.php"; ?>
                         <button type="button">Details</button>
                     </td>
                 </tr>
-            <?php endforeach; }?>
+            <?php endforeach; ?>
             </tbody>
         </table>
     </div>
