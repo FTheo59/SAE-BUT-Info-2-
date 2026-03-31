@@ -16,6 +16,79 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
     include_once "../../Accueil/vue/navbar.php";
     echo navbar();
     ?>
+
+    <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+    <script>
+        window.onload = function () {
+            // Pass PHP array to JavaScript
+            var dataPoints = <?php echo json_encode($chartData, JSON_NUMERIC_CHECK); ?>;
+
+            // If data is empty, handle gracefully (optional)
+            if(dataPoints.length === 0) {
+                dataPoints = [{label: "Aucune donnée", y: 1}];
+            }
+
+            var chart = new CanvasJS.Chart("chartContainer", {
+                animationEnabled: true,
+                exportEnabled: true,
+                theme: "light2",
+                title:{
+                    text: "Répartition des Absences"
+                },
+                subtitles: [{
+                    text: "Par Matière"
+                }],
+                data: [{
+                    type: "pie",
+                    showInLegend: true,
+                    legendText: "{label}",
+                    indexLabelFontSize: 14,
+                    indexLabel: "{label} - #percent%",
+                    yValueFormatString: "#,##0",
+                    dataPoints: dataPoints
+                }]
+            });
+            chart.render();
+        }
+    </script>
+    <style>
+        /* --- 1. CONFIGURATION PAR DÉFAUT (MOBILE < 600px) --- */
+        .col_ordi, .col_tablet {
+            display: none !important;
+        }
+        .col_phone {
+            display: table-cell !important;
+        }
+
+        /* --- 2. CONFIGURATION TABLETTE (ENTRE 600px ET 800px UNIQUEMENT) --- */
+        @media screen and (min-width: 600px) and (max-width: 1100px) {
+            .col_tablet {
+                display: table-cell !important; /* Elle s'affiche ici */
+            }
+            .col_ordi {
+                display: none !important;      /* Mais pas encore l'ordi */
+            }
+            .col_phone {
+                display: table-cell !important; /* On peut garder Infos ou le cacher */
+            }
+        }
+
+        /* --- 3. CONFIGURATION ORDINATEUR (> 801px) --- */
+        @media screen and (min-width: 1101px) {
+            .col_ordi {
+                display: table-cell !important;
+            }
+            .col_tablet {
+                display: none !important; /* Elle disparaît sur grand écran comme demandé */
+            }
+            .col_phone {
+                display: none !important;
+            }
+        }
+
+        /* Propreté du tableau */
+        .tab-absences { width: 100%; border-collapse: collapse; }
+    </style>
 </head>
 <body>
 <main>
@@ -85,33 +158,44 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
                 <div id="chartContainer"></div>
             </div>
         </div>
-
-        <div id="table-container">
-            <table>
+        <?php if (empty($absencesM)) { ?>
+            <h2>Vous n'avez aucune absence</h2>
+        <?php } else { ?>
+            <br>
+            <table border="1" cellpadding="8" cellspacing="0" class="tab-absences">
                 <thead>
                 <tr class="premiere">
-                    <th>Nom</th><th>Prénom</th><th>Date début</th><th>Matière</th><th>Cours</th><th>Contrôle</th>
-                </tr>
+                    <th class="col_ordi">Nom</th>
+                    <th class="col_ordi">Prénom</th>
+                    <th>Début</th>
+                    <th class="col_tablet">Fin</th> <th class="col_ordi">Retour</th>
+                    <th class="col_ordi">Matière</th>
+                    <th class="col_ordi">Cours</th>
+                    <th class="col_ordi">Contrôle</th>
+                    <th class="col_phone">Infos</th> </tr>
                 </thead>
-                <tbody id="table-body">
-                <?php if (!empty($absencesM)) : ?>
-                    <?php foreach ($absencesM as $abs) : ?>
-                        <tr>
-                            <td><?= htmlspecialchars($abs->getLname()) ?></td>
-                            <td><?= htmlspecialchars($abs->getFname()) ?></td>
-                            <td><?= htmlspecialchars($abs->getDatestart()) ?></td>
-                            <td><?= htmlspecialchars($abs->getMatiere()) ?></td>
-                            <td><?= htmlspecialchars($abs->getCours()) ?></td>
-                            <td><?= $abs->getControle() ? 'Oui' : 'Non' ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php else : ?>
+                <tbody>
+                <?php foreach ($absencesM as $abs) : ?>
                     <tr>
-                        <td colspan="6" style="text-align:center; padding:20px; color:#666;">
-                            Aucune absence ne correspond à ces filtres.
+                        <td class="col_ordi"><?php echo htmlspecialchars($abs->getLname()); ?></td>
+                        <td class="col_ordi"><?php echo htmlspecialchars($abs->getFname()); ?></td>
+
+                        <td><?php echo $abs->getDateStart(); ?></td>
+
+                        <td class="col_tablet"><?php echo $abs->getDateEnd(); ?></td>
+
+                        <td class="col_ordi"><?php echo $abs->getDateReturn(); ?></td>
+                        <td class="col_ordi"><?php echo $abs->getMatiere(); ?></td>
+                        <td class="col_ordi"><?php echo $abs->getCours(); ?></td>
+                        <td class="col_ordi">
+                            <?php echo $abs->getControle() ? 'Oui' : 'Non'; ?>
+                        </td>
+
+                        <td class="col_phone">
+                            <button type="button">Details</button>
                         </td>
                     </tr>
-                <?php endif; ?>
+                <?php endforeach; ?>
                 </tbody>
             </table>
         </div>

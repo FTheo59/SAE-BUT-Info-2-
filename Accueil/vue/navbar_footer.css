@@ -7,6 +7,10 @@ html, body {
     padding: 0;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 button, a {
     cursor: pointer;
 }
@@ -46,6 +50,7 @@ button, a {
     padding: 0;
     margin: 0;
     display: flex;
+
 
     .button {
         margin: 0 25px 0 25px;
@@ -250,4 +255,57 @@ footer {
 .notseen {
     font-weight: 700;
     background-color: #00a0c6;
+}
+
+.burger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+}
+
+@media only screen and (max-width: 875px) {
+    .container {
+        justify-content: space-between;
+        padding: 10px;
+        height: 8%;
+    }
+
+    .logo {
+        scale : 60%;
+        left: 0;
+    }
+
+    .burger {
+        display: block;
+    }
+
+    .inContainerR {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Se place juste sous la navbar */
+        width: 50%;
+        background-color: #f8f8f8;
+        border-bottom: #818181 solid 2px;
+        padding: 15px 0;
+        z-index: 100;
+        border-radius: 5px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .inContainerR.active {
+        display: flex;
+        right: 0;
+    }
+
+    .inContainerR .button {
+        margin: 10px 20px !important;
+        width: fit-content;
+        border-bottom: none;
+    }
+
+    .inContainerL .button {
+        display: none; /* Cache les boutons de gauche sur mobile pour les mettre dans le menu burger */
+    }
 }

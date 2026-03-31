@@ -27,9 +27,10 @@ main {
 }
 
 
-#titrePrincipal{
+#titrePrincipal {
     font-size: 40px;
 }
+
 .mainfond::before {
     content: "";
     position: absolute;
@@ -294,5 +295,133 @@ tbody {
         color: #495057;
         font-size: 14px;
     }
+
+
+    @media only screen and (max-width: 600px) {
+
+        main {
+            margin: 10px;
+            padding: 10px;
+        }
+
+        #titrePrincipal {
+            font-size: 24px; /* réduit mais garde style */
+        }
+
+        .mainfond {
+            height: auto;
+            padding: 20px 10px;
+        }
+
+        .mainavg {
+            margin-right: 0;
+            padding: 0 10px;
+        }
+
+        .mainavg h2 {
+            font-size: 20px;
+        }
+
+        .mainavg ul li {
+            font-size: 14px;
+            padding-left: 20px;
+        }
+
+        .mainavg ul li::before {
+            font-size: 16px;
+        }
+
+        .mainavg p {
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        /* TABLE SCROLL */
+        table {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+        }
+
+        /* FORM */
+        .formu {
+            padding: 10px;
+        }
+
+        .formu input,
+        .formu select {
+            font-size: 13px;
+        }
+
+        /* BOUTONS */
+        button,
+        .buttonS {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+
+        main {
+            margin: 10px;
+            padding: 10px;
+        }
+
+        #titrePrincipal {
+            font-size: 24px; /* réduit mais garde style */
+        }
+
+        .mainfond {
+            height: auto;
+            padding: 20px 10px;
+        }
+
+        .mainavg {
+            margin-right: 0;
+            padding: 0 10px;
+        }
+
+        .mainavg h2 {
+            font-size: 20px;
+        }
+
+        .mainavg ul li {
+            font-size: 14px;
+            padding-left: 20px;
+        }
+
+        .mainavg ul li::before {
+            font-size: 16px;
+        }
+
+        .mainavg p {
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        /* TABLE SCROLL */
+        table {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+        }
+
+        /* FORM */
+        .formu {
+            padding: 10px;
+        }
+
+        .formu input,
+        .formu select {
+            font-size: 13px;
+        }
+
+        /* BOUTONS */
+        button,
+        .buttonS {
+            width: 100%;
+            text-align: center;
+        }}
 }
 

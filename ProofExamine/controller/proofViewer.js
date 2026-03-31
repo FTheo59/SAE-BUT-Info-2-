@@ -253,3 +253,7 @@ async function downloadAllAsZip() {
     btn.disabled = false;
     btn.textContent = '📦 Télécharger tous les fichiers (.zip)';
 }
+
+
+
+
