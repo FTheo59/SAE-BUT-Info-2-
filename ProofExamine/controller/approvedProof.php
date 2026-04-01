@@ -53,6 +53,22 @@ try {
             $stmt->execute();
         }
 
+        // Récupérer l'email de l'étudiant à partir d'une des absences traitées
+        $absenceReference = !empty($SelectAbsence) ? $SelectAbsence[0] : (!empty($UnselectAbsence) ? $UnselectAbsence[0] : null);
+
+        if ($absenceReference !== null) {
+            $stmtEmail = $pdo->prepare("
+                SELECT a.email 
+                FROM Absence ab
+                JOIN Account a ON a.idUser = ab.idUser
+                WHERE ab.idAbs = :id
+                LIMIT 1
+            ");
+            $stmtEmail->bindParam(":id", $absenceReference);
+            $stmtEmail->execute();
+            $emailResult = $stmtEmail->fetch();
+
+        }
 
         // Redirect the user back to the proof examination page
         header('Location: ../controller/proofexamine.php?proof=success' );
