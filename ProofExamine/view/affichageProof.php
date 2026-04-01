@@ -61,7 +61,7 @@
 
 
         <input type="hidden" name="id2" value="<?= $id ?>">
-        <button type="submit" name="validation" id="valider">Valider</button>
+        <button type="submit" name="validation">Valider</button>
 
     </form>
 
@@ -72,8 +72,5 @@
 include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
-
-
-
 </body>
 </html>

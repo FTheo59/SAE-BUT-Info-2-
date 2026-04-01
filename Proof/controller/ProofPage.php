@@ -94,7 +94,7 @@ try {
 
 
 
-        header("location: ../../Accueil/controleur/Accueil.php?proof=success");
+        header("location: ../../Accueil/controleur/Accueil.php");
         exit();
 
     }
