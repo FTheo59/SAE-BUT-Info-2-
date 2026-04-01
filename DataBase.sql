@@ -163,12 +163,8 @@ CREATE TABLE IF NOT EXISTS HistoriqueFichier
 );
 --DROP TABLE historiquefichier;
 
-SELECT account.lname, account.fname,
-       proof.dateStart as dateS,
-       proof.dateEnd as dateE,
-       datereturn,
-       proof.motif,
-       proof.idProof as id
-From absence join proof using (idproof)
-             join account using (idUser)
-where Proof.idProof is not null
+SELECT a.email
+FROM Absence ab
+         JOIN Account a ON a.idUser = ab.idUser
+WHERE ab.idAbs = :id
+LIMIT 1;

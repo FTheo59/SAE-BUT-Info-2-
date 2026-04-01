@@ -68,14 +68,10 @@ try {
             $stmtEmail->execute();
             $emailResult = $stmtEmail->fetch();
 
-            if ($emailResult && !empty($emailResult['email'])) {
-                $mailSender = new Mail();
-                $mailSender->envoyerMiseAJourStatut($emailResult['email']);
-            }
         }
 
         // Redirect the user back to the proof examination page
-        header('Location: ../controller/proofexamine.php' );
+        header('Location: ../controller/proofexamine.php?proof=success' );
         exit();
 
     }

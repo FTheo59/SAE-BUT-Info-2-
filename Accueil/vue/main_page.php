@@ -27,7 +27,7 @@
 <main>
     <div class="mainfond">
         <h1 id="titrePrincipal">GAE UPHF : La Plateforme de <br><b>Gestion d'Absence Étudiant</b></h1>
-        </div>
+    </div>
     <div class="mainavg">
         <h2>Qu'est-ce que c'est ?</h2>
         <ul>
@@ -41,20 +41,59 @@
         </ul>
         <h2>Fonctionnalités pour l'Étudiant :</h2>
         <ul>
-            <li><b>Consultation en Temps Réel :</b> Visualisez l'historique complet de vos absences, y compris les heures, les matières (CM, TD, TP), et le statut (Justifiée, Non Justifiée, En Attente de Validation).</li>
-            <li><b>Dépôt de Justificatifs :</b> Téléchargez facilement des documents (certificats médicaux, convocations, etc.) en format numérique (PDF, JPEG) pour justifier votre absence.</li>
-            <li><b>Notifications et Alertes :</b> Recevez des alertes lorsque votre taux d'absence approche des seuils critiques fixés par l'UPHF ou lorsque le statut d'un justificatif change (Approuvé/Refusé).</li>
+            <li><b>Consultation en Temps Réel :</b> Visualisez l'historique complet de vos absences, y compris les
+                heures, les matières (CM, TD, TP), et le statut (Justifiée, Non Justifiée, En Attente de Validation).
+            </li>
+            <li><b>Dépôt de Justificatifs :</b> Téléchargez facilement des documents (certificats médicaux,
+                convocations, etc.) en format numérique (PDF, JPEG) pour justifier votre absence.
+            </li>
+            <li><b>Notifications et Alertes :</b> Recevez des alertes lorsque votre taux d'absence approche des seuils
+                critiques fixés par l'UPHF ou lorsque le statut d'un justificatif change (Approuvé/Refusé).
+            </li>
         </ul>
         <h2>Avantages pour l'Administration et la Pédagogie :</h2>
         <ul>
-            <li><b>Centralisation des Données :</b> Toutes les données d'absence sont stockées dans une base unique, facilitant la production de statistiques et de rapports.</li>
+            <li><b>Centralisation des Données :</b> Toutes les données d'absence sont stockées dans une base unique,
+                facilitant la production de statistiques et de rapports.
+            </li>
         </ul>
-        <p>GAE UPHF est l'outil indispensable pour garantir l'assiduité, la conformité réglementaire, et une communication fluide entre l'étudiant et l'administration de l'UPHF.</p>
+        <p>GAE UPHF est l'outil indispensable pour garantir l'assiduité, la conformité réglementaire, et une
+            communication fluide entre l'étudiant et l'administration de l'UPHF.</p>
     </div>
 </main>
 <?php
 include_once "../vue/footer.php";
 echo footer();
 ?>
+<script>
+    function showNotification(message) {
+        const div = document.createElement("div");
+        div.innerHTML = `
+        <div style="position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:15px 20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,0.2);z-index:9999;">
+            ${message}
+        </div>
+    `;
+        document.body.appendChild(div);
+
+        setTimeout(() => {
+            div.remove();
+        }, 3000);
+    }
+
+    window.onload = function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("login") === "success") {
+            showNotification("✅ Connexion réussie !");
+        }
+        if (params.get("proof") === "success") {
+            showNotification("✅ Justificatif envoyé avec succès !");
+        }
+        if (params.get("logout") === "success") {
+            showNotification("✅ Déconnexion réussie !");
+        }
+        window.history.replaceState({}, document.title, window.location.pathname);
+    };
+</script>
+
 </body>
 </html>
