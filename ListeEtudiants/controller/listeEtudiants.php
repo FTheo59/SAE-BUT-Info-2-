@@ -19,7 +19,7 @@ try {
     $conn = new PDO("pgsql:host={$infos->getHost()};dbname={$infos->getDBname()}", $infos->getUser(), $infos->getPassword());
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Calculate start date for filtering
+    // Calcule les dates pour le filtering
     $intervalMap = [
         '7_days' => '7 DAY',
         '14_days' => '14 DAY',
@@ -29,8 +29,8 @@ try {
     ];
     $interval = $intervalMap[$rangeFilter] ?? '100 YEAR';
 
-    // Build query to fetch students with filters
-    // We use a subquery or LEFT JOIN to count absences within the range
+    // Construit la requète pour fetch les étudiants avec filtres
+    // On utilise une sous-requête ou un LEFT JOIN pour compter les absences dans la marge
     $sqlStudents = "SELECT a.*, COUNT(ab.idAbs) as abs_count 
                     FROM Account a 
                     LEFT JOIN Absence ab ON a.idUser = ab.idUser 
@@ -64,18 +64,18 @@ try {
         $students[] = new Account($row);
     }
 
-    // If a student is selected, fetch their absence stats
+    // Si un étudiant est séléctioné, fetch ses stats d'absences
     if (isset($_GET['idStudent'])) {
         $idStudent = $_GET['idStudent'];
 
-        // Get student details
+        // Avoir les détails des étudiants
         $stmtStudent = $conn->prepare("SELECT * FROM Account WHERE iduser = :id");
         $stmtStudent->execute([':id' => $idStudent]);
         $studentData = $stmtStudent->fetch(PDO::FETCH_ASSOC);
         if ($studentData) {
             $selectedStudent = new Account($studentData);
 
-            // Calculate absences for different time ranges
+            // Calcule les absences pour différentes marges de temps
             $ranges = [
                 '7_days' => '7 DAY',
                 '14_days' => '14 DAY',
@@ -102,4 +102,3 @@ try {
 }
 
 require_once "../view/listeEtudiants.php";
-?>

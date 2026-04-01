@@ -1,3 +1,7 @@
+<?php
+include_once "../../Accueil/vue/navbar.php";
+echo navbar();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,192 +10,574 @@
     <title>Liste des Étudiants - Tendances Absences</title>
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:          #0f1117;
+            --surface:     #181c27;
+            --surface2:    #1f2435;
+            --border:      #2a2f42;
+            --accent:      #4f8cff;
+            --accent2:     #a78bfa;
+            --text:        #e8eaf0;
+            --muted:       #6b7280;
+            --green:       #22c55e;
+            --orange:      #f97316;
+            --red:         #ef4444;
+            --radius:      12px;
+            --radius-sm:   8px;
+            --transition:  .2s cubic-bezier(.4,0,.2,1);
+        }
+
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #f4f4f9;
         }
+
+        /* Subtle noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
         main {
             display: flex;
             flex-grow: 1;
-            padding: 20px;
+            padding: 24px;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
         }
+
+        /* ── Sidebar ─────────────────────────────────────────────────── */
         .sidebar {
             width: 300px;
-            background: white;
+            flex-shrink: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
             padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            margin-right: 20px;
-            height: 80vh;
-            overflow-y: auto;
+            height: calc(100vh - 120px);
             display: flex;
             flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 24px;
         }
-        .sidebar h3 {
-            margin-top: 0;
+
+        .sidebar-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -.01em;
         }
+
+        /* ── Search form ─────────────────────────────────────────────── */
         .search-form {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
         }
-        .search-form input, .search-form select {
-            width: 100%;
-            padding: 8px;
-            margin-bottom: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
+
+        .search-form label {
+            font-size: .75rem;
+            color: var(--muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-bottom: -4px;
         }
-        .search-form button {
+
+        .search-form input,
+        .search-form select {
             width: 100%;
+            padding: 9px 12px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: inherit;
+            font-size: .875rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            outline: none;
+        }
+        .search-form input::placeholder { color: var(--muted); }
+        .search-form input:focus,
+        .search-form select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(79,140,255,.15);
+        }
+        .search-form select option { background: var(--surface2); }
+
+        .btn-filter {
             padding: 10px;
-            background-color: #007bff;
-            color: white;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #fff;
             border: none;
-            border-radius: 4px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: .875rem;
+            font-weight: 600;
             cursor: pointer;
+            transition: opacity var(--transition), transform var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
-        .search-form button:hover {
-            background-color: #0056b3;
+        .btn-filter:hover  { opacity: .88; }
+        .btn-filter:active { transform: scale(.97); }
+        .btn-filter .spinner {
+            width: 14px; height: 14px;
+            border: 2px solid rgba(255,255,255,.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin .6s linear infinite;
+            display: none;
         }
+        .btn-filter.loading .spinner { display: block; }
+        .btn-filter.loading .btn-text { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
         .student-list {
-            flex-grow: 1;
+            flex: 1;
             overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
         }
+        .student-list::-webkit-scrollbar { width: 4px; }
+        .student-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
         .student-link {
-            display: block;
-            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
             text-decoration: none;
-            color: #333;
-            border-bottom: 1px solid #eee;
+            color: var(--text);
+            cursor: pointer;
+            transition: background var(--transition), color var(--transition);
+            border: 1px solid transparent;
+            font-size: .875rem;
         }
-        .student-link:hover, .student-link.active {
-            background-color: #e0e0e0;
-            color: #000;
+        .student-link:hover {
+            background: var(--surface2);
+            border-color: var(--border);
         }
+        .student-link.active {
+            background: rgba(79,140,255,.12);
+            border-color: rgba(79,140,255,.35);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .student-link .avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: .65rem; font-weight: 700; color: #fff;
+            flex-shrink: 0;
+        }
+        .no-students { padding: 12px; color: var(--muted); font-size: .875rem; text-align: center; }
+
+        /* ── Content area ────────────────────────────────────────────── */
         .content {
-            flex-grow: 1;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            min-height: 400px;
         }
+
+        .placeholder-state {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--muted);
+        }
+        .placeholder-state svg { opacity: .3; }
+        .placeholder-state p { font-size: .95rem; }
+
+        /* ── Stats section ───────────────────────────────────────────── */
+        .student-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            animation: fadeUp .35s ease both;
+        }
+        .student-header .big-avatar {
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; font-weight: 700; color: #fff;
+        }
+        .student-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .student-header .subtitle {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
         }
+
         .stat-card {
-            padding: 20px;
-            border-radius: 8px;
-            color: white;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 16px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp .4s ease both;
+            transition: transform var(--transition), box-shadow var(--transition);
         }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.35);
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .stat-card.green::before { background: var(--green); }
+        .stat-card.orange::before { background: var(--orange); }
+        .stat-card.red::before { background: var(--red); }
+
         .stat-card h4 {
-            margin: 0 0 10px 0;
-            font-size: 1.2em;
+            font-size: .7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--muted);
+            margin-bottom: 10px;
         }
         .stat-card .count {
-            font-size: 2.5em;
-            font-weight: bold;
+            font-family: 'Syne', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 4px;
         }
-        .bg-green { background-color: #28a745; }
-        .bg-orange { background-color: #fd7e14; }
-        .bg-red { background-color: #dc3545; }
+        .stat-card.green .count { color: var(--green); }
+        .stat-card.orange .count { color: var(--orange); }
+        .stat-card.red .count { color: var(--red); }
+
+        .stat-card .label { font-size: .75rem; color: var(--muted); }
+
+        /* Skeleton loader */
+        .skeleton-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+        }
+        .skeleton-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 16px;
+            height: 110px;
+            position: relative;
+            overflow: hidden;
+        }
+        .skeleton-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,.04) 50%, transparent 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+        }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stagger animation delay for cards */
+        .stat-card:nth-child(1) { animation-delay: .05s; }
+        .stat-card:nth-child(2) { animation-delay: .10s; }
+        .stat-card:nth-child(3) { animation-delay: .15s; }
+        .stat-card:nth-child(4) { animation-delay: .20s; }
+        .stat-card:nth-child(5) { animation-delay: .25s; }
+
+        /* Error toast */
+        .toast {
+            position: fixed;
+            bottom: 24px; right: 24px;
+            background: var(--red);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            font-size: .875rem;
+            font-weight: 500;
+            box-shadow: 0 4px 16px rgba(0,0,0,.4);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all .3s ease;
+            z-index: 999;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
     </style>
-    <?php
-    include_once "../../Accueil/vue/navbar.php";
-    echo navbar();
-    ?>
 </head>
 <body>
 
 <main>
-    <div class="sidebar">
-        <h3>Recherche</h3>
-        <form method="POST" class="search-form">
-            <input type="text" name="nom" placeholder="Nom" value="<?= htmlspecialchars($nom) ?>">
-            <input type="text" name="prenom" placeholder="Prénom" value="<?= htmlspecialchars($prenom) ?>">
+    <!-- ── Sidebar ─────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+        <span class="sidebar-title">Recherche</span>
 
-            <label for="range_filter">Période :</label>
-            <select name="range_filter" id="range_filter">
-                <option value="7_days" <?= $rangeFilter == '7_days' ? 'selected' : '' ?>>7 Jours</option>
-                <option value="14_days" <?= $rangeFilter == '14_days' ? 'selected' : '' ?>>14 Jours</option>
-                <option value="30_days" <?= $rangeFilter == '30_days' ? 'selected' : '' ?>>30 Jours</option>
-                <option value="1_year" <?= $rangeFilter == '1_year' ? 'selected' : '' ?>>1 An</option>
-                <option value="all_time" <?= $rangeFilter == 'all_time' ? 'selected' : '' ?>>Total</option>
+        <form id="filterForm" class="search-form" onsubmit="return false;">
+            <input type="text"   id="nom"    placeholder="Nom">
+            <input type="text"   id="prenom" placeholder="Prénom">
+
+            <label for="range_filter">Période</label>
+            <select id="range_filter">
+                <option value="7_days">7 Jours</option>
+                <option value="14_days">14 Jours</option>
+                <option value="30_days">30 Jours</option>
+                <option value="1_year">1 An</option>
+                <option value="all_time" selected>Total</option>
             </select>
 
-            <label for="min_absences">Min. Absences :</label>
-            <input type="number" name="min_absences" id="min_absences" min="0" value="<?= htmlspecialchars($minAbsences) ?>">
+            <label for="min_absences">Min. Absences</label>
+            <input type="number" id="min_absences" min="0" value="0">
 
-            <button type="submit">Filtrer</button>
+            <button type="button" class="btn-filter" id="btnFilter">
+                <span class="btn-text">Filtrer</span>
+                <span class="spinner"></span>
+            </button>
         </form>
 
-        <h3>Étudiants</h3>
-        <div class="student-list">
-            <?php if (empty($students)): ?>
-                <p style="padding: 10px; color: #666;">Aucun étudiant trouvé.</p>
-            <?php else: ?>
-                <?php foreach ($students as $student): ?>
-                    <a href="?idStudent=<?= $student->getIduser() ?>&nom=<?= urlencode($nom) ?>&prenom=<?= urlencode($prenom) ?>&range_filter=<?= urlencode($rangeFilter) ?>&min_absences=<?= urlencode($minAbsences) ?>"
-                       class="student-link <?= ($selectedStudent && $selectedStudent->getIduser() == $student->getIduser()) ? 'active' : '' ?>">
-                        <?= htmlspecialchars($student->getLname() . ' ' . $student->getFname()) ?>
-                    </a>
-                <?php endforeach; ?>
-            <?php endif; ?>
+        <span class="sidebar-title" style="font-size:.9rem;">Étudiants</span>
+
+        <div class="student-list" id="studentList">
+            <p class="no-students">Lancez une recherche pour afficher les étudiants.</p>
         </div>
-    </div>
+    </aside>
 
-    <div class="content">
-        <?php if ($selectedStudent): ?>
-            <h2>Tendances pour <?= htmlspecialchars($selectedStudent->getFname() . ' ' . $selectedStudent->getLname()) ?></h2>
-
-            <div class="stats-grid">
-                <?php
-                $periods = [
-                    '7_days' => '7 Jours',
-                    '14_days' => '14 Jours',
-                    '30_days' => '30 Jours',
-                    '1_year' => '1 An',
-                    'all_time' => 'Total'
-                ];
-
-                foreach ($periods as $key => $label):
-                    $count = $absenceStats[$key];
-                    $colorClass = 'bg-green';
-                    if ($count > 5) {
-                        $colorClass = 'bg-red';
-                    } elseif ($count > 2) {
-                        $colorClass = 'bg-orange';
-                    }
-                    ?>
-                    <div class="stat-card <?= $colorClass ?>">
-                        <h4><?= $label ?></h4>
-                        <div class="count"><?= $count ?></div>
-                        <div>Absences</div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-
-        <?php else: ?>
-            <p>Veuillez sélectionner un étudiant pour voir ses tendances d'absences.</p>
-        <?php endif; ?>
-    </div>
+    <!-- ── Content ─────────────────────────────────────────────────────── -->
+    <section class="content" id="contentArea">
+        <div class="placeholder-state" id="placeholderState">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <p>Sélectionnez un étudiant pour voir ses tendances d'absences.</p>
+        </div>
+        <div id="statsArea" style="display:none;"></div>
+    </section>
 </main>
+
+<div class="toast" id="toast"></div>
 
 <?php
 include_once "../../Accueil/vue/footer.php";
 echo footer();
 ?>
 
+<script>
+    const AJAX_URL   = '../controller/Ajax_liste_etu.php';
+    let activeId     = null;
+    let currentFilters = {};
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    function initials(fname, lname) {
+        return ((fname?.[0] ?? '') + (lname?.[0] ?? '')).toUpperCase();
+    }
+
+    async function loadStudents() {
+        const btn = document.getElementById('btnFilter');
+        btn.classList.add('loading');
+
+        currentFilters = {
+            action:       'get_students',
+            nom:          document.getElementById('nom').value.trim(),
+            prenom:       document.getElementById('prenom').value.trim(),
+            range_filter: document.getElementById('range_filter').value,
+            min_absences: document.getElementById('min_absences').value,
+        };
+
+        try {
+            const res  = await fetch(AJAX_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(currentFilters),
+            });
+            const data = await res.json();
+
+            if (!data.success) throw new Error(data.error ?? 'Erreur serveur');
+
+            renderStudentList(data.students);
+
+            if (activeId && data.students.some(s => s.id == activeId)) {
+                loadStats(activeId);
+            } else {
+                activeId = null;
+                showPlaceholder();
+            }
+
+        } catch (err) {
+            showToast('Erreur : ' + err.message);
+        } finally {
+            btn.classList.remove('loading');
+        }
+    }
+
+    function renderStudentList(students) {
+        const list = document.getElementById('studentList');
+        if (!students.length) {
+            list.innerHTML = '<p class="no-students">Aucun étudiant trouvé.</p>';
+            return;
+        }
+        list.innerHTML = students.map(s => `
+            <div class="student-link ${s.id == activeId ? 'active' : ''}"
+                 data-id="${s.id}" onclick="selectStudent(this, ${s.id}, '${escHtml(s.fname)}', '${escHtml(s.lname)}')">
+                <div class="avatar">${initials(s.fname, s.lname)}</div>
+                ${escHtml(s.lname + ' ' + s.fname)}
+            </div>
+        `).join('');
+    }
+
+    /* ── Select student → load stats ─────────────────────────────── */
+    function selectStudent(el, id, fname, lname) {
+        // Update active state visually
+        document.querySelectorAll('.student-link').forEach(l => l.classList.remove('active'));
+        el.classList.add('active');
+        activeId = id;
+
+        loadStats(id);
+    }
+
+    async function loadStats(id) {
+        const contentArea    = document.getElementById('contentArea');
+        const placeholderEl  = document.getElementById('placeholderState');
+        const statsArea      = document.getElementById('statsArea');
+
+        // Show skeleton
+        placeholderEl.style.display = 'none';
+        statsArea.style.display     = 'block';
+        statsArea.innerHTML         = skeletonHTML();
+
+        try {
+            const res  = await fetch(`${AJAX_URL}?action=get_student_stats&idStudent=${id}`);
+            const data = await res.json();
+
+            if (!data.success) throw new Error(data.error ?? 'Erreur serveur');
+
+            renderStats(data.student, data.stats);
+
+        } catch (err) {
+            showToast('Erreur : ' + err.message);
+            showPlaceholder();
+        }
+    }
+
+    /* ── Render stats cards ───────────────────────────────────────── */
+    function renderStats(student, stats) {
+        const statsArea = document.getElementById('statsArea');
+
+        const periods = [
+            { key: '7_days',   label: '7 Jours' },
+            { key: '14_days',  label: '14 Jours' },
+            { key: '30_days',  label: '30 Jours' },
+            { key: '1_year',   label: '1 An' },
+            { key: 'all_time', label: 'Total' },
+        ];
+
+        const cards = periods.map(p => {
+            const count = stats[p.key] ?? 0;
+            const cls   = count > 5 ? 'red' : count > 2 ? 'orange' : 'green';
+            return `
+                <div class="stat-card ${cls}">
+                    <h4>${p.label}</h4>
+                    <div class="count">${count}</div>
+                    <div class="label">Absence${count !== 1 ? 's' : ''}</div>
+                </div>`;
+        }).join('');
+
+        statsArea.innerHTML = `
+            <div class="student-header">
+                <div class="big-avatar">${initials(student.fname, student.lname)}</div>
+                <div>
+                    <h2>${escHtml(student.fname + ' ' + student.lname)}</h2>
+                    <p class="subtitle">Tendances d'absences</p>
+                </div>
+            </div>
+            <div class="stats-grid">${cards}</div>`;
+    }
+
+    function skeletonHTML() {
+        return `<div class="skeleton-grid">${Array(5).fill('<div class="skeleton-card"></div>').join('')}</div>`;
+    }
+
+    function showPlaceholder() {
+        document.getElementById('placeholderState').style.display = 'flex';
+        document.getElementById('statsArea').style.display        = 'none';
+    }
+
+    /* ── XSS guard ───────────────────────────────────────────────── */
+    function escHtml(str) {
+        return String(str)
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+            .replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+            .replace(/'/g,'&#39;');
+    }
+
+    /* ── Debounce helper ─────────────────────────────────────────── */
+    function debounce(fn, delay) {
+        let timer;
+        return (...args) => {
+            clearTimeout(timer);
+            timer = setTimeout(() => fn(...args), delay);
+        };
+    }
+
+    /* ── Init : auto-load on page open + live filters ───────────── */
+    document.getElementById('btnFilter').addEventListener('click', loadStudents);
+
+    document.getElementById('nom').addEventListener('input', loadStudents);
+    document.getElementById('prenom').addEventListener('input', loadStudents);
+    document.getElementById('min_absences').addEventListener('input', loadStudents);
+    document.getElementById('range_filter').addEventListener('change', loadStudents);
+
+    loadStudents();
+</script>
 </body>
 </html>
