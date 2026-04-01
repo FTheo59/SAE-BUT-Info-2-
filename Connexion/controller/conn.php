@@ -29,7 +29,7 @@ try {
             $_SESSION["fname"] = $user["fname"];
             $_SESSION["lname"] = $user["lname"];
             $_SESSION["role"] = $user["role"];
-            header("Location: ../../Accueil/controleur/Accueil.php?login=success");
+            header("Location: ../../Accueil/controleur/Accueil.php");
             exit();
         } else {
             //sinon on affiche un message
