@@ -232,7 +232,7 @@ echo navbar();
             font-size: 1.3rem; font-weight: 700; color: #fff;
         }
         .student-header h2 {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Arial', sans-serif;
             font-size: 1.4rem;
             font-weight: 800;
         }
