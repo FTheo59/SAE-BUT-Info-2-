@@ -15,17 +15,17 @@ echo navbar();
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --bg:          #0f1117;
-            --surface:     #181c27;
-            --surface2:    #1f2435;
-            --border:      #2a2f42;
-            --accent:      #4f8cff;
-            --accent2:     #a78bfa;
-            --text:        #e8eaf0;
-            --muted:       #6b7280;
-            --green:       #22c55e;
-            --orange:      #f97316;
-            --red:         #ef4444;
+            --bg:          #FFFFFF;
+            --surface:     #A0A0D0;
+            --surface2:    #8585B5;
+            --border:      #7070A0;
+            --accent:      #004F8C;
+            --accent2:     #00A78B;
+            --text:        #050505;
+            --muted:       #52606B;
+            --green:       #22C55E;
+            --orange:      #F97316;
+            --red:         #EF4444;
             --radius:      12px;
             --radius-sm:   8px;
             --transition:  .2s cubic-bezier(.4,0,.2,1);
