@@ -28,7 +28,7 @@ main {
 
 
 #titrePrincipal {
-    font-size: 40px;
+    font-size: 25px;
 }
 
 .mainfond::before {
@@ -305,7 +305,7 @@ tbody {
         }
 
         #titrePrincipal {
-            font-size: 24px; /* réduit mais garde style */
+            font-size: 10%;
         }
 
         .mainfond {
@@ -336,14 +336,12 @@ tbody {
             padding: 10px;
         }
 
-        /* TABLE SCROLL */
         table {
             width: 100%;
             display: block;
             overflow-x: auto;
         }
 
-        /* FORM */
         .formu {
             padding: 10px;
         }
@@ -353,7 +351,6 @@ tbody {
             font-size: 13px;
         }
 
-        /* BOUTONS */
         button,
         .buttonS {
             width: 100%;
@@ -369,7 +366,7 @@ tbody {
         }
 
         #titrePrincipal {
-            font-size: 24px; /* réduit mais garde style */
+            font-size: 10%;
         }
 
         .mainfond {
@@ -400,14 +397,12 @@ tbody {
             padding: 10px;
         }
 
-        /* TABLE SCROLL */
         table {
             width: 100%;
             display: block;
             overflow-x: auto;
         }
 
-        /* FORM */
         .formu {
             padding: 10px;
         }

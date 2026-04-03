@@ -7,11 +7,13 @@
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
     <title>Comment justifier une absence — IUT</title>
-
-
-
 </head>
 <body>
+<?php
+include_once "../../Accueil/vue/navbar.php";
+echo navbar();
+$test = null
+?>
 
 <main class="containermain">
     <h1>Comment justifier une absence</h1>
