@@ -16,9 +16,9 @@ echo navbar();
 
         :root {
             --bg:          #FFFFFF;
-            --surface:     #A0A0D0;
-            --surface2:    #8585B5;
-            --border:      #7070A0;
+            --surface: #efefef;
+            --surface2: #ffffff;
+            --border: #000000;
             --accent:      #004F8C;
             --accent2:     #00A78B;
             --text:        #050505;
