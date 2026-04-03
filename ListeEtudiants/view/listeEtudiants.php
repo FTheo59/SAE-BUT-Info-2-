@@ -283,7 +283,7 @@ echo navbar();
             margin-bottom: 10px;
         }
         .stat-card .count {
-            font-family: 'Syne', sans-serif;
+            font-family: 'Arial', sans-serif;
             font-size: 2.8rem;
             font-weight: 800;
             line-height: 1;
