@@ -2,7 +2,7 @@
 <project version="4">
   <component name="MessDetector">
     <phpmd_settings>
-      <phpmd_by_interpreter asDefaultInterpreter="true" interpreter_id="25978c7d-8623-4d00-8b65-4aac1cb7d18b" timeout="30000" />
+      <phpmd_by_interpreter asDefaultInterpreter="true" interpreter_id="fbeee493-d676-446d-8b73-cdb14a3891fd" timeout="30000" />
     </phpmd_settings>
   </component>
   <component name="MessDetectorOptionsConfiguration">
