@@ -10,30 +10,6 @@
     include_once "../../Accueil/vue/navbar.php";
     echo navbar();
     ?>
-
-    <style>
-        /* --- 1. CONFIGURATION PAR DÉFAUT (MOBILE < 600px) --- */
-        .col_ordi{
-            display: none !important;
-        }
-
-        /* --- 2. CONFIGURATION TABLETTE (ENTRE 600px ET 800px UNIQUEMENT) --- */
-        @media screen and (max-width: 1100px) {
-            .col_ordi {
-                display: none !important;      /* Mais pas encore l'ordi */
-            }
-        }
-
-        /* --- 3. CONFIGURATION ORDINATEUR (> 801px) --- */
-        @media screen and (min-width: 1101px) {
-            .col_ordi {
-                display: table-cell !important;
-            }
-        }
-
-        /* Propreté du tableau */
-        .tab-absences { width: 100%; border-collapse: collapse; }
-    </style>
 </head>
 <body>
 <main class="displayAbsences">
@@ -46,14 +22,14 @@
     <?php } else { ?>
 
         <!-- Sinon, affichage du tableau des absences -->
-        <table border="1" cellpadding="8" cellspacing="0" class="tab-absences">
+        <table border="1" cellpadding="8" cellspacing="0">
             <thead>
             <tr class="premiere">
                 <th>Date début</th>
-                <th class="col_ordi">Date fin</th>
-                <th class="col_ordi">Date retour</th>
-                <th class="col_ordi">Approuvation</th>
-                <th class="col_ordi">Modification Possible</th>
+                <th>Date fin</th>
+                <th>Date retour</th>
+                <th>Approuvation</th>
+                <th>Modification Possible</th>
                 <th>Details</th>
             </tr>
             </thead>
@@ -62,10 +38,10 @@
                 <tr>
                     <!-- Affichage des différentes propriétés de l’objet Absence -->
                     <td><?php echo $abs->getDateStart(); ?></td>
-                    <td class="col_ordi"><?php echo $abs->getDateEnd(); ?></td>
-                    <td class="col_ordi"><?php echo $abs->getDateReturn() ?></td>
+                    <td><?php echo $abs->getDateEnd(); ?></td>
+                    <td><?php echo $abs->getDateReturn() ?></td>
                     <!-- Affiche “Oui” ou “Non” selon la valeur des attributs -->
-                    <td class="col_ordi">
+                    <td>
                         <?php
 
                         if (empty($abs->getIdProof())) {
@@ -78,7 +54,7 @@
                             echo "En attente";
                         }
                         ?>
-                    <td class="col_ordi"><?php if ($abs->getBlocked()) {
+                    <td><?php if ($abs->getBlocked()) {
                             echo "Non";
                         } else {
                             echo "Oui";
