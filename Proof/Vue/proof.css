@@ -1,4 +1,13 @@
-/* === Styles du formulaire de justification === */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #eef1f5;
+}
 
 form {
     width: 50%;
@@ -8,7 +17,6 @@ form {
     border: 1px solid #ddd;
     border-radius: 12px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-    font-family: Arial, sans-serif;
 }
 
 form input[type="datetime-local"],
@@ -17,7 +25,7 @@ form textarea,
 form input[type="file"] {
     width: 100%;
     margin: 8px 0 15px 0;
-    padding: 8px;
+    padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 15px;
@@ -31,6 +39,8 @@ form textarea {
 form label,
 form span {
     font-weight: bold;
+    display: block;
+    margin-top: 10px;
 }
 
 form input[type="submit"] {
@@ -59,4 +69,56 @@ form input[name="Annuler"]:hover {
 
 form br {
     line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+    form {
+        width: 70%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    main{
+        padding: 15px !important;
+    }
+    form {
+        width: 90%;
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    form input[type="submit"] {
+        width: 100%;
+        margin: 5px 0 0 0;
+    }
+}
+
+@media (max-width: 480px) {
+    main{
+        padding: 0px !important;
+    }
+    form {
+        font-size: 75%;
+        width: 95%;
+        padding: 12px;
+        border-radius: 5px;
+    }
+
+    form input[type="datetime-local"],
+    form select,
+    form textarea,
+    form input[type="file"] {
+        font-size: 90%;
+        padding: 8px;
+    }
+
+    form input[type="submit"] {
+        font-size: 70%;
+        padding: 10px;
+    }
+
+    #description{
+        min-height: 0;
+    }
 }

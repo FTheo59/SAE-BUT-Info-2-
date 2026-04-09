@@ -12,17 +12,35 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
     <link rel="stylesheet" href="../view/tendance.css">
     <title>GAE - Analyse des Absences</title>
     <script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
-    <?php
-    include_once "../../Accueil/vue/navbar.php";
-    echo navbar();
-    ?>
+    <style>
+        /* --- RESPONSIVE LOGIC --- */
+        .col_ordi, .col_tablet { display: none !important; }
+        .col_phone { display: table-cell !important; }
+
+        @media screen and (min-width: 600px) and (max-width: 1100px) {
+            .col_tablet { display: table-cell !important; }
+            .col_ordi { display: none !important; }
+        }
+
+        @media screen and (min-width: 1101px) {
+            .col_ordi { display: table-cell !important; }
+            .col_tablet { display: none !important; }
+            .col_phone { display: none !important; }
+        }
+
+        .tab-absences { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .hidden { display: none !important; }
+    </style>
 </head>
 <body>
+<?php include_once "../../Accueil/vue/navbar.php"; echo navbar(); ?>
+
 <main>
     <div class="displayMatiere">
         <div class="dashboard-top">
+            <!-- Section Formulaire -->
             <div class="form-section">
-                <form method="post" action="../controller/tendanceTest.php" id="ajaxForm" class="formu">
+                <form method="post" id="ajaxForm" class="formu">
                     <?php if ($_SESSION["role"] != 3) : ?>
                         <label>Nom :</label>
                         <input type="text" name="nom" value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
@@ -31,39 +49,35 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
                     <?php endif; ?>
 
                     <label>Matière :</label>
-                    <select name="matieres" id="mat-select">
+                    <select name="matieres">
                         <option value="no_mat">Toutes</option>
-                        <?php foreach ($matieres as $mat) : $nomMat = $mat->getNommatiere(); ?>
-                            <option value="<?= htmlspecialchars($nomMat) ?>"><?= htmlspecialchars($nomMat) ?></option>
+                        <?php foreach ($matieres as $mat) : ?>
+                            <option value="<?= htmlspecialchars($mat->getNommatiere()) ?>"><?= htmlspecialchars($mat->getNommatiere()) ?></option>
                         <?php endforeach; ?>
                     </select>
 
                     <fieldset class="filter-type">
                         <legend>Filtrer par :</legend>
-                        <input type="radio" id="filter_semestre" name="filter_type" value="semestre" checked>
-                        <label for="filter_semestre">Semestre</label>
-                        <input type="radio" id="filter_mois" name="filter_type" value="mois">
-                        <label for="filter_mois">Mois</label>
+                        <input type="radio" id="f_sem" name="filter_type" value="semestre" checked>
+                        <label for="f_sem">Semestre</label>
+                        <input type="radio" id="f_mois" name="filter_type" value="mois">
+                        <label for="f_mois">Mois</label>
                     </fieldset>
 
                     <div id="semestre_select">
-                        <label>Semestre :</label>
                         <select name="semestres">
-                            <option value="no_sem">Tous</option>
+                            <option value="no_sem">Tous les semestres</option>
                             <option value="semestre1">Semestre 1</option>
                             <option value="semestre2">Semestre 2</option>
                         </select>
                     </div>
 
                     <div id="mois_select" class="hidden">
-                        <label>Mois :</label>
                         <select name="mois">
-                            <option value="nomonth">Tous</option>
+                            <option value="nomonth">Tous les mois</option>
                             <option value="sep">Septembre</option><option value="oct">Octobre</option>
                             <option value="nov">Novembre</option><option value="dec">Décembre</option>
                             <option value="jan">Janvier</option><option value="fev">Février</option>
-                            <option value="mar">Mars</option><option value="avr">Avril</option>
-                            <option value="mai">Mai</option><option value="juin">Juin</option>
                         </select>
                     </div>
 
@@ -71,58 +85,58 @@ $chartData = isset($dataPoints) ? $dataPoints : [];
                     <input name="annee" type="number" min="2020" max="2026" placeholder="Ex: 2024">
 
                     <div class="form-buttons">
-                        <input type="submit" name="recherche" value="Rechercher" class="btn-search">
-                        <a href="../controller/tendanceTest.php"><input type="button" value="Réinitialiser" class="btn-reset"></a>
+                        <input type="submit" value="Rechercher" class="btn-search">
+                        <a href="tendanceTest.php"><input type="button" value="Réinitialiser" class="btn-reset"></a>
                     </div>
                 </form>
             </div>
 
-            <div class="chart-section" id="chartSection" style="<?= empty($chartData) ? 'display:none;' : 'display:flex;' ?>">
-                <div id="chartContainer"></div>
+            <!-- Section Camembert -->
+            <div class="chart-section" style="display: flex;">
+                <div id="chartContainer" style="height: 370px; width: 100%;"></div>
             </div>
         </div>
 
-        <div id="table-container">
-            <table>
-                <thead>
-                <tr class="premiere">
-                    <th>Nom</th><th>Prénom</th><th>Date début</th><th>Matière</th><th>Cours</th><th>Contrôle</th>
-                </tr>
-                </thead>
-                <tbody id="table-body">
-                <?php if (!empty($absencesM)) : ?>
-                    <?php foreach ($absencesM as $abs) : ?>
-                        <tr>
-                            <td><?= htmlspecialchars($abs->getLname()) ?></td>
-                            <td><?= htmlspecialchars($abs->getFname()) ?></td>
-                            <td><?= htmlspecialchars($abs->getDatestart()) ?></td>
-                            <td><?= htmlspecialchars($abs->getMatiere()) ?></td>
-                            <td><?= htmlspecialchars($abs->getCours()) ?></td>
-                            <td><?= $abs->getControle() ? 'Oui' : 'Non' ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php else : ?>
-                    <tr><td colspan="6" style="text-align:center; padding:20px;">Aucune donnée.</td></tr>
-                <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
+        <!-- Section Tableau -->
+        <table border="1" class="tab-absences">
+            <thead>
+            <tr class="premiere">
+                <th class="col_ordi">Nom</th>
+                <th class="col_ordi">Prénom</th>
+                <th>Début</th>
+                <th class="col_tablet">Fin</th>
+                <th class="col_ordi">Retour</th>
+                <th class="col_ordi">Matière</th>
+                <th class="col_ordi">Cours</th>
+                <th class="col_ordi">Contrôle</th>
+                <th class="col_phone">Infos</th>
+            </tr>
+            </thead>
+            <tbody id="table-body">
+            <!-- Rempli par le JS via AJAX -->
+            </tbody>
+        </table>
     </div>
 </main>
-<?php include_once "../../Accueil/vue/footer.php"; echo footer(); ?>
 
 <script>
-    const initialChartData = <?php echo json_encode($chartData, JSON_NUMERIC_CHECK); ?>;
+    // Données initiales envoyées par PHP
+    const initialChartData = <?php echo json_encode($dataPoints ?? [], JSON_NUMERIC_CHECK); ?>;
 </script>
 <script src="../controller/tendanceTest.js"></script>
 <script>
+    // Toggle entre Semestre et Mois
     document.querySelectorAll('input[name="filter_type"]').forEach(radio => {
         radio.addEventListener('change', () => {
-            const isSem = document.getElementById('filter_semestre').checked;
+            const isSem = document.getElementById('f_sem').checked;
             document.getElementById('semestre_select').classList.toggle('hidden', !isSem);
             document.getElementById('mois_select').classList.toggle('hidden', isSem);
         });
     });
 </script>
 </body>
+<?php
+include_once "../../Accueil/vue/footer.php";
+echo footer();
+?>
 </html>

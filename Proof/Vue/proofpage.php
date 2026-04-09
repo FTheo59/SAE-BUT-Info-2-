@@ -1,21 +1,20 @@
 
 <!doctype html>
 <html lang="fr">
+
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../Vue/proof.css">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
-    <title>
-        Gestion de note
-    </title>
+    <title>Envoie de justificatif</title>
+
     <?php
     include_once "../../Accueil/vue/navbar.php";
     echo navbar();
-    $test = null
     ?>
-
 </head>
+
 <body>
 <main>
 

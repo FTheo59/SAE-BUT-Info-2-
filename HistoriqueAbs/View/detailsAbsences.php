@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/html">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../Accueil/vue/styles.css">
     <link rel="stylesheet" href="../../Accueil/vue/navbar_footer.css">
     <link rel="stylesheet" href="../../ProofExamine/view/proofExamine.css">
+    <link rel="stylesheet" href="../View/responsive_absences.css">
     <title>GAE - Liste des absences</title>
     <?php
     include_once "../../Accueil/vue/navbar.php";
@@ -14,81 +15,82 @@
 </head>
 <body>
 <main>
+    <h2>Justification d’absence de <?php echo htmlspecialchars(($_POST['lname'] ?? '') . ' ' . ($_POST['fname'] ?? '')); ?></h2>
 
-    <h2>Justification d’absence de <?php echo $_POST['lname'].' '.$_POST['fname'] ?></h2>
-    <!-- Section d'affichage du justificatif -->
     <div id="proofFilesContainer">
         <p class="loading">Chargement des justificatifs...</p>
     </div>
     <div id="proofFilePaths" data-files="<?= htmlspecialchars($fileProof ?? '') ?>"></div>
+
     <form method="post" action="../controller/DeleteUpdateProof.php">
-    <table>
-        <thead>
-        <tr>
-            <th>Date début</th>
-            <th>Date fin</th>
-            <th>Date retour</th>
-            <th>Matière</th>
-            <th>Cours</th>
-            <th>Validé</th>
-            <th>Contrôle</th>
-            <th>Renvoyer un justificatif</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
-
-        foreach ($res as $row) { ?>
+        <table class="responsive-table">
+            <thead>
             <tr>
-                <td><?php
-                    $date = new DateTime($row["datestart"]);
-                    $day = $date->format('d');
-                    $month = $months[(int)$date->format('m')];
-                    $year = $date->format('Y');
-                    $hourMinute = $date->format('H\hi');
-
-                    echo "$day $month $year $hourMinute"; ?></td>
-                <td><?php
-                    $date = new DateTime($row["dateend"]);
-                    $day = $date->format('d');
-                    $month = $months[(int)$date->format('m')];
-                    $year = $date->format('Y');
-                    $hourMinute = $date->format('H\hi');
-
-                    echo "$day $month $year $hourMinute"; ?></td>
-                <td><?php
-                    $date = new DateTime($row["datereturn"]);
-                    $day = $date->format('d');
-                    $month = $months[(int)$date->format('m')];
-                    $year = $date->format('Y');
-                    $hourMinute = $date->format('H\hi');
-
-                    echo "$day $month $year $hourMinute"; ?></td>
-                <td><?= $row["nommatiere"]; ?></td>
-                <td><?= $row["typecours"]; ?></td>
-                <?php if ($row["approved"]) { ?>
-                    <td style="background: rgba(140,255,0,0.33);"><?= 'Oui';?></td>
-                <?php } else { ?>
-                    <td style="background: rgba(255,0,0,0.33)"><?= 'non' ?></td>
-                <?php } ?>
-                <td><?= $row["controle"] ? 'Oui' : 'Non'?></td>
-                <td>
-                    <input type="hidden" name="idProof" value="<?= $row['idproof'] ?>">
-                    <input type="hidden" name="idAbs" value="<?= $row['idabs'] ?>">
-                    <button type="submit">Renvoie</button>
-                </td>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Date retour</th>
+                <th>Matière</th>
+                <th>Cours</th>
+                <th>Validé</th>
+                <th>Contrôle</th>
+                <th>Action</th>
             </tr>
-        <?php } ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            <?php
+            $months = [1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril', 5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août', 9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre'];
 
-    <p>Commentaire : <?= $res[0]["comment"];?></p>
+            if (!empty($res)) {
+                foreach ($res as $row) {
+                    $dS = new DateTime($row["datestart"]);
+                    $dE = new DateTime($row["dateend"]);
+                    $dR = new DateTime($row["datereturn"]);
 
+                    $formatDate = function($d) use ($months) {
+                        return $d->format('d') . ' ' . $months[(int)$d->format('m')] . ' ' . $d->format('Y') . ' ' . $d->format('H\hi');
+                    };
+                    ?>
+                    <tr>
+                        <td data-label="Date début"><?= $formatDate($dS); ?></td>
+                        <td data-label="Date fin"><?= $formatDate($dE); ?></td>
+                        <td data-label="Date retour"><?= $formatDate($dR); ?></td>
+                        <td data-label="Matière"><?= htmlspecialchars($row["nommatiere"]); ?></td>
+                        <td data-label="Cours"><?= htmlspecialchars($row["typecours"]); ?></td>
+                        <td data-label="Validé" class="<?= $row["approved"] ? 'status-approved' : 'status-pending' ?>">
+                            <?= $row["approved"] ? 'Oui' : 'Non'; ?>
+                        </td>
+                        <td data-label="Contrôle"><?= $row["controle"] ? 'Oui' : 'Non'; ?></td>
+                        <td data-label="Action">
+                            <input type="hidden" name="idProof" value="<?= $row['idproof'] ?>">
+                            <input type="hidden" name="idAbs" value="<?= $row['idabs'] ?>">
+                            <button type="submit" class="btn-action">Renvoyer</button>
+                        </td>
+                    </tr>
+                    <?php
+                }
+            } else {
+                echo "<tr><td colspan='8' style='text-align:center;'>Aucune absence trouvée.</td></tr>";
+            }
+            ?>
+            </tbody>
+        </table>
 
-</form>
-<button onclick="window.location.href='../controller/histAbs.php'">
-    Retour
-</button>
+        <p class="comment-box">
+            <strong>Commentaire :</strong>
+            <?php
+            if (!empty($res) && !empty($res[0]["comment"])) {
+                echo htmlspecialchars($res[0]["comment"]);
+            } else {
+                echo '<span style="color: #888; font-style: italic;">Aucun</span>';
+            }
+            ?>
+        </p>
+    </form>
+
+    <button type="button" onclick="window.location.href='../controller/histAbs.php'" class="btn-back">
+        Retour
+    </button>
+
     <script type="module" src="../../ProofExamine/controller/proofViewer.js"></script>
 </main>
 

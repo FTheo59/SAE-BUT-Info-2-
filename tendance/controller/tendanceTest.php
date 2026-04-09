@@ -18,6 +18,7 @@ try {
     $infos = new InfosBDD();
     $conn = $infos->connexion();
 
+    // Récupération des matières pour le filtre
     $stmt_mat = $conn->query("SELECT nommatiere FROM matiere");
     $matieres = [];
     while ($row = $stmt_mat->fetch(PDO::FETCH_ASSOC)) {
@@ -27,7 +28,7 @@ try {
     $absencesM = [];
     $dataPoints = [];
 
-    // Utilisation de $_REQUEST pour capter POST et AJAX
+    // Logique de filtrage (AJAX ou POST)
     if (isset($_REQUEST['recherche']) || $_SERVER['REQUEST_METHOD'] === 'POST') {
         $role = $_SESSION['role'];
         $idUser = $_SESSION['idUser'] ?? null;
@@ -49,14 +50,8 @@ try {
                 WHERE 1=1";
 
         if ($role != 3) {
-            if (!empty($nom)) {
-                $sql .= " AND a.lname ILIKE :nom";
-                $bind_params[':nom'] = '%' . $nom . '%';
-            }
-            if (!empty($prenom)) {
-                $sql .= " AND a.fname ILIKE :prenom";
-                $bind_params[':prenom'] = '%' . $prenom . '%';
-            }
+            if (!empty($nom)) { $sql .= " AND a.lname ILIKE :nom"; $bind_params[':nom'] = '%' . $nom . '%'; }
+            if (!empty($prenom)) { $sql .= " AND a.fname ILIKE :prenom"; $bind_params[':prenom'] = '%' . $prenom . '%'; }
         } else {
             $sql .= " AND a.idUser = :idUser";
             $bind_params[':idUser'] = $idUser;
@@ -73,13 +68,9 @@ try {
         }
 
         if ($filterType === 'semestre' && $semestre !== 'no_sem') {
-            if ($semestre === 'semestre1') {
-                $sql .= " AND (EXTRACT(MONTH FROM datestart) IN (9,10,11,12,1))";
-            } else if ($semestre === 'semestre2') {
-                $sql .= " AND (EXTRACT(MONTH FROM datestart) IN (2,3,4,5,6))";
-            }
+            $sql .= ($semestre === 'semestre1') ? " AND (EXTRACT(MONTH FROM datestart) IN (9,10,11,12,1))" : " AND (EXTRACT(MONTH FROM datestart) IN (2,3,4,5,6))";
         } elseif ($filterType === 'mois' && $moisInput !== 'nomonth') {
-            $moisMap = ['jan'=>1,'fev'=>2,'mar'=>3,'avr'=>4,'mai'=>5,'juin'=>6,'juil'=>7,'sep'=>9,'oct'=>10,'nov'=>11,'dec'=>12];
+            $moisMap = ['jan'=>1,'fev'=>2,'mar'=>3,'avr'=>4,'mai'=>5,'juin'=>6,'juil'=>7,'aout'=>8,'sep'=>9,'oct'=>10,'nov'=>11,'dec'=>12];
             if (isset($moisMap[$moisInput])) {
                 $sql .= " AND EXTRACT(MONTH FROM datestart) = :mois";
                 $bind_params[':mois'] = $moisMap[$moisInput];
@@ -90,29 +81,24 @@ try {
         $stmt->execute($bind_params);
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            // Sécurité : On vérifie l'existence des clés avant de créer l'objet Absence
             $absencesM[] = new Absence(
-                $row['lname'] ?? '',
-                $row['fname'] ?? '',
-                $row['datestart'] ?? '',
-                $row['dateend'] ?? '',
-                $row['datereturn'] ?? '',
-                $row['idproof'] ?? null,
-                $row['nommatiere'] ?? '',
-                $row['typecours'] ?? '',
-                isset($row['controle']) ? (bool)$row['controle'] : false
+                $row['lname'], $row['fname'], $row['datestart'],
+                $row['dateend'], $row['datereturn'], $row['idproof'],
+                $row['nommatiere'], $row['typecours'], $row['controle']
             );
         }
 
+        // Calcul des points pour le Camembert
         $stats = [];
         foreach ($absencesM as $abs) {
             $m = $abs->getMatiere();
             $stats[$m] = ($stats[$m] ?? 0) + 1;
         }
         foreach ($stats as $label => $y) {
-            $dataPoints[] = array("label" => $label, "y" => $y);
+            $dataPoints[] = ["label" => $label, "y" => $y];
         }
 
+        // RÉPONSE POUR L'AJAX
         if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
             header('Content-Type: application/json');
             $jsonTable = [];
@@ -121,6 +107,8 @@ try {
                     'lname' => $abs->getLname(),
                     'fname' => $abs->getFname(),
                     'dateStart' => $abs->getDatestart(),
+                    'dateEnd' => $abs->getDateend(),
+                    'dateReturn' => $abs->getDatereturn(),
                     'matiere' => $abs->getMatiere(),
                     'cours' => $abs->getCours(),
                     'controle' => $abs->getControle() ? 'Oui' : 'Non'
@@ -141,3 +129,4 @@ try {
 }
 
 require_once "../view/tendanceTest.php";
+?>

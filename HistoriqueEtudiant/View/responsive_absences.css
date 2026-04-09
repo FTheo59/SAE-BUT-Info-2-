@@ -1,0 +1,90 @@
+/* --- Design Global du Tableau --- */
+.responsive-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.responsive-table thead th {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.responsive-table tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+/* Couleurs de statut */
+.status-approved {
+    background-color: rgba(140, 255, 0, 0.15);
+    color: #2d5a00;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: rgba(255, 0, 0, 0.05);
+    color: #8b0000;
+}
+
+.comment-box {
+    background: #f9f9f9;
+    padding: 15px;
+    border-left: 4px solid #ffffff;
+    margin: 20px 0;
+}
+
+/* --- LOGIQUE RESPONSIVE --- */
+@media screen and (max-width: 850px) {
+
+    /* On cache l'en-tête */
+    .responsive-table thead {
+        display: none;
+    }
+
+    .responsive-table,
+    .responsive-table tbody,
+    .responsive-table tr,
+    .responsive-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .responsive-table tr {
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .responsive-table td {
+        text-align: right;
+        padding: 12px 10px;
+        position: relative;
+        border-bottom: 1px solid #eee;
+    }
+
+    .responsive-table td:last-child {
+        border-bottom: none;
+    }
+
+    /* Injection du nom de la colonne via data-label */
+    .responsive-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        font-weight: 700;
+        text-align: left;
+        color: #000000;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+}

@@ -18,7 +18,10 @@ try {
     $id = $_POST['id'];
     if (empty($id)) {
         echo "id manquant";
+        header('Location: ../controller/histAbsStudent.php');
     }
+
+
 
     // Récupérer les absences liées au justificatif
     $stmt = $conn->prepare("

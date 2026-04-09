@@ -7,68 +7,71 @@ function renderChart(points) {
     chart = new CanvasJS.Chart("chartContainer", {
         animationEnabled: true,
         theme: "light2",
-        title: { text: "Distribution des Absences par Matière" },
+        title: { text: "Répartition des Absences" },
         data: [{
             type: "pie",
-            indexLabel: "{label}: #percent%",
-            toolTipContent: "<b>{label}</b>: {y} absence(s)",
-            dataPoints: points
+            startAngle: 0,
+            yValueFormatString: "##0",
+            indexLabel: "{label} (#percent%)",
+            dataPoints: points.length > 0 ? points : [{ label: "Aucune donnée", y: 1 }]
         }]
     });
     chart.render();
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('ajaxForm');
-    if (!form) return;
+    const tbody = document.getElementById('table-body');
 
-    function submitForm() {
+    function updateTableAndChart() {
         const formData = new FormData(form);
         formData.append('recherche', '1');
 
-        fetch(form.action, {
+        fetch(window.location.href, {
             method: 'POST',
-            body: formData,
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            body: formData
         })
             .then(response => response.json())
             .then(data => {
-                const chartSection = document.getElementById('chartSection');
-                if (data.dataPoints && data.dataPoints.length > 0) {
-                    chartSection.style.display = 'flex';
-                    renderChart(data.dataPoints);
-                } else {
-                    chartSection.style.display = 'none';
-                }
+                renderChart(data.dataPoints);
 
-                const tbody = document.getElementById('table-body');
                 tbody.innerHTML = '';
-                if (data.absences.length > 0) {
+                if (data.absences && data.absences.length > 0) {
                     data.absences.forEach(abs => {
-                        tbody.insertAdjacentHTML('beforeend', `
-                        <tr>
-                            <td>${abs.lname}</td>
-                            <td>${abs.fname}</td>
-                            <td>${abs.dateStart}</td>
-                            <td>${abs.matiere}</td>
-                            <td>${abs.cours}</td>
-                            <td>${abs.controle}</td>
-                        </tr>`);
+                        const row = `<tr>
+                        <td class="col_ordi">${abs.lname}</td>
+                        <td class="col_ordi">${abs.fname}</td>
+                        <td>${abs.dateStart}</td>
+                        <td class="col_tablet">${abs.dateEnd || '-'}</td>
+                        <td class="col_ordi">${abs.dateReturn || '-'}</td>
+                        <td class="col_ordi">${abs.matiere}</td>
+                        <td class="col_ordi">${abs.cours}</td>
+                        <td class="col_ordi">${abs.controle}</td>
+                        <td class="col_phone">
+                            <a href="../controller/detail.php?dateStart=${encodeURIComponent(abs.dateStart)}&fname=${encodeURIComponent(abs.fname)}&lname=${encodeURIComponent(abs.lname)}">
+                                <button type="button">Détails</button>
+                            </a>
+                        </td>                    
+                        </tr>`;
+                        tbody.insertAdjacentHTML('beforeend', row);
                     });
                 } else {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Aucun résultat.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;">Aucune absence trouvée.</td></tr>';
                 }
             })
-            .catch(error => console.error("Erreur AJAX :", error));
+            .catch(error => console.error('Erreur AJAX:', error));
     }
 
     form.querySelectorAll('input, select').forEach(el => {
-        el.addEventListener('change', submitForm);
+        el.addEventListener('input', updateTableAndChart);
     });
 
-    form.addEventListener('submit', (e) => { e.preventDefault(); submitForm(); });
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        updateTableAndChart();
+    });
 
-    if (typeof initialChartData !== 'undefined' && initialChartData.length > 0) {
-        renderChart(initialChartData);
-    }
+    renderChart(initialChartData);
+    updateTableAndChart();
 });
