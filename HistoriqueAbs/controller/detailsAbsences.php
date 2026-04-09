@@ -17,8 +17,9 @@ try {
     $conn = $pdo->connexion();
 
     $id = $_POST['id'];
-    if (empty($id)){
+    if (empty($id)) {
         echo "id manquant";
+        header('Location: ../controller/histAbs.php');
     }
 
     $stmt = $conn->prepare("

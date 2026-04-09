@@ -1,5 +1,7 @@
 <?php
-
-require_once "../../init.php";
+session_start();
 session_destroy();
-header('Location: ../../Accueil/controleur/Accueil.php');
+
+// Redirection avec paramètre
+header("Location: ../../Accueil/controleur/Accueil.php?logout=success");
+exit;

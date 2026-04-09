@@ -12,34 +12,30 @@ try {
     $prenom = $_POST["prenom"] ?? "";
 
     if (isset($_POST["recherche"])) {
-        if ($nom == '' && $prenom == '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
-                    FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof) 
-                    where proofexamine.blocked is true";
-            $stmt = $pdo->prepare($sql);
-        } elseif ($nom == '' && $prenom != '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
-                    FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
-                    WHERE similarity(fname, :prenom) > 0.3 and proofexamine.blocked is true";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindParam(":prenom", $prenom);
-        } elseif ($nom != '' && $prenom == '') {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
-                    FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
-                    WHERE similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindParam(":nom", $nom);
-        } else {
-            $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
-                    FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)
-                    WHERE similarity(fname, :prenom) > 0.3 and similarity(lname, :nom) > 0.3 and proofexamine.blocked is true";
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindParam(":nom", $nom);
-            $stmt->bindParam(":prenom", $prenom);
-        }
-        $stmt->execute();
-        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $sql = "SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
+            FROM proof 
+            JOIN absence USING(idproof) 
+            LEFT JOIN account USING (idUser) 
+            LEFT JOIN proofexamine USING (idProof) 
+            WHERE proofexamine.blocked IS TRUE";
 
+        $params = [];
+
+        // On ajoute le filtre Nom SEULEMENT s'il fait 4 caractères ou plus
+        if (!empty($nom) && strlen($nom) >= 4) {
+            $sql .= " AND similarity(lname, :nom) > 0.3";
+            $params[':nom'] = $nom;
+        }
+
+        // On ajoute le filtre Prénom SEULEMENT s'il fait 4 caractères ou plus
+        if (!empty($prenom) && strlen($prenom) >= 4) {
+            $sql .= " AND similarity(fname, :prenom) > 0.3";
+            $params[':prenom'] = $prenom;
+        }
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+        $abss = $stmt->fetchAll(PDO::FETCH_ASSOC);
     } else {
         $stmt = $pdo->prepare("SELECT account.lname, account.fname, absence.datestart, absence.dateend, datereturn, proof.motif, absence.idproof
                                FROM  proof join absence using(idproof) LEFT JOIN account USING (idUser) LEFT JOIN proofexamine USING (idProof)

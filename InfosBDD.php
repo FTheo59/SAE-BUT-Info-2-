@@ -9,7 +9,6 @@ if (!class_exists('InfosBDD')) {
         private $password = "mW2iIAfjVXiKjk9v";
         private $port = 6543;
 
-
 //    private $host="iutinfo-sgbd.uphf.fr";
 //    private $dbname="iutinfo369";
 //    private $password="TAbyIrCd";

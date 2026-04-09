@@ -118,21 +118,27 @@ require_once "../../init.php"; ?>
                 </tr>
                 </thead>
                 <tbody>
-                <?php foreach ($absencesM as $abs) { ?>
+                <?php foreach ($absencesM as $abs) :?>
                     <tr>
-                        <td><?php echo $abs->getLname(); ?> </td>
-                        <td><?php echo $abs->getFname(); ?> </td>
-                        <td><?php echo $abs->getDateStart(); ?></td>
-                        <td><?php echo $abs->getDateEnd(); ?></td>
-                        <td><?php echo $abs->getDateReturn(); ?></td>
-                        <td><?php echo $abs->getMatiere(); ?></td>
-                        <td><?php echo $abs->getCours(); ?></td>
-                        <td><?php if ($abs->getControle()) {
-                                echo 'Oui';
-                            } else {
-                                echo 'Non';
-                            } ?></td>
+                        <td class="col_phone"><?php echo htmlspecialchars($abs->getLname()." ".$abs->getFname()." ".$abs->getDateStart()); ?></td>
+                        <td class="col_ordi"><?php echo htmlspecialchars($abs->getLname()); ?></td>
+                        <td class="col_ordi"><?php echo htmlspecialchars($abs->getFname()); ?></td>
+                        <td class="col_ordi"><?php echo $abs->getDateStart(); ?></td>
 
+                        <td class="col_tablet"><?php echo $abs->getDateEnd(); ?></td>
+
+                        <td class="col_ordi"><?php echo $abs->getDateReturn(); ?></td>
+                        <td class="col_ordi"><?php echo $abs->getMatiere(); ?></td>
+                        <td class="col_ordi"><?php echo $abs->getCours(); ?></td>
+                        <td class="col_ordi">
+                            <?php echo $abs->getControle() ? 'Oui' : 'Non'; ?>
+                        </td>
+
+                        <td class="col_phone">
+                            <a href="../controller/detail.php?datestart=<?= urlencode($abs->datestart) ?>&fname=<?= urlencode($abs->getFname()) ?>&lname=<?= urlencode($abs->getLname()) ?>">
+                                Détails
+                            </a>
+                        </td>
                     </tr>
                 <?php } ?>
                 </tbody>
