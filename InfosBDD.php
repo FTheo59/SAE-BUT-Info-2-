@@ -1,11 +1,13 @@
 <?php
 
-class InfosBDD{
-    private $host="aws-1-eu-west-3.pooler.supabase.com";
-    private $dbname="postgres";
-    private $user="postgres.meqgvgevblssxfgmlern";
-    private $password="mW2iIAfjVXiKjk9v";
-    private $port = 6543;
+if (!class_exists('InfosBDD')) {
+    class InfosBDD
+    {
+        private $host = "aws-1-eu-west-3.pooler.supabase.com";
+        private $dbname = "postgres";
+        private $user = "postgres.meqgvgevblssxfgmlern";
+        private $password = "mW2iIAfjVXiKjk9v";
+        private $port = 6543;
 
 //    private $host="iutinfo-sgbd.uphf.fr";
 //    private $dbname="iutinfo369";
@@ -50,4 +52,5 @@ class InfosBDD{
             $conn->setAttribute(PDO::ATTR_PERSISTENT, true);
             return $conn;
         }
+    }
 }
