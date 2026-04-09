@@ -1,6 +1,9 @@
 let chart;
 
 function renderChart(points) {
+    const container = document.getElementById("chartContainer");
+    if (!container) return;
+
     chart = new CanvasJS.Chart("chartContainer", {
         animationEnabled: true,
         theme: "light2",

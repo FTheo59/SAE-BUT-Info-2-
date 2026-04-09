@@ -1,4 +1,8 @@
 <?php
+// Activation du débogage pour voir l'erreur réelle au lieu de la page 500
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 require_once "../../init.php";
 include_once "../../modele/Absence.php";
 include_once "../../modele/Matiere.php";
@@ -38,6 +42,7 @@ try {
         $moisInput = $_POST['mois'] ?? 'nomonth';
 
         $bind_params = [];
+        // Correction : S'assurer que les noms de colonnes correspondent à votre base (ex: datestart ou dateStart)
         $sql = "SELECT a.lname, a.fname, datestart, dateend, datereturn, nommatiere, typecours, controle, idproof 
                 FROM Absence 
                 JOIN Matiere USING(idMatiere) 
@@ -113,8 +118,14 @@ try {
             exit;
         }
     }
-} catch (PDOException $e) {
-    echo "Erreur : " . htmlspecialchars($e->getMessage());
+} catch (Exception $e) {
+    // Log de l'erreur pour éviter la page blanche
+    error_log("Erreur TendanceTest: " . $e->getMessage());
+    if (!empty($_SERVER['HTTP_X_REQUESTED_WITH'])) {
+        header('HTTP/1.1 500 Internal Server Error');
+        echo json_encode(['error' => $e->getMessage()]);
+        exit;
+    }
 }
 
 require_once "../view/tendanceTest.php";

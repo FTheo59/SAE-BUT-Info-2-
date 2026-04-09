@@ -1,3 +1,7 @@
+<?php
+require_once "../../init.php";
+$chartData = isset($dataPoints) ? $dataPoints : [];
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -120,7 +124,6 @@
     const initialChartData = <?php echo json_encode($dataPoints ?? [], JSON_NUMERIC_CHECK); ?>;
 </script>
 <script src="../controller/tendanceTest.js"></script>
-
 <script>
     // Toggle entre Semestre et Mois
     document.querySelectorAll('input[name="filter_type"]').forEach(radio => {
