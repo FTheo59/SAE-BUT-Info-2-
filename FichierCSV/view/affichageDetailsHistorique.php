@@ -31,6 +31,11 @@
 
         /* Les colonnes 'Matière', 'Date début' et 'Contrôle' n'ont pas de classe de cache,
            donc elles restent visibles PARTOUT */
+
+        .table-container {
+            margin-left: 75px;
+            margin-right: 75px;
+        }
     </style>
     <title>GAE - Liste des absences</title>
     <?php
@@ -45,7 +50,8 @@
         <?php if (empty($row)) { ?>
             <p >Aucune absence ajouté !</p>
         <?php } else {?>
-            <table>
+    <div class="table-container">
+            <table >
                 <thead>
                 <tr>
                     <th class="col_nom_prenom">Nom</th>
@@ -84,6 +90,7 @@
                 <?php } ?>
                 </tbody>
             </table>
+    </div>
 
 
         <?php } ?>

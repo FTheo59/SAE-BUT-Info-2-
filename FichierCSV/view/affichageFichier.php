@@ -26,6 +26,11 @@
             /* Ici, la date d'import devient enfin visible */
             .col_ordi { display: table-cell !important; }
         }
+
+        .table-container {
+            margin-left: 75px;
+            margin-right: 75px;
+        }
     </style>
     <title>Historique des fichiers</title>
 
@@ -50,6 +55,7 @@
     <h2>Vous n'avez jamais importé de fichier.</h2>
 <?php else: ?>
     <h2>Historique de vos fichiers importés</h2>
+    <div class="table-container">
     <div class="scrollable-table">
         <table class="tab-absences">
             <thead>
@@ -78,6 +84,7 @@
             <?php } ?>
             </tbody>
         </table>
+    </div>
     </div>
 <?php endif; ?>
 
